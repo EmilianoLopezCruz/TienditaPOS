@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="resumen_ingresos_periodo" pageWidth="595" pageHeight="842" columnWidth="555"
+              leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20"
+              whenNoDataType="AllSectionsNoDetail">
+    <parameter name="P_TITULO" class="java.lang.String"/>
+    <parameter name="P_EMPRESA" class="java.lang.String"/>
+    <parameter name="P_FECHA_INICIO" class="java.sql.Date"/>
+    <parameter name="P_FECHA_FIN" class="java.sql.Date"/>
+    <parameter name="P_ID_CATEGORIA" class="java.lang.Integer"/>
+    <parameter name="P_ID_SUBCATEGORIA" class="java.lang.Integer"/>
+    <parameter name="P_FILTRO_DESC" class="java.lang.String"/>
+    <parameter name="P_LOGO_PATH" class="java.lang.String"/>
+    <parameter name="P_NIVEL_GERENCIAL" class="java.lang.String"/>
+    <queryString><![CDATA[SELECT CONVERT(VARCHAR(10), fecha_hora, 120) AS dia, COUNT(folio) AS tickets,
+       SUM(subtotal) AS subtotal, SUM(iva) AS iva, SUM(descuento) AS descuentos, SUM(total) AS ingresos_netos
+FROM Ventas
+WHERE CAST(fecha_hora AS DATE) BETWEEN $P{P_FECHA_INICIO} AND $P{P_FECHA_FIN}
+GROUP BY CONVERT(VARCHAR(10), fecha_hora, 120)
+ORDER BY dia DESC]]></queryString>
+    <field name="dia" class="java.lang.String"/>
+    <field name="tickets" class="java.lang.Integer"/>
+    <field name="subtotal" class="java.math.BigDecimal"/>
+    <field name="iva" class="java.math.BigDecimal"/>
+    <field name="descuentos" class="java.math.BigDecimal"/>
+    <field name="ingresos_netos" class="java.math.BigDecimal"/>
+    <variable name="V_INGRESOS" class="java.math.BigDecimal" calculation="Sum"><variableExpression><![CDATA[$F{ingresos_netos}]]></variableExpression></variable>
+    <title>
+        <band height="86">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="78" backcolor="#0F172A" mode="Opaque"/>
+                <graphicElement><pen lineWidth="0"/></graphicElement>
+            </rectangle>
+            <image onErrorType="Blank" scaleImage="RetainShape">
+                <reportElement x="10" y="9" width="60" height="60"/>
+                <imageExpression><![CDATA[$P{P_LOGO_PATH}]]></imageExpression>
+            </image>
+            <textField>
+                <reportElement x="80" y="10" width="350" height="16" forecolor="#34D399"/>
+                <textElement><font size="10" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{P_EMPRESA}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="80" y="27" width="360" height="24" forecolor="#FFFFFF"/>
+                <textElement><font size="15" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[$P{P_TITULO}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="80" y="53" width="370" height="16" forecolor="#CBD5E1"/>
+                <textElement><font size="8.5"/></textElement>
+                <textFieldExpression><![CDATA[$P{P_FILTRO_DESC}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement x="435" y="12" width="110" height="14" forecolor="#94A3B8"/>
+                <textElement textAlignment="Right"><font size="7.5" isBold="true"/></textElement>
+                <text><![CDATA[GENERADO EL:]]></text>
+            </staticText>
+            <textField pattern="dd/MM/yyyy HH:mm">
+                <reportElement x="435" y="27" width="110" height="18" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="9" isBold="true"/></textElement>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+    <columnHeader>
+        <band height="24">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="22" backcolor="#1E293B" mode="Opaque"/>
+                <graphicElement><pen lineWidth="0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="6" y="3" width="95" height="16" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Left"><font size="8.5" isBold="true"/></textElement>
+                <text><![CDATA[Fecha]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="105" y="3" width="60" height="16" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center"><font size="8.5" isBold="true"/></textElement>
+                <text><![CDATA[Tickets]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="170" y="3" width="90" height="16" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="8.5" isBold="true"/></textElement>
+                <text><![CDATA[Subtotal]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="265" y="3" width="85" height="16" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="8.5" isBold="true"/></textElement>
+                <text><![CDATA[IVA (16%)]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="355" y="3" width="90" height="16" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="8.5" isBold="true"/></textElement>
+                <text><![CDATA[Descuentos]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="450" y="3" width="100" height="16" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right"><font size="8.5" isBold="true"/></textElement>
+                <text><![CDATA[Ingresos]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+    <detail>
+        <band height="20">
+            <line>
+                <reportElement x="0" y="19" width="555" height="1" forecolor="#E2E8F0"/>
+            </line>
+            <textField isBlankWhenNull="true">
+                <reportElement x="6" y="2" width="95" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{dia}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true">
+                <reportElement x="105" y="2" width="60" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Center"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{tickets}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true" pattern="$#,##0.00">
+                <reportElement x="170" y="2" width="90" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true" pattern="$#,##0.00">
+                <reportElement x="265" y="2" width="85" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{iva}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true" pattern="$#,##0.00">
+                <reportElement x="355" y="2" width="90" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{descuentos}]]></textFieldExpression>
+            </textField>
+            <textField isBlankWhenNull="true" pattern="$#,##0.00">
+                <reportElement x="450" y="2" width="100" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA[$F{ingresos_netos}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+    <pageFooter>
+        <band height="22">
+            <textField>
+                <reportElement x="0" y="4" width="350" height="14" forecolor="#64748B"/>
+                <textElement><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["TienditaPOS • Sistema de Punto de Venta e Inventario (JasperReports + SQL Server)"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="435" y="4" width="120" height="14" forecolor="#64748B"/>
+                <textElement textAlignment="Right"><font size="8"/></textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+    <summary><band height="32">
+        <rectangle><reportElement x="0" y="4" width="555" height="24" backcolor="#F0FDF4" mode="Opaque"/></rectangle>
+        <staticText><reportElement x="10" y="8" width="240" height="16" forecolor="#166534"/><textElement><font size="9.5" isBold="true"/></textElement><text><![CDATA[INGRESO ACUMULADO DEL PERIODO:]]></text></staticText>
+        <textField pattern="$#,##0.00"><reportElement x="300" y="8" width="245" height="16" forecolor="#166534"/><textElement textAlignment="Right"><font size="10.5" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{V_INGRESOS} != null ? $V{V_INGRESOS} : java.math.BigDecimal.ZERO]]></textFieldExpression></textField>
+    </band></summary>
+</jasperReport>

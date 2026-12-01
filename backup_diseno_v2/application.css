@@ -1,0 +1,683 @@
+/* ============================================================================
+   TIENDITA POS — SISTEMA DE DISEÑO MODERNO (JavaFX)
+   Paleta: Slate Neutro + Royal Indigo + Retail Emerald
+   ============================================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f8fafc;
+    -fx-background-color: #eef2f7;
+    -fx-focus-color: #2563eb;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ============================================================================
+   ENCABEZADO SUPERIOR (BRAND HEADER)
+   ============================================================================ */
+.banner-header {
+    -fx-background-color: linear-gradient(to right, #0f172a 0%, #172554 55%, #1e3a8a 100%);
+    -fx-padding: 14 24 14 24;
+    -fx-border-color: transparent transparent #2563eb transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.22), 12, 0, 0, 3);
+}
+
+.brand-icon-box {
+    -fx-background-color: rgba(56, 189, 248, 0.16);
+    -fx-border-color: rgba(125, 211, 252, 0.35);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+}
+
+.brand-icon-svg {
+    -fx-fill: #e0f2fe;
+}
+
+.banner-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 19px;
+    -fx-font-weight: 800;
+}
+
+.banner-subtitle {
+    -fx-text-fill: #bae6fd;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.badge-server {
+    -fx-text-fill: #6ee7b7;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-background-color: rgba(16, 185, 129, 0.14);
+    -fx-padding: 7 15;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(52, 211, 153, 0.45);
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+}
+
+/* ============================================================================
+   PESTAÑAS DE NAVEGACIÓN (BARRA LIMPIA TIPO DASHBOARD)
+   ============================================================================ */
+.tab-pane {
+    -fx-tab-min-height: 38px;
+    -fx-tab-max-height: 38px;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 10 20 8 20;
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: #ffffff;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0 4 0 0;
+    -fx-background-radius: 9;
+    -fx-padding: 6 18 6 16;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-radius: 9;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-icon-svg {
+    -fx-fill: #64748b;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #1e3a8a;
+    -fx-effect: dropshadow(gaussian, rgba(30, 58, 138, 0.25), 6, 0, 0, 2);
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-icon-svg {
+    -fx-fill: #ffffff;
+}
+
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* ============================================================================
+   TARJETAS, PANELES Y TIPOGRAFÍA
+   ============================================================================ */
+.card-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 14, 0, 0, 3);
+}
+
+.card-panel-compact {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 14, 0, 0, 3);
+}
+
+.section-title {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+}
+
+.section-caption {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #64748b;
+}
+
+.field-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #475569;
+}
+
+.eyebrow-label {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+}
+
+.separator *.line {
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ============================================================================
+   DISPLAYS DE COBRO (TOTAL Y CAMBIO)
+   ============================================================================ */
+.total-display-card {
+    -fx-background-color: linear-gradient(to bottom, #f0fdf4, #dcfce7);
+    -fx-border-color: #86efac;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 14 16;
+}
+
+.total-display-caption {
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #166534;
+}
+
+.total-display-value {
+    -fx-font-size: 38px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #15803d;
+}
+
+.change-display-card {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #bfdbfe;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14;
+}
+
+.change-display-caption {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #1e40af;
+}
+
+.change-display-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #1d4ed8;
+}
+
+/* ============================================================================
+   BOTONES (JERARQUÍA COMPLETA CON HOVER Y PRESSED)
+   ============================================================================ */
+.btn-primary {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-cursor: hand;
+    -fx-padding: 9 16;
+    -fx-effect: dropshadow(gaussian, rgba(29, 78, 216, 0.22), 6, 0, 0, 2);
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1e40af;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #1e3a8a;
+    -fx-effect: none;
+}
+
+.btn-success {
+    -fx-background-color: linear-gradient(to bottom, #16a34a, #15803d);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+    -fx-font-size: 14px;
+    -fx-background-radius: 11;
+    -fx-border-radius: 11;
+    -fx-cursor: hand;
+    -fx-padding: 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(22, 163, 74, 0.34), 10, 0, 0, 3);
+}
+
+.btn-success:hover {
+    -fx-background-color: linear-gradient(to bottom, #15803d, #166534);
+}
+
+.btn-success:pressed {
+    -fx-background-color: #166534;
+    -fx-effect: none;
+}
+
+.btn-danger {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-cursor: hand;
+    -fx-padding: 9 16;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.22), 6, 0, 0, 2);
+}
+
+.btn-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.btn-danger:pressed {
+    -fx-background-color: #991b1b;
+    -fx-effect: none;
+}
+
+.btn-danger-soft {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #dc2626;
+    -fx-border-color: #fecaca;
+    -fx-border-width: 1;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-cursor: hand;
+    -fx-padding: 8 14;
+}
+
+.btn-danger-soft:hover {
+    -fx-background-color: #fee2e2;
+    -fx-border-color: #fca5a5;
+}
+
+.btn-danger-soft:pressed {
+    -fx-background-color: #fecaca;
+}
+
+.btn-secondary {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #334155;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.2;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-cursor: hand;
+    -fx-padding: 8 15;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #94a3b8;
+    -fx-text-fill: #0f172a;
+}
+
+.btn-secondary:pressed {
+    -fx-background-color: #e2e8f0;
+}
+
+/* Botones de Billetes Rápidos */
+.btn-quick-cash {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: #1e40af;
+    -fx-font-weight: 800;
+    -fx-font-size: 12px;
+    -fx-border-color: #bfdbfe;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 7 4;
+}
+
+.btn-quick-cash:hover {
+    -fx-background-color: #dbeafe;
+    -fx-border-color: #60a5fa;
+}
+
+.btn-quick-cash:pressed {
+    -fx-background-color: #bfdbfe;
+}
+
+/* Botones de Productos Populares (Cuadrícula 3x2) */
+.product-tile {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 700;
+    -fx-font-size: 12.5px;
+    -fx-border-color: #dbe3ee;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+}
+
+.product-tile:hover {
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #3b82f6;
+    -fx-text-fill: #1e3a8a;
+    -fx-effect: dropshadow(gaussian, rgba(59, 130, 246, 0.16), 8, 0, 0, 2);
+}
+
+.product-tile:pressed {
+    -fx-background-color: #dbeafe;
+    -fx-effect: none;
+}
+
+/* ============================================================================
+   CAMPOS DE TEXTO Y COMBOBOX
+   ============================================================================ */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 11;
+}
+
+.text-field:hover {
+    -fx-border-color: #94a3b8;
+}
+
+.text-field:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.22), 6, 0, 0, 0);
+}
+
+.input-highlight {
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+    -fx-padding: 8 12;
+}
+
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 2 6;
+    -fx-cursor: hand;
+}
+
+.combo-box:hover {
+    -fx-border-color: #94a3b8;
+}
+
+.combo-box:focused, .combo-box:showing {
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.20), 6, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #0f172a;
+    -fx-padding: 6 8;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.14), 12, 0, 0, 4);
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #eff6ff;
+    -fx-text-fill: #1e3a8a;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+}
+
+/* ============================================================================
+   TABLAS MODERNAS CON ESTADOS DE STOCK Y BADGES
+   ============================================================================ */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 10, 0, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12 12 0 0;
+    -fx-padding: 0 0 1 0;
+}
+
+.table-view .column-header-background .filler {
+    -fx-background-color: #f8fafc;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #475569;
+    -fx-padding: 0 8;
+}
+
+.table-view .table-row-cell {
+    -fx-cell-size: 35px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #fafcff;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #dbeafe;
+    -fx-text-background-color: #1e3a8a;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #1e3a8a;
+    -fx-font-weight: 700;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 10;
+    -fx-text-fill: #1e293b;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-cell.col-right {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.table-view .table-cell.col-center {
+    -fx-alignment: CENTER;
+}
+
+/* Alertas visuales de inventario en filas (cubre filas pares e impares) */
+.table-view .table-row-cell.row-low-stock,
+.table-view .table-row-cell:odd.row-low-stock {
+    -fx-background-color: #fef3c7;
+}
+
+.table-view .table-row-cell.row-low-stock:hover,
+.table-view .table-row-cell:odd.row-low-stock:hover {
+    -fx-background-color: #fde68a;
+}
+
+.table-view .table-row-cell.row-out-stock,
+.table-view .table-row-cell:odd.row-out-stock {
+    -fx-background-color: #fee2e2;
+}
+
+.table-view .table-row-cell.row-out-stock:hover,
+.table-view .table-row-cell:odd.row-out-stock:hover {
+    -fx-background-color: #fecaca;
+}
+
+.table-view .table-row-cell.row-low-stock:selected,
+.table-view .table-row-cell.row-out-stock:selected {
+    -fx-background-color: #dbeafe;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+/* ============================================================================
+   TARJETA QR DE ANAQUEL (TAB 2)
+   ============================================================================ */
+.qr-card-header {
+    -fx-background-color: linear-gradient(to right, #1e3a8a, #2563eb);
+    -fx-background-radius: 10;
+    -fx-padding: 10 14;
+}
+
+.qr-frame {
+    -fx-background-color: #ffffff;
+    -fx-padding: 14;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 10, 0, 0, 3);
+}
+
+.url-pill {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #dbe3ee;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 7 10;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1d4ed8;
+}
+
+.legend-pill-warn {
+    -fx-background-color: #fffbeb;
+    -fx-border-color: #fde68a;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 3 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #b45309;
+}
+
+/* ============================================================================
+   TARJETAS KPI DE CORTE DE CAJA (TAB 3)
+   ============================================================================ */
+.stat-card-blue {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dbeafe #e2e8f0 #e2e8f0 #2563eb;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 15 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 12, 0, 0, 3);
+}
+
+.stat-card-green {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dcfce7 #e2e8f0 #e2e8f0 #16a34a;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 15 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 12, 0, 0, 3);
+}
+
+.stat-card-purple {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f3e8ff #e2e8f0 #e2e8f0 #7c3aed;
+    -fx-border-width: 1 1 1 5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 15 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 12, 0, 0, 3);
+}
+
+.kpi-value-blue {
+    -fx-font-size: 26px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #1e3a8a;
+}
+
+.kpi-value-green {
+    -fx-font-size: 26px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #15803d;
+}
+
+.kpi-value-purple {
+    -fx-font-size: 26px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #6d28d9;
+}
+
+/* ============================================================================
+   BARRAS DE DESPLAZAMIENTO DELGADAS Y MODERNAS
+   ============================================================================ */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}

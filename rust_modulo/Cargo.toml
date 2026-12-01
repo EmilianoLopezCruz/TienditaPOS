@@ -1,0 +1,8 @@
+[package]
+name = "tiendita_pos_core"
+version = "1.0.0"
+edition = "2021"
+authors = ["Equipo TienditaPOS - FIT UAT"]
+description = "Conversión a Rust del módulo de Ventas, Promociones e Inteligencia Artificial de TienditaPOS"
+
+[dependencies]

@@ -1,0 +1,11 @@
+bin/
+site.zip
+deployed_url.txt
+*.pyc
+__pycache__/
+*.log
+*.class
+target/
+update_*.py
+insert_*.py
+test_*

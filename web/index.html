@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TienditaPOS — Portal de Clientes, Precios y Lista Virtual</title>
+  <meta name="description" content="Consulta precios vigentes, promociones del mes y arma tu lista virtual con descuentos aplicados antes de ir a la tienda.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- ENCABEZADO DE LA TIENDA -->
+    <header class="header-store">
+      <h1 id="nombreTienda" class="store-title">🏪 Tiendita de la Esquina</h1>
+      <p id="sloganTienda" class="store-tagline">Verificador Oficial de Precios, Promociones y Lista Virtual</p>
+    </header>
+
+    <!-- NAVEGACIÓN EN 3 PESTAÑAS -->
+    <nav class="tab-bar">
+      <button id="btnTabProductos" class="tab-btn active">
+        <span>📦</span>
+        <span>Catálogo</span>
+      </button>
+      <button id="btnTabLista" class="tab-btn">
+        <span>🛒</span>
+        <span>Mi Lista</span>
+        <span id="badgeNumLista" class="tab-count-pill hidden">0</span>
+      </button>
+      <button id="btnTabPromos" class="tab-btn">
+        <span>🏷️</span>
+        <span>Promos</span>
+        <span id="badgeNumPromos" style="font-size: 11px; opacity: 0.85;">(3)</span>
+      </button>
+    </nav>
+
+    <!-- PESTAÑA 1: CATÁLOGO DE PRODUCTOS -->
+    <main id="seccionProductos">
+      <div class="search-box-wrapper">
+        <input type="text" id="inputBusqueda" class="search-input" placeholder="🔍 Buscar producto por nombre o categoría...">
+      </div>
+
+      <div class="chip-group">
+        <button class="chip-btn active" data-cat="TODOS">Todos</button>
+        <button class="chip-btn" data-cat="BEBIDAS">Bebidas</button>
+        <button class="chip-btn" data-cat="BOTANAS">Botanas</button>
+        <button class="chip-btn" data-cat="GALLETAS">Galletas</button>
+        <button class="chip-btn" data-cat="LÁCTEOS">Lácteos</button>
+        <button class="chip-btn" data-cat="DESPENSA">Despensa</button>
+        <button class="chip-btn" data-cat="LIMPIEZA">Limpieza</button>
+      </div>
+
+      <div id="listaProductos" class="products-list">
+        <!-- Renderizado dinámico desde app.js -->
+      </div>
+    </main>
+
+    <!-- PESTAÑA 2: MI LISTA VIRTUAL / ESTIMADOR DE COMPRAS -->
+    <section id="seccionLista" class="hidden">
+      <div class="list-hero-banner">
+        <div>
+          <h3>🛒 Tu Lista Virtual</h3>
+          <p>Calcula cuánto gastarás con promociones antes de ir a la tienda.</p>
+        </div>
+        <button id="btnVaciarLista" class="btn-clear-list hidden">Vaciar</button>
+      </div>
+
+      <!-- VERIFICADOR DE PRESUPUESTO ("¿ME ALCANZA?") -->
+      <div class="budget-card">
+        <div class="budget-row">
+          <label for="inputPresupuesto" class="budget-label">💵 ¿Con cuánto dinero cuentas? (Opcional)</label>
+          <div class="budget-input-wrap">
+            <span>$</span>
+            <input type="number" id="inputPresupuesto" min="0" step="1" placeholder="Ej. 100">
+            <span class="budget-cur">MXN</span>
+          </div>
+        </div>
+        <div id="estadoPresupuesto" class="budget-status hidden"></div>
+      </div>
+
+      <!-- SUGERENCIAS INTELIGENTES DE AHORRO -->
+      <div id="contenedorTipsAhorro" class="tips-container hidden"></div>
+
+      <!-- ARTÍCULOS EN LA LISTA -->
+      <div id="contenidoListaVirtual" class="virtual-list-items">
+        <!-- Renderizado dinámico desde app.js -->
+      </div>
+
+      <!-- DESGLOSE DE PROMOCIONES APLICADAS -->
+      <div id="desglosePromosLista" class="applied-promos-box hidden"></div>
+
+      <!-- RESUMEN TOTAL ESTIMADO -->
+      <div id="resumenTotalLista" class="summary-card hidden">
+        <div class="summary-row">
+          <span>Subtotal regular (<span id="resumenNumPiezas">0</span> pzas)</span>
+          <span id="resumenSubtotal">$0.00</span>
+        </div>
+        <div id="rowDescuentoLista" class="summary-row discount-row hidden">
+          <span>🎉 Ahorro por promociones</span>
+          <span id="resumenDescuento">-$0.00</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-total-row">
+          <span>TOTAL ESTIMADO</span>
+          <span id="resumenTotalFinal" class="summary-total-val">$0.00 MXN</span>
+        </div>
+        <div class="summary-actions">
+          <button id="btnCopiarLista" class="btn-copy-list">📋 Copiar Mi Lista</button>
+          <button id="btnSeguirAgregando" class="btn-add-more">+ Agregar Productos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: PROMOCIONES DEL MES -->
+    <section id="seccionPromociones" class="hidden">
+      <div class="promo-banner">
+        <div style="font-size: 28px;">🏷️</div>
+        <div class="promo-banner-text">
+          <h3>Promociones Vigentes del Mes</h3>
+          <p>Ofertas exclusivas, combos y descuentos aplicados automáticamente en caja y en tu lista virtual.</p>
+        </div>
+      </div>
+
+      <div id="listaPromociones" class="promos-list">
+        <!-- Renderizado dinámico desde app.js -->
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p><b>TienditaPOS</b> • Desarrollado para FIT - UAT</p>
+      <p style="font-size: 11px; margin-top: 3px;">Escaneo rápido de códigos QR de anaquel • Precios y estimador vigentes</p>
+    </footer>
+  </div>
+
+  <!-- BARRA FLOTANTE INFERIOR DE ESTIMADO EN VIVO -->
+  <div id="floatingBar" class="floating-bar hidden">
+    <div class="floating-bar-info" onclick="switchTab(2)">
+      <div class="floating-bar-top">
+        <span id="floatItemCount">🛒 0 artículos</span>
+        <span id="floatSavingPill" class="float-saving-pill hidden">Ahorras $0.00</span>
+      </div>
+      <div class="floating-bar-bottom">
+        <span>Estimado: <strong id="floatTotalVal">$0.00</strong></span>
+        <span id="floatBudgetPill" class="float-budget-pill hidden"></span>
+      </div>
+    </div>
+    <button class="floating-bar-btn" onclick="switchTab(2)">Ver Lista ➔</button>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN RÁPIDA -->
+  <div id="toastMsg" class="toast-msg hidden"></div>
+
+  <!-- MODAL DE DETALLE DE PRODUCTO AL ESCANEAR QR -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalProdNombre">Ficha del Producto</h3>
+        <button id="btnCerrarModal" class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- IMAGEN DEL PRODUCTO ESCANEADO -->
+        <div class="modal-img-container">
+          <img id="modalProdImg" src="img/placeholder.svg" alt="Foto del Producto" class="modal-prod-img" onerror="this.src='img/placeholder.svg';">
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-bottom: 10px;">
+          <span id="modalProdCat" style="background: #eff6ff; color: #1d4ed8; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;">CATEGORÍA</span>
+          <span id="modalProdStockBadge" style="background: #dcfce7; color: #166534; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;">● En existencia</span>
+        </div>
+        <p id="modalProdContenido" style="color: #64748b; font-size: 13.5px; margin-bottom: 8px;">Contenido</p>
+
+        <div class="modal-price-box">
+          <div class="modal-price-lbl">Precio Vigente al Cliente</div>
+          <div id="modalProdPrecio" class="modal-price-val">$0.00</div>
+          <div style="font-size: 12px; color: #166534; font-weight: 700;">Moneda Nacional (MXN)</div>
+        </div>
+
+        <div id="modalPromoBox" class="hidden" style="background: #fff7ed; border: 1.5px solid #f97316; border-radius: 12px; padding: 12px; margin-top: 12px;">
+          <div style="color: #c2410c; font-size: 11px; font-weight: 800; text-transform: uppercase;">🔥 Promoción Activa</div>
+          <div id="modalPromoTitulo" style="font-size: 15px; font-weight: 800; color: #9a3412; margin-top: 4px;"></div>
+          <div id="modalPromoDetalle" style="font-size: 12.5px; color: #7c2d12; margin-top: 3px;"></div>
+        </div>
+
+        <div class="modal-list-actions">
+          <button id="btnModalAgregarLista" class="btn-modal-add-list">🛒 Agregar a Mi Lista</button>
+        </div>
+        <button id="btnModalCerrarWide" class="btn-modal-close-wide">Volver al Catálogo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

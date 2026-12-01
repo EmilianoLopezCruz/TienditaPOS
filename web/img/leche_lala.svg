@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgLala" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="cartonBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="24" fill="url(#bgLala)"/>
+  <g transform="translate(120, 120)">
+    <ellipse cx="0" cy="92" rx="36" ry="8" fill="#334155" opacity="0.2"/>
+    <polygon points="-30,-50 30,-50 20,-82 -20,-82" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="-16" y="-90" width="32" height="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" rx="2"/>
+    <rect x="-30" y="-50" width="60" height="136" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" rx="3"/>
+    <rect x="-30" y="-50" width="60" height="44" fill="url(#cartonBlue)"/>
+    <circle cx="0" cy="-28" r="14" fill="#ffffff"/>
+    <text x="0" y="-23" font-family="'Arial Black', sans-serif" font-size="10" font-weight="900" fill="#dc2626" text-anchor="middle">LALA</text>
+    <path d="M-30 20 Q-15 35 0 20 T30 20 L30 86 L-30 86 Z" fill="#eff6ff"/>
+    <text x="0" y="42" font-family="sans-serif" font-size="10.5" font-weight="900" fill="#1e40af" text-anchor="middle">ENTERA</text>
+    <text x="0" y="58" font-family="sans-serif" font-size="8.5" font-weight="bold" fill="#2563eb" text-anchor="middle">1 Litro</text>
+    <text x="0" y="75" font-family="sans-serif" font-size="7" font-weight="bold" fill="#16a34a" text-anchor="middle">100% Leche Pura</text>
+  </g>
+</svg>

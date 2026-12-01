@@ -1,0 +1,43 @@
+========================================================================
+SISTEMA PUNTO DE VENTA (POS) - "TIENDITA DE LA ESQUINA"
+Producto Integrador: Programacion Avanzada y Fundamentos en BD
+Arquitectura y Patron: Profe Navarro (FIT - UAT)
+========================================================================
+
+CONTENIDO DEL PAQUETE:
+1. Codigo Fuente en Java (JavaFX 21 + MVC Dual):
+   - src/application/Principal.java         -> Lanzador principal (main)
+   - src/application/CIndicadores.java       -> Application JavaFX con cargadedatos() y ListCrud
+   - src/application/controller/CVista.java  -> Controlador pasivo (@FXML y getters unicamente)
+   - src/application/controller/CPrincipal.java -> Controlador logico y eventos
+   - src/application/Librerias/ListCrud.java -> Wrapper canonico de listas observables
+   - src/application/Librerias/GeneradorQR.java -> Generador nativo de codigos QR (ZXing)
+   - src/application/modelo/ServidorQR.java  -> Mini servidor web embebido para celulares
+   - src/application/vista/VistaPOS.fxml     -> Interfaz moderna, intuitiva con botonera rapida
+
+2. Base de Datos (en carpeta 'database/'):
+   - TienditaPOS.sql                        -> Script completo para SQL Server (SSMS)
+   - diseno_base_de_datos.md                -> Modelo Entidad-Relacion, Diccionario y Consultas
+
+3. Librerias JARs (en carpeta 'lib/'):
+   - Driver JDBC SQL Server: mssql-jdbc-11.2.2.jre18.jar
+   - Generador de QR: core-3.5.3.jar, javase-3.5.3.jar
+   - UCanAccess (Access .accdb): ucanaccess, jackcess, hsqldb, commons, slf4j
+
+========================================================================
+INSTRUCCIONES PARA ABRIR Y CORRER EN ECLIPSE:
+========================================================================
+1. Descomprime este archivo o importalo directo:
+   - En Eclipse: File -> Import... -> General -> Existing Projects into Workspace.
+   - Selecciona la carpeta 'TienditaPOS' y haz clic en 'Finish'.
+
+2. Para ejecutar:
+   - Clic derecho en 'src/application/Principal.java' -> Run As -> Java Application
+     (o dale clic al boton verde de Run seleccionando 'TienditaPOS').
+
+3. Para probar el codigo QR con tu celular:
+   - Abre la pestaña "📦 Inventario y Codigos QR".
+   - Selecciona cualquier producto (ej. Coca Cola o Doritos).
+   - Apunta la camara de tu celular al codigo QR en tu pantalla y abre el enlace.
+   - ¡Veras la ficha movil con precios oficiales y promociones en vivo!
+========================================================================
