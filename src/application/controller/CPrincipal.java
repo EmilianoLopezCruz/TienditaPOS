@@ -5,6 +5,7 @@ import application.Librerias.GeneradorTicketsPDF;
 import application.Librerias.ImpresorEtiquetasPDF;
 import application.Librerias.ListCrud;
 import application.Librerias.MotorPromocionesIA;
+import application.Librerias.ReconocedorCodigosMX;
 import application.Librerias.ServicioConsultasBD;
 import application.Librerias.ServicioReportesJasper;
 import application.reportes.ReporteBase;
@@ -1958,12 +1959,25 @@ public class CPrincipal {
         String raw = input.trim();
         String limpio = normalizarCodigoEscaneado(raw);
 
-        // 1. Coincidencia exacta con el código normalizado
+        // 1. Coincidencia exacta con el código normalizado (y sin ceros a la izquierda para UPC/EAN)
+        String sinCeros = limpio.replaceFirst("^0+", "");
         for (Producto p : listaproducto.obtenerTodos()) {
             if (p == null) continue;
-            if ((p.getCodigoBarras() != null && p.getCodigoBarras().equalsIgnoreCase(limpio))
-                    || (p.getCodigoQr() != null && p.getCodigoQr().equalsIgnoreCase(limpio))) {
+            String cb = p.getCodigoBarras();
+            String qr = p.getCodigoQr();
+            if ((cb != null && (cb.equalsIgnoreCase(limpio) || cb.replaceFirst("^0+", "").equals(sinCeros)))
+                    || (qr != null && qr.equalsIgnoreCase(limpio))) {
                 return p;
+            }
+        }
+
+        // 1b. Coincidencia por tabla de alias reales en México (ej. variantes de Agua Ciel, Sabritas, Galletas)
+        String aliasQr = ReconocedorCodigosMX.resolverSlugAlias(limpio);
+        if (aliasQr != null) {
+            for (Producto p : listaproducto.obtenerTodos()) {
+                if (p != null && p.getCodigoQr() != null && p.getCodigoQr().equalsIgnoreCase(aliasQr)) {
+                    return p;
+                }
             }
         }
 
@@ -2280,226 +2294,7 @@ public class CPrincipal {
 
     private DatosProductoDeducidos deducirDatosProducto(String codigoRaw) {
         String codigoLimpio = normalizarCodigoEscaneado(codigoRaw);
-        String codeUpper = codigoLimpio.toUpperCase();
-
-        // 1. RECONOCIMIENTO POR CÓDIGO DE BARRAS EXACTO DEL CATÁLOGO (50 PRODUCTOS)
-        if ("7501031311644".equals(codigoLimpio) || "PROD_PEPSI1L".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501031311644", "PROD_PEPSI1L", "Refresco Pepsi Cola 1L", "1 L", "Refrescos y Bebidas", "17.00", "23.00", "5");
-        }
-        if ("7501031302720".equals(codigoLimpio) || "PROD_PEPSI600".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501031302720", "PROD_PEPSI600", "Refresco Pepsi Cola 600ml", "600 ml", "Refrescos y Bebidas", "13.00", "18.00", "6");
-        }
-        if ("7501031311682".equals(codigoLimpio) || "PROD_PEPSI15L".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501031311682", "PROD_PEPSI15L", "Refresco Pepsi Cola 1.5L", "1.5 L", "Refrescos y Bebidas", "20.00", "27.00", "5");
-        }
-        if ("7501031310258".equals(codigoLimpio) || "PROD_PEPSI25L".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501031310258", "PROD_PEPSI25L", "Refresco Pepsi Cola 2.5L", "2.5 L", "Refrescos y Bebidas", "26.00", "35.00", "4");
-        }
-        if ("7501031310098".equals(codigoLimpio) || "PROD_PEPSI3L".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501031310098", "PROD_PEPSI3L", "Refresco Pepsi Cola 3L", "3 L", "Refrescos y Bebidas", "32.00", "43.00", "4");
-        }
-        if ("7501022013052".equals(codigoLimpio) || "PROD_PEPSI_BLACK".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501022013052", "PROD_PEPSI_BLACK", "Refresco Pepsi Black 600ml", "600 ml", "Refrescos y Bebidas", "13.00", "18.00", "5");
-        }
-        if ("7501055365440".equals(codigoLimpio) || "PROD_COCA600".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501055365440", "PROD_COCA600", "Coca Cola Original 600ml", "600 ml", "Refrescos y Bebidas", "14.50", "19.00", "6");
-        }
-        if ("7501055310886".equals(codigoLimpio) || "PROD_COCA15L".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501055310886", "PROD_COCA15L", "Coca Cola Original 1.5L", "1.5 L", "Refrescos y Bebidas", "22.00", "29.00", "4");
-        }
-        if ("7501055300078".equals(codigoLimpio) || "PROD_COCA25L".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501055300078", "PROD_COCA25L", "Coca Cola Original 2.5L", "2.5 L", "Refrescos y Bebidas", "29.00", "38.00", "4");
-        }
-        if ("7501055304748".equals(codigoLimpio) || "PROD_SPRITE600".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501055304748", "PROD_SPRITE600", "Refresco Sprite Lima Limón 600ml", "600 ml", "Refrescos y Bebidas", "13.50", "18.00", "5");
-        }
-        if ("7501055304724".equals(codigoLimpio) || "PROD_FANTA600".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501055304724", "PROD_FANTA600", "Refresco Fanta Naranja 600ml", "600 ml", "Refrescos y Bebidas", "13.50", "18.00", "5");
-        }
-        if ("7501031303031".equals(codigoLimpio) || "PROD_MANZANITA600".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501031303031", "PROD_MANZANITA600", "Refresco Manzanita Sol 600ml", "600 ml", "Refrescos y Bebidas", "13.00", "18.00", "5");
-        }
-        if ("7501031302819".equals(codigoLimpio) || "PROD_MIRINDA600".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501031302819", "PROD_MIRINDA600", "Refresco Mirinda Naranja 600ml", "600 ml", "Refrescos y Bebidas", "13.00", "18.00", "5");
-        }
-        if ("7501022100123".equals(codigoLimpio) || "PROD_AGUA_EPURA".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501022100123", "PROD_AGUA_EPURA", "Agua Purificada E-Pura 1L", "1 L", "Refrescos y Bebidas", "10.00", "15.00", "6");
-        }
-        if ("7501017004452".equals(codigoLimpio) || "PROD_BONAFONT".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501017004452", "PROD_BONAFONT", "Agua Purificada Bonafont 1L", "1 L", "Refrescos y Bebidas", "10.50", "15.50", "6");
-        }
-        if ("7501011115478".equals(codigoLimpio) || "PROD_SABRITAS_SAL".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011115478", "PROD_SABRITAS_SAL", "Papas Sabritas Original Sal 45g", "45 g", "Botanas y Frituras", "15.50", "21.00", "5");
-        }
-        if ("7501011115591".equals(codigoLimpio) || "PROD_SABRITAS_LIMON".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011115591", "PROD_SABRITAS_LIMON", "Papas Sabritas Limón 45g", "45 g", "Botanas y Frituras", "15.50", "21.00", "5");
-        }
-        if ("7501011131072".equals(codigoLimpio) || "PROD_DORITOS_NACHO".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011131072", "PROD_DORITOS_NACHO", "Doritos Nacho 58g", "58 g", "Botanas y Frituras", "13.00", "18.00", "5");
-        }
-        if ("7501011134261".equals(codigoLimpio) || "PROD_DORITOS_DINAMITA".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011134261", "PROD_DORITOS_DINAMITA", "Doritos Dinamita Chile Limón 65g", "65 g", "Botanas y Frituras", "14.00", "19.00", "5");
-        }
-        if ("7501011130980".equals(codigoLimpio) || "PROD_RUFFLES_QUESO".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011130980", "PROD_RUFFLES_QUESO", "Ruffles Queso 50g", "50 g", "Botanas y Frituras", "15.00", "21.00", "5");
-        }
-        if ("7501011130973".equals(codigoLimpio) || "PROD_CHEETOS_TORCIDITOS".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011130973", "PROD_CHEETOS_TORCIDITOS", "Cheetos Torciditos 55g", "55 g", "Botanas y Frituras", "11.00", "15.00", "6");
-        }
-        if ("7501011132642".equals(codigoLimpio) || "PROD_CHEETOS_FLAMIN".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011132642", "PROD_CHEETOS_FLAMIN", "Cheetos Flamin Hot 52g", "52 g", "Botanas y Frituras", "11.50", "16.00", "5");
-        }
-        if ("7501011124019".equals(codigoLimpio) || "PROD_FRITOS_LIMON".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011124019", "PROD_FRITOS_LIMON", "Fritos Sal y Limón 57g", "57 g", "Botanas y Frituras", "11.50", "16.00", "5");
-        }
-        if ("7501011127027".equals(codigoLimpio) || "PROD_TOSTITOS_VERDE".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501011127027", "PROD_TOSTITOS_VERDE", "Tostitos Salsa Verde 65g", "65 g", "Botanas y Frituras", "14.50", "20.00", "5");
-        }
-        if ("7501000140228".equals(codigoLimpio) || "PROD_CACAHUATES_KARATE".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000140228", "PROD_CACAHUATES_KARATE", "Cacahuates Japoneses Karate 150g", "150 g", "Botanas y Frituras", "12.50", "17.50", "5");
-        }
-        if ("7501000153075".equals(codigoLimpio) || "PROD_CHOKIS".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000153075", "PROD_CHOKIS", "Galletas Chokis Chocolate 76g", "76 g", "Galletas y Pan Dulce", "14.50", "20.00", "5");
-        }
-        if ("7501000153105".equals(codigoLimpio) || "PROD_EMPERADOR_CHOC".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000153105", "PROD_EMPERADOR_CHOC", "Galletas Emperador Chocolate 101g", "101 g", "Galletas y Pan Dulce", "15.00", "21.00", "5");
-        }
-        if ("7501000111457".equals(codigoLimpio) || "PROD_MARIAS_GAMESA".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000111457", "PROD_MARIAS_GAMESA", "Galletas Marías Gamesa 170g", "170 g", "Galletas y Pan Dulce", "14.00", "19.00", "6");
-        }
-        if ("7501000142307".equals(codigoLimpio) || "PROD_OREO".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000142307", "PROD_OREO", "Galletas Oreo Clásica 114g", "114 g", "Galletas y Pan Dulce", "15.50", "21.50", "5");
-        }
-        if ("7501030467024".equals(codigoLimpio) || "PROD_PRINCIPE".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501030467024", "PROD_PRINCIPE", "Galletas Príncipe Chocolate 106g", "106 g", "Galletas y Pan Dulce", "16.00", "22.00", "5");
-        }
-        if ("7501000159015".equals(codigoLimpio) || "PROD_GANSITO".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000159015", "PROD_GANSITO", "Pastelito Gansito Marinela 50g", "50 g", "Galletas y Pan Dulce", "12.00", "17.00", "6");
-        }
-        if ("7501000159022".equals(codigoLimpio) || "PROD_PINGUINOS".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000159022", "PROD_PINGUINOS", "Pastelitos Pingüinos Marinela 80g", "80 g", "Galletas y Pan Dulce", "16.00", "23.00", "5");
-        }
-        if ("7501000159046".equals(codigoLimpio) || "PROD_DONAS_BIMBO".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000159046", "PROD_DONAS_BIMBO", "Donas Azucaradas Bimbo 105g", "105 g", "Galletas y Pan Dulce", "17.50", "24.00", "5");
-        }
-        if ("7501020512345".equals(codigoLimpio) || "PROD_LECHE_LALA_ENT".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501020512345", "PROD_LECHE_LALA_ENT", "Leche Lala Entera 1L", "1 L", "Lácteos y Derivados", "21.00", "27.50", "6");
-        }
-        if ("7501020512352".equals(codigoLimpio) || "PROD_LECHE_LALA_DES".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501020512352", "PROD_LECHE_LALA_DES", "Leche Lala Deslactosada 1L", "1 L", "Lácteos y Derivados", "22.00", "29.00", "5");
-        }
-        if ("7501020521019".equals(codigoLimpio) || "PROD_LECHE_NUTRI".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501020521019", "PROD_LECHE_NUTRI", "Nutri Clásica Pasteurizada 1L", "1 L", "Lácteos y Derivados", "17.00", "22.50", "5");
-        }
-        if ("7501032398517".equals(codigoLimpio) || "PROD_DANONE_FRESA".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501032398517", "PROD_DANONE_FRESA", "Yoghurt Danone Bebible Fresa 220g", "220 g", "Lácteos y Derivados", "10.50", "14.50", "5");
-        }
-        if ("7501020531513".equals(codigoLimpio) || "PROD_QUESO_PANELA".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501020531513", "PROD_QUESO_PANELA", "Queso Panela Nochebuena 400g", "400 g", "Lácteos y Derivados", "54.00", "68.00", "3");
-        }
-        if ("7501045401234".equals(codigoLimpio) || "PROD_ATUN_DOLORES".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501045401234", "PROD_ATUN_DOLORES", "Atún Dolores en Agua 140g", "140 g", "Enlatados y Despensa", "16.50", "22.00", "6");
-        }
-        if ("7501045401241".equals(codigoLimpio) || "PROD_ATUN_DOL_ACEITE".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501045401241", "PROD_ATUN_DOL_ACEITE", "Atún Dolores en Aceite 140g", "140 g", "Enlatados y Despensa", "16.50", "22.00", "5");
-        }
-        if ("7501017001420".equals(codigoLimpio) || "PROD_FRIJOLES_COSTENA".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501017001420", "PROD_FRIJOLES_COSTENA", "Frijoles Refritos La Costeña 580g", "580 g", "Enlatados y Despensa", "14.50", "19.50", "5");
-        }
-        if ("7501005111124".equals(codigoLimpio) || "PROD_MAYONESA_MCCORMICK".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501005111124", "PROD_MAYONESA_MCCORMICK", "Mayonesa McCormick con Limón 390g", "390 g", "Enlatados y Despensa", "29.00", "38.50", "4");
-        }
-        if ("7501000911767".equals(codigoLimpio) || "PROD_MARUCHAN_POLLO".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000911767", "PROD_MARUCHAN_POLLO", "Sopa Maruchan Pollo 64g", "64 g", "Enlatados y Despensa", "12.00", "17.00", "8");
-        }
-        if ("7501000911781".equals(codigoLimpio) || "PROD_MARUCHAN_CAMARON".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501000911781", "PROD_MARUCHAN_CAMARON", "Sopa Maruchan Camarón Habanero 64g", "64 g", "Enlatados y Despensa", "12.00", "17.00", "8");
-        }
-        if ("7501058617838".equals(codigoLimpio) || "PROD_CAFE_NESCAFE".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501058617838", "PROD_CAFE_NESCAFE", "Café Soluble Nescafé Clásico 120g", "120 g", "Enlatados y Despensa", "52.00", "68.00", "4");
-        }
-        if ("7501039120616".equals(codigoLimpio) || "PROD_ACEITE_NUTRIOLI".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501039120616", "PROD_ACEITE_NUTRIOLI", "Aceite Puro de Soya Nutrioli 850ml", "850 ml", "Enlatados y Despensa", "32.00", "42.00", "4");
-        }
-        if ("7501035912345".equals(codigoLimpio) || "PROD_JABON_ROSA".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501035912345", "PROD_JABON_ROSA", "Jabón Rosa Venus 100g", "100 g", "Higiene y Limpieza", "8.50", "12.50", "6");
-        }
-        if ("7501026027909".equals(codigoLimpio) || "PROD_JABON_ZOTE".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501026027909", "PROD_JABON_ZOTE", "Jabón Zote Blanco 200g", "200 g", "Higiene y Limpieza", "13.00", "18.00", "5");
-        }
-        if ("7501025400505".equals(codigoLimpio) || "PROD_CLORALEX".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7501025400505", "PROD_CLORALEX", "Cloralex El Rendidor 950ml", "950 ml", "Higiene y Limpieza", "14.00", "19.50", "5");
-        }
-        if ("7509546055533".equals(codigoLimpio) || "PROD_COLGATE".equals(codeUpper)) {
-            return new DatosProductoDeducidos("7509546055533", "PROD_COLGATE", "Crema Dental Colgate Triple Acción 75ml", "75 ml", "Higiene y Limpieza", "17.50", "24.00", "5");
-        }
-
-        // 2. RECONOCIMIENTO INTELIGENTE DE PEPSI POR PRESENTACIÓN Y TAMAÑO EXACTO
-        if (codeUpper.contains("PEPSI") || codigoLimpio.startsWith("75010313")) {
-            // 1 Litro (Código 7501031311644, 7501031302737 o texto '1L' / '1 LITRO')
-            if (codigoLimpio.equals("7501031311644") || codigoLimpio.equals("7501031302737") || codigoLimpio.equals("7501031310138")
-                    || codeUpper.contains("1L") || codeUpper.contains("1 L") || codeUpper.contains("1LITRO") || codeUpper.contains("1 LITRO")
-                    || (codeUpper.contains("1") && !codeUpper.contains("1.5") && !codeUpper.contains("15") && !codeUpper.contains("11682") && !codeUpper.contains("600"))) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI1L", "Refresco Pepsi Cola 1L", "1 L", "Refrescos y Bebidas", "17.00", "23.00", "5");
-            }
-            // 1.5 Litros
-            if (codigoLimpio.equals("7501031311682") || codigoLimpio.equals("7501031302744") || codigoLimpio.equals("7501031302741")
-                    || codeUpper.contains("1.5") || codeUpper.contains("1_5") || codeUpper.contains("1500")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI15L", "Refresco Pepsi Cola 1.5L", "1.5 L", "Refrescos y Bebidas", "20.00", "27.00", "5");
-            }
-            // 2.5 Litros
-            if (codigoLimpio.equals("7501031310258") || codigoLimpio.equals("7501031302751") || codeUpper.contains("2.5") || codeUpper.contains("2_5")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI25L", "Refresco Pepsi Cola 2.5L", "2.5 L", "Refrescos y Bebidas", "26.00", "35.00", "4");
-            }
-            // 3 Litros
-            if (codigoLimpio.equals("7501031310098") || codigoLimpio.equals("7501031303864") || codeUpper.contains("3L") || codeUpper.contains("3 L") || codeUpper.contains("3000")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI3L", "Refresco Pepsi Cola 3L", "3 L", "Refrescos y Bebidas", "32.00", "43.00", "4");
-            }
-            // Pepsi Black
-            if (codigoLimpio.equals("7501022013052") || codigoLimpio.equals("7501031311302") || codeUpper.contains("BLACK")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI_BLACK", "Refresco Pepsi Black 600ml", "600 ml", "Refrescos y Bebidas", "13.00", "18.00", "5");
-            }
-            // Lata 355ml
-            if (codigoLimpio.equals("7501031311309") || codigoLimpio.equals("7501031300016") || codeUpper.contains("LATA") || codeUpper.contains("355")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI355", "Refresco Pepsi Cola Lata 355ml", "355 ml", "Refrescos y Bebidas", "11.00", "15.00", "5");
-            }
-            // 400ml / 500ml
-            if (codigoLimpio.equals("7501031302741") || codigoLimpio.equals("7501031301013") || codeUpper.contains("400") || codeUpper.contains("500")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI400", "Refresco Pepsi Cola 400ml", "400 ml", "Refrescos y Bebidas", "10.00", "14.00", "5");
-            }
-            // 600ml
-            if (codigoLimpio.equals("7501031302720") || codeUpper.contains("600")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI600", "Refresco Pepsi Cola 600ml", "600 ml", "Refrescos y Bebidas", "13.00", "18.00", "6");
-            }
-            // Si es Pepsi genérico sin tamaño especificado, asignar 1 Litro si tiene 1 o 600ml si no
-            return new DatosProductoDeducidos(codigoLimpio, "PROD_PEPSI1L", "Refresco Pepsi Cola 1L", "1 L", "Refrescos y Bebidas", "17.00", "23.00", "5");
-        }
-
-        // 3. RECONOCIMIENTO DE COCA-COLA Y OTRAS MARCAS
-        if (codeUpper.contains("COCA") || codigoLimpio.startsWith("75010553")) {
-            if (codeUpper.contains("1.5") || codeUpper.contains("15") || codigoLimpio.equals("7501055310886")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_COCA15L", "Coca Cola Original 1.5L", "1.5 L", "Refrescos y Bebidas", "22.00", "29.00", "4");
-            } else if (codeUpper.contains("2.5") || codeUpper.contains("25") || codigoLimpio.equals("7501055300078")) {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_COCA25L", "Coca Cola Original 2.5L", "2.5 L", "Refrescos y Bebidas", "29.00", "38.00", "4");
-            } else {
-                return new DatosProductoDeducidos(codigoLimpio, "PROD_COCA600", "Coca Cola Original 600ml", "600 ml", "Refrescos y Bebidas", "14.50", "19.00", "6");
-            }
-        }
-
-        // 4. DEDUCCIÓN POR DEFECTO PARA OTROS CÓDIGOS
-        String slug = "PROD_" + codigoLimpio.replaceAll("[^A-Za-z0-9]", "");
-        if (slug.length() > 24) slug = slug.substring(0, 24);
-        String catPorDefecto = (listacategoria.cantidad() > 0) ? listacategoria.obtenerTodos().get(0).getNombre() : "Enlatados y Despensa";
-        return new DatosProductoDeducidos(
-                codigoLimpio,
-                slug,
-                "Producto " + codigoLimpio,
-                "Pieza",
-                catPorDefecto,
-                "12.00",
-                "16.50",
-                "5"
-        );
+        return ReconocedorCodigosMX.deducirProducto(codigoLimpio, listaproducto, listacategoria);
     }
 
     private void autollenarFormularioPorCodigo() {

@@ -93,7 +93,7 @@ CATALOG_SPEC = [
     ("Refrescos y Gaseosas", "Bebidas carbonatadas y refrescos fríos", "#0284c7", [
         ("Refrescos de Cola", "Refrescos sabor cola en todas sus presentaciones", [
             ("PROD_PEPSI1L", "7501031311644", "Refresco Pepsi Cola 1L", "1 L", 17.00, 23.00, 20, 5),
-            ("PROD_PEPSI600", "7501031302720", "Refresco Pepsi Cola 600ml", "600 ml", 13.00, 18.00, 24, 6),
+            ("PROD_PEPSI600", "7501031310012", "Refresco Pepsi Cola 600ml", "600 ml", 13.00, 18.00, 24, 6),
             ("PROD_PEPSI15L", "7501031311682", "Refresco Pepsi Cola 1.5L", "1.5 L", 20.00, 27.00, 18, 5),
             ("PROD_PEPSI25L", "7501031310258", "Refresco Pepsi Cola 2.5L", "2.5 L", 26.00, 35.00, 15, 4),
             ("PROD_PEPSI3L", "7501031310098", "Refresco Pepsi Cola 3L", "3 L", 32.00, 43.00, 12, 4),
@@ -118,19 +118,19 @@ CATALOG_SPEC = [
     ]),
     ("Aguas y Bebidas Hidratantes", "Agua purificada, mineral y bebidas isotónicas", "#0ea5e9", [
         ("Agua Purificada y Mineral", "Aguas naturales y minerales embotelladas", [
-            ("PROD_AGUA_EPURA", "7501022100123", "Agua Purificada E-Pura 1L", "1 L", 10.00, 15.00, 25, 6),
-            ("PROD_BONAFONT", "7501017004452", "Agua Purificada Bonafont 1L", "1 L", 10.50, 15.50, 22, 6),
-            ("PROD_CIEL_1L", "7501055311111", "Agua Purificada Ciel 1L", "1 L", 10.00, 14.50, 24, 6),
+            ("PROD_AGUA_EPURA", "7501086801046", "Agua Purificada E-Pura 1L", "1 L", 10.00, 15.00, 25, 6),
+            ("PROD_BONAFONT", "758104100422", "Agua Purificada Bonafont 1L", "1 L", 10.50, 15.50, 22, 6),
+            ("PROD_CIEL_1L", "7501055310883", "Agua Purificada Ciel 1L", "1 L", 10.00, 14.50, 24, 6),
             ("PROD_EPURA_15L", "7501022100154", "Agua Purificada E-Pura 1.5L", "1.5 L", 12.00, 17.50, 18, 5),
             ("PROD_BONAFONT_2L", "7501017004483", "Agua Purificada Bonafont 2L", "2 L", 15.00, 21.00, 14, 4),
             ("PROD_PENAFIEL_MIN", "7501071120015", "Agua Mineral Peñafiel 600ml", "600 ml", 12.00, 17.00, 20, 5),
-            ("PROD_PENAFIEL_LIM", "7501071120046", "Peñafiel Mineral Limón 600ml", "600 ml", 13.00, 18.00, 16, 5),
+            ("PROD_CIEL_15L", "7501055304721", "Agua Purificada Ciel 1.5L", "1.5 L", 12.50, 18.00, 18, 5),
             ("PROD_TOPOCHICO_600", "7501055359011", "Agua Mineral Topo Chico 600ml", "600 ml", 13.50, 19.00, 15, 4),
-            ("PROD_CIEL_600", "7501055311104", "Agua Purificada Ciel 600ml", "600 ml", 8.00, 12.00, 30, 8),
+            ("PROD_CIEL_600", "7501055307906", "Agua Purificada Ciel 600ml", "600 ml", 8.00, 12.00, 30, 8),
             ("PROD_GARRAFON_EPURA", "7501022100994", "Garrafón Agua E-Pura 20L", "20 L", 32.00, 45.00, 10, 3),
         ]),
         ("Sueros e Isotónicos", "Bebidas rehidratantes y deportivas", [
-            ("PROD_ELECTROLIT_COCO", "7501125104213", "Electrolit Suero Coco 625ml", "625 ml", 18.00, 25.00, 18, 5),
+            ("PROD_ELECTROLIT_COCO", "7501125104411", "Electrolit Suero Coco 625ml", "625 ml", 18.00, 25.00, 18, 5),
             ("PROD_ELECTROLIT_FRESA", "7501125104220", "Electrolit Suero Fresa 625ml", "625 ml", 18.00, 25.00, 18, 5),
             ("PROD_ELECTROLIT_UVA", "7501125104237", "Electrolit Suero Uva 625ml", "625 ml", 18.00, 25.00, 15, 5),
             ("PROD_SUEROX_FRESA", "7506105608016", "Suero Oral Suerox Fresa-Kiwi 630ml", "630 ml", 16.50, 23.00, 16, 5),
@@ -170,11 +170,11 @@ CATALOG_SPEC = [
     ]),
     ("Botanas Saladas y Frituras", "Papas fritas, totopos y frituras empaquetadas", "#eab308", [
         ("Papas Fritas y Onduladas", "Papas fritas clásicas, con limón y onduladas", [
-            ("PROD_SABRITAS_SAL", "7501011115478", "Papas Sabritas Original Sal 45g", "45 g", 15.50, 21.00, 20, 5),
+            ("PROD_SABRITAS_SAL", "7501011101456", "Papas Sabritas Original Sal 45g", "45 g", 15.50, 21.00, 20, 5),
             ("PROD_SABRITAS_LIMON", "7501011115591", "Papas Sabritas Limón 45g", "45 g", 15.50, 21.00, 18, 5),
             ("PROD_SABRITAS_ADOBO", "7501011115614", "Papas Sabritas Adobadas 45g", "45 g", 15.50, 21.00, 16, 5),
-            ("PROD_SABRITAS_HAB", "7501011115652", "Papas Sabritas Receta Crujiente Flamin 45g", "45 g", 16.00, 22.00, 14, 4),
-            ("PROD_RUFFLES_QUESO", "7501011130980", "Ruffles Queso 50g", "50 g", 15.00, 21.00, 19, 5),
+            ("PROD_SABRITAS_HAB", "7500478028504", "Papas Sabritas Receta Crujiente Sal 45g", "45 g", 16.00, 22.00, 14, 4),
+            ("PROD_RUFFLES_QUESO", "7501011104099", "Ruffles Queso 50g", "50 g", 15.00, 21.00, 19, 5),
             ("PROD_RUFFLES_SAL", "7501011130997", "Ruffles Original Sal 50g", "50 g", 15.00, 21.00, 15, 5),
             ("PROD_CHIPS_JALAPENO", "7501000266010", "Papas Chips Barcel Jalapeño 46g", "46 g", 14.50, 20.00, 18, 5),
             ("PROD_CHIPS_FUEGO", "7501000266027", "Papas Chips Barcel Fuego 46g", "46 g", 14.50, 20.00, 17, 5),
@@ -182,16 +182,16 @@ CATALOG_SPEC = [
             ("PROD_PRINGLES_ORIG", "38000138416", "Pringles Original Lata 124g", "124 g", 36.00, 49.00, 10, 3),
         ]),
         ("Totopos y Frituras de Maíz", "Totopos enchilados, quesos y frituras de maíz", [
-            ("PROD_DORITOS_NACHO", "7501011131072", "Doritos Nacho 58g", "58 g", 13.00, 18.00, 22, 5),
+            ("PROD_DORITOS_NACHO", "7501011123588", "Doritos Nacho 58g", "58 g", 13.00, 18.00, 22, 5),
             ("PROD_DORITOS_DINAMITA", "7501011134261", "Doritos Dinamita Chile Limón 65g", "65 g", 14.00, 19.00, 17, 5),
-            ("PROD_DORITOS_INCOG", "7501011131126", "Doritos Incógnita 58g", "58 g", 13.50, 18.50, 16, 5),
-            ("PROD_CHEETOS_TORCIDITOS", "7501011130973", "Cheetos Torciditos 55g", "55 g", 11.00, 15.00, 24, 6),
+            ("PROD_DORITOS_INCOG", "7501011131064", "Doritos Nacho Mediano 146g", "146 g", 24.00, 32.00, 16, 5),
+            ("PROD_CHEETOS_TORCIDITOS", "7501011130975", "Cheetos Torciditos 55g", "55 g", 11.00, 15.00, 24, 6),
             ("PROD_CHEETOS_FLAMIN", "7501011132642", "Cheetos Flamin Hot 52g", "52 g", 11.50, 16.00, 20, 5),
-            ("PROD_CHEETOS_POFFS", "7501011132680", "Cheetos Poffs Queso 50g", "50 g", 11.50, 16.00, 16, 5),
-            ("PROD_FRITOS_LIMON", "7501011124019", "Fritos Sal y Limón 57g", "57 g", 11.50, 16.00, 16, 5),
+            ("PROD_CHEETOS_POFFS", "7501011130920", "Cheetos Bolitas Queso 100g", "100 g", 14.50, 20.00, 16, 5),
+            ("PROD_FRITOS_LIMON", "7500478006090", "Fritos Sal y Limón 57g", "57 g", 11.50, 16.00, 16, 5),
             ("PROD_FRITOS_CHORIZO", "7501011124026", "Fritos Chorizo y Chipotle 57g", "57 g", 11.50, 16.00, 14, 5),
             ("PROD_TOSTITOS_VERDE", "7501011127027", "Tostitos Salsa Verde 65g", "65 g", 14.50, 20.00, 15, 5),
-            ("PROD_TAKIS_FUEGO", "7501000277016", "Takis Fuego Barcel 62g", "62 g", 13.00, 18.00, 24, 6),
+            ("PROD_TAKIS_FUEGO", "7500810046272", "Takis Fuego Barcel 62g", "62 g", 13.00, 18.00, 24, 6),
         ])
     ]),
     ("Semillas, Nueces y Botanas Dulces", "Cacahuates, semillas, palomitas y chicharrones", "#ca8a04", [
@@ -222,23 +222,23 @@ CATALOG_SPEC = [
     ]),
     ("Galletas", "Galletas dulces, con chocolate, rellenas y saladas", "#9333ea", [
         ("Galletas con Chocolate y Rellenas", "Galletas con chispas, crema y cubierta", [
-            ("PROD_CHOKIS", "7501000153075", "Galletas Chokis Chocolate 76g", "76 g", 14.50, 20.00, 16, 5),
-            ("PROD_EMPERADOR_CHOC", "7501000153105", "Galletas Emperador Chocolate 101g", "101 g", 15.00, 21.00, 18, 5),
-            ("PROD_EMPERADOR_COMB", "7501000153112", "Galletas Emperador Combinado 101g", "101 g", 15.00, 21.00, 16, 5),
-            ("PROD_EMPERADOR_LIM", "7501000153129", "Galletas Emperador Limón 101g", "101 g", 15.00, 21.00, 14, 4),
-            ("PROD_OREO", "7501000142307", "Galletas Oreo Clásica 114g", "114 g", 15.50, 21.50, 17, 5),
-            ("PROD_PRINCIPE", "7501030467024", "Galletas Príncipe Chocolate 106g", "106 g", 16.00, 22.00, 15, 5),
+            ("PROD_CHOKIS", "7500478014569", "Galletas Chokis Chocolate 76g", "76 g", 14.50, 20.00, 16, 5),
+            ("PROD_EMPERADOR_CHOC", "7500478014019", "Galletas Emperador Chocolate 101g", "101 g", 15.00, 21.00, 18, 5),
+            ("PROD_EMPERADOR_COMB", "7500478015121", "Galletas Emperador Combinado 101g", "101 g", 15.00, 21.00, 16, 5),
+            ("PROD_EMPERADOR_LIM", "7500478002894", "Galletas Emperador Bolita/Limón 171g", "171 g", 20.00, 27.00, 14, 4),
+            ("PROD_OREO", "7622210827845", "Galletas Oreo Clásica 114g", "114 g", 15.50, 21.50, 17, 5),
+            ("PROD_PRINCIPE", "7501000128167", "Galletas Príncipe Chocolate 106g", "106 g", 16.00, 22.00, 15, 5),
             ("PROD_ARCOIRIS", "7501000153204", "Galletas Arcoíris Bombón 75g", "75 g", 14.00, 19.50, 16, 5),
             ("PROD_TRIKITRAKES", "7501030467055", "Galletas Triki Trakes 85g", "85 g", 14.50, 20.00, 15, 4),
             ("PROD_SPONCH", "7501030467086", "Galletas Sponch Marinela 90g", "90 g", 14.50, 20.00, 16, 4),
             ("PROD_CHOKIS_CHOCOB", "7501000153082", "Galletas Chokis Chocobase 84g", "84 g", 15.50, 21.50, 14, 4),
         ]),
         ("Galletas Tradicionales y Saladas", "Galletas marías, canelitas, saladas y surtido", [
-            ("PROD_MARIAS_GAMESA", "7501000111457", "Galletas Marías Gamesa 170g", "170 g", 14.00, 19.00, 20, 6),
-            ("PROD_CANELITAS", "7501030467116", "Galletas Canelitas Marinela 120g", "120 g", 15.00, 21.00, 18, 5),
+            ("PROD_MARIAS_GAMESA", "7500478010592", "Galletas Marías Gamesa 170g", "170 g", 14.00, 19.00, 20, 6),
+            ("PROD_CANELITAS", "7501030497981", "Galletas Canelitas Marinela 120g", "120 g", 15.00, 21.00, 18, 5),
             ("PROD_POLVORONES", "7501030467123", "Polvorones Marinela 104g", "104 g", 14.50, 20.00, 16, 5),
-            ("PROD_BARRITAS_FRESA", "7501030467154", "Barritas Fresa Marinela 67g", "67 g", 12.00, 17.00, 20, 5),
-            ("PROD_BARRITAS_PINA", "7501030467161", "Barritas Piña Marinela 67g", "67 g", 12.00, 17.00, 16, 5),
+            ("PROD_BARRITAS_FRESA", "7501000133055", "Barritas Fresa Marinela 67g", "67 g", 12.00, 17.00, 20, 5),
+            ("PROD_BARRITAS_PINA", "7501030427209", "Barritas Piña Marinela 67g", "67 g", 12.00, 17.00, 16, 5),
             ("PROD_SALADITAS_GAM", "7501000111600", "Galletas Saladitas Gamesa 137g", "137 g", 14.00, 19.50, 20, 6),
             ("PROD_CRACKETS", "7501000111655", "Galletas Crackets Gamesa 130g", "130 g", 14.00, 19.50, 16, 5),
             ("PROD_HABANERAS_INT", "7501000111709", "Galletas Habaneras Integrales 117g", "117 g", 15.00, 21.00, 12, 4),
@@ -248,9 +248,9 @@ CATALOG_SPEC = [
     ]),
     ("Pan Dulce y Panadería Empacada", "Pastelitos individuales, pan de caja y bollería", "#db2777", [
         ("Panecillos y Pastelitos", "Pastelitos rellenos y pan dulce individual", [
-            ("PROD_GANSITO", "7501000159015", "Pastelito Gansito Marinela 50g", "50 g", 12.00, 17.00, 25, 6),
-            ("PROD_PINGUINOS", "7501000159022", "Pastelitos Pingüinos Marinela 80g", "80 g", 16.00, 23.00, 20, 5),
-            ("PROD_CHOCORROLES", "7501030470014", "Chocorroles Marinela 80g", "80 g", 16.00, 23.00, 18, 5),
+            ("PROD_GANSITO", "7501000153107", "Pastelito Gansito Marinela 50g", "50 g", 12.00, 17.00, 25, 6),
+            ("PROD_PINGUINOS", "7501000153800", "Pastelitos Pingüinos Marinela 80g", "80 g", 16.00, 23.00, 20, 5),
+            ("PROD_CHOCORROLES", "7503030199254", "Chocorroles Marinela 80g", "80 g", 16.00, 23.00, 18, 5),
             ("PROD_SUBMARINOS_CHOC", "7501030470021", "Submarinos Chocolate Marinela 105g", "105 g", 17.00, 24.00, 14, 4),
             ("PROD_SUBMARINOS_FRESA", "7501030470038", "Submarinos Fresa Marinela 105g", "105 g", 17.00, 24.00, 14, 4),
             ("PROD_NAPOLITANO", "7501030470045", "Panqué Napolitano Marinela 70g", "70 g", 14.00, 20.00, 16, 4),
@@ -260,8 +260,8 @@ CATALOG_SPEC = [
             ("PROD_BIGOTES_CHOC", "7501000112041", "Bigotes Chocolate Tía Rosa 60g", "60 g", 13.50, 19.00, 18, 5),
         ]),
         ("Pan de Caja, Bollería y Tostado", "Pan blanco, integral, donas, mantecadas y tostado", [
-            ("PROD_DONAS_BIMBO", "7501000159046", "Donas Azucaradas Bimbo 105g", "105 g", 17.50, 24.00, 15, 5),
-            ("PROD_MANTECADAS_VAIN", "7501000112102", "Mantecadas Vainilla Bimbo 125g", "125 g", 19.00, 26.00, 16, 5),
+            ("PROD_DONAS_BIMBO", "7501000112425", "Donas Azucaradas Bimbo 105g", "105 g", 17.50, 24.00, 15, 5),
+            ("PROD_MANTECADAS_VAIN", "7501000112401", "Mantecadas Vainilla Bimbo 125g", "125 g", 19.00, 26.00, 16, 5),
             ("PROD_PAN_BLANCO_BIMBO", "7501000112201", "Pan Blanco Grande Bimbo 680g", "680 g", 36.00, 48.00, 14, 4),
             ("PROD_PAN_INTEGRAL_BIM", "7501000112218", "Pan Integral Grande Bimbo 680g", "680 g", 39.00, 52.00, 12, 4),
             ("PROD_MEDIAS_NOCHES", "7501000112225", "Medias Noches Bimbo 8 pzas", "340 g", 29.00, 40.00, 12, 4),
@@ -274,7 +274,7 @@ CATALOG_SPEC = [
     ]),
     ("Lácteos y Refrigerados", "Leches, yoghurts, quesos frescos y cremas", "#2563eb", [
         ("Leches Líquidas y Sabores", "Leche entera, deslactosada, light y saborizadas", [
-            ("PROD_LECHE_LALA_ENT", "7501020512345", "Leche Lala Entera 1L", "1 L", 21.00, 27.50, 18, 6),
+            ("PROD_LECHE_LALA_ENT", "7501020515343", "Leche Lala Entera 1L", "1 L", 21.00, 27.50, 18, 6),
             ("PROD_LECHE_LALA_DES", "7501020512352", "Leche Lala Deslactosada 1L", "1 L", 22.00, 29.00, 15, 5),
             ("PROD_LECHE_LALA_LIG", "7501020512369", "Leche Lala Light 1L", "1 L", 21.50, 28.00, 14, 5),
             ("PROD_LECHE_NUTRI", "7501020521019", "Nutri Clásica Pasteurizada 1L", "1 L", 17.00, 22.50, 20, 5),
@@ -378,7 +378,7 @@ CATALOG_SPEC = [
     ]),
     ("Sopas Instantáneas y Comida Rápida", "Sopas en vaso, sobres, purés y caldos concentrados", "#ef4444", [
         ("Vasos y Sobres Instantáneos", "Sopas instantáneas listas con agua caliente", [
-            ("PROD_MARUCHAN_POLLO", "041789002113", "Sopa Instantánea Maruchan Pollo 64g", "64 g", 11.50, 16.00, 30, 8),
+            ("PROD_MARUCHAN_POLLO", "0041789001918", "Sopa Instantánea Maruchan Pollo 64g", "64 g", 11.50, 16.00, 30, 8),
             ("PROD_MARUCHAN_CAMARON", "041789002120", "Sopa Instantánea Maruchan Camarón 64g", "64 g", 11.50, 16.00, 28, 8),
             ("PROD_MARUCHAN_HAB", "041789002137", "Sopa Maruchan Camarón Limón Habanero 64g", "64 g", 12.00, 17.00, 24, 6),
             ("PROD_MARUCHAN_RES", "041789002144", "Sopa Instantánea Maruchan Res 64g", "64 g", 11.50, 16.00, 22, 6),

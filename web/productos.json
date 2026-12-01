@@ -21,7 +21,7 @@
         },
         {
           "codigoQr": "PROD_PEPSI600",
-          "codigoBarras": "7501031302720",
+          "codigoBarras": "7501031310012",
           "nombre": "Refresco Pepsi Cola 600ml",
           "categoria": "REFRESCOS Y GASEOSAS",
           "subcategoria": "Refrescos de Cola",
@@ -268,7 +268,7 @@
         },
         {
           "codigoQr": "PROD_AGUA_EPURA",
-          "codigoBarras": "7501022100123",
+          "codigoBarras": "7501086801046",
           "nombre": "Agua Purificada E-Pura 1L",
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "subcategoria": "Agua Purificada y Mineral",
@@ -281,7 +281,7 @@
         },
         {
           "codigoQr": "PROD_BONAFONT",
-          "codigoBarras": "7501017004452",
+          "codigoBarras": "758104100422",
           "nombre": "Agua Purificada Bonafont 1L",
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "subcategoria": "Agua Purificada y Mineral",
@@ -294,7 +294,7 @@
         },
         {
           "codigoQr": "PROD_CIEL_1L",
-          "codigoBarras": "7501055311111",
+          "codigoBarras": "7501055310883",
           "nombre": "Agua Purificada Ciel 1L",
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "subcategoria": "Agua Purificada y Mineral",
@@ -345,17 +345,17 @@
           "imagen": "img/prod_penafiel_min.png"
         },
         {
-          "codigoQr": "PROD_PENAFIEL_LIM",
-          "codigoBarras": "7501071120046",
-          "nombre": "Peñafiel Mineral Limón 600ml",
+          "codigoQr": "PROD_CIEL_15L",
+          "codigoBarras": "7501055304721",
+          "nombre": "Agua Purificada Ciel 1.5L",
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "subcategoria": "Agua Purificada y Mineral",
-          "contenido": "600 ml",
+          "contenido": "1.5 L",
           "precio": 18.0,
-          "stock": 16,
+          "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/prod_penafiel_lim.png"
+          "imagen": "img/prod_ciel_15l.png"
         },
         {
           "codigoQr": "PROD_TOPOCHICO_600",
@@ -372,7 +372,7 @@
         },
         {
           "codigoQr": "PROD_CIEL_600",
-          "codigoBarras": "7501055311104",
+          "codigoBarras": "7501055307906",
           "nombre": "Agua Purificada Ciel 600ml",
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "subcategoria": "Agua Purificada y Mineral",
@@ -398,7 +398,7 @@
         },
         {
           "codigoQr": "PROD_ELECTROLIT_COCO",
-          "codigoBarras": "7501125104213",
+          "codigoBarras": "7501125104411",
           "nombre": "Electrolit Suero Coco 625ml",
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "subcategoria": "Sueros e Isotónicos",
@@ -788,7 +788,7 @@
         },
         {
           "codigoQr": "PROD_SABRITAS_SAL",
-          "codigoBarras": "7501011115478",
+          "codigoBarras": "7501011101456",
           "nombre": "Papas Sabritas Original Sal 45g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Papas Fritas y Onduladas",
@@ -827,8 +827,8 @@
         },
         {
           "codigoQr": "PROD_SABRITAS_HAB",
-          "codigoBarras": "7501011115652",
-          "nombre": "Papas Sabritas Receta Crujiente Flamin 45g",
+          "codigoBarras": "7500478028504",
+          "nombre": "Papas Sabritas Receta Crujiente Sal 45g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Papas Fritas y Onduladas",
           "contenido": "45 g",
@@ -840,7 +840,7 @@
         },
         {
           "codigoQr": "PROD_RUFFLES_QUESO",
-          "codigoBarras": "7501011130980",
+          "codigoBarras": "7501011104099",
           "nombre": "Ruffles Queso 50g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Papas Fritas y Onduladas",
@@ -918,7 +918,7 @@
         },
         {
           "codigoQr": "PROD_DORITOS_NACHO",
-          "codigoBarras": "7501011131072",
+          "codigoBarras": "7501011123588",
           "nombre": "Doritos Nacho 58g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Totopos y Frituras de Maíz",
@@ -944,12 +944,12 @@
         },
         {
           "codigoQr": "PROD_DORITOS_INCOG",
-          "codigoBarras": "7501011131126",
-          "nombre": "Doritos Incógnita 58g",
+          "codigoBarras": "7501011131064",
+          "nombre": "Doritos Nacho Mediano 146g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Totopos y Frituras de Maíz",
-          "contenido": "58 g",
-          "precio": 18.5,
+          "contenido": "146 g",
+          "precio": 32.0,
           "stock": 16,
           "disponible": true,
           "promo": null,
@@ -957,7 +957,7 @@
         },
         {
           "codigoQr": "PROD_CHEETOS_TORCIDITOS",
-          "codigoBarras": "7501011130973",
+          "codigoBarras": "7501011130975",
           "nombre": "Cheetos Torciditos 55g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Totopos y Frituras de Maíz",
@@ -983,12 +983,12 @@
         },
         {
           "codigoQr": "PROD_CHEETOS_POFFS",
-          "codigoBarras": "7501011132680",
-          "nombre": "Cheetos Poffs Queso 50g",
+          "codigoBarras": "7501011130920",
+          "nombre": "Cheetos Bolitas Queso 100g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Totopos y Frituras de Maíz",
-          "contenido": "50 g",
-          "precio": 16.0,
+          "contenido": "100 g",
+          "precio": 20.0,
           "stock": 16,
           "disponible": true,
           "promo": null,
@@ -996,7 +996,7 @@
         },
         {
           "codigoQr": "PROD_FRITOS_LIMON",
-          "codigoBarras": "7501011124019",
+          "codigoBarras": "7500478006090",
           "nombre": "Fritos Sal y Limón 57g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Totopos y Frituras de Maíz",
@@ -1035,7 +1035,7 @@
         },
         {
           "codigoQr": "PROD_TAKIS_FUEGO",
-          "codigoBarras": "7501000277016",
+          "codigoBarras": "7500810046272",
           "nombre": "Takis Fuego Barcel 62g",
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "subcategoria": "Totopos y Frituras de Maíz",
@@ -1308,7 +1308,7 @@
         },
         {
           "codigoQr": "PROD_CHOKIS",
-          "codigoBarras": "7501000153075",
+          "codigoBarras": "7500478014569",
           "nombre": "Galletas Chokis Chocolate 76g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas con Chocolate y Rellenas",
@@ -1321,7 +1321,7 @@
         },
         {
           "codigoQr": "PROD_EMPERADOR_CHOC",
-          "codigoBarras": "7501000153105",
+          "codigoBarras": "7500478014019",
           "nombre": "Galletas Emperador Chocolate 101g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas con Chocolate y Rellenas",
@@ -1334,7 +1334,7 @@
         },
         {
           "codigoQr": "PROD_EMPERADOR_COMB",
-          "codigoBarras": "7501000153112",
+          "codigoBarras": "7500478015121",
           "nombre": "Galletas Emperador Combinado 101g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas con Chocolate y Rellenas",
@@ -1347,12 +1347,12 @@
         },
         {
           "codigoQr": "PROD_EMPERADOR_LIM",
-          "codigoBarras": "7501000153129",
-          "nombre": "Galletas Emperador Limón 101g",
+          "codigoBarras": "7500478002894",
+          "nombre": "Galletas Emperador Bolita/Limón 171g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas con Chocolate y Rellenas",
-          "contenido": "101 g",
-          "precio": 21.0,
+          "contenido": "171 g",
+          "precio": 27.0,
           "stock": 14,
           "disponible": true,
           "promo": null,
@@ -1360,7 +1360,7 @@
         },
         {
           "codigoQr": "PROD_OREO",
-          "codigoBarras": "7501000142307",
+          "codigoBarras": "7622210827845",
           "nombre": "Galletas Oreo Clásica 114g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas con Chocolate y Rellenas",
@@ -1373,7 +1373,7 @@
         },
         {
           "codigoQr": "PROD_PRINCIPE",
-          "codigoBarras": "7501030467024",
+          "codigoBarras": "7501000128167",
           "nombre": "Galletas Príncipe Chocolate 106g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas con Chocolate y Rellenas",
@@ -1438,7 +1438,7 @@
         },
         {
           "codigoQr": "PROD_MARIAS_GAMESA",
-          "codigoBarras": "7501000111457",
+          "codigoBarras": "7500478010592",
           "nombre": "Galletas Marías Gamesa 170g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas Tradicionales y Saladas",
@@ -1451,7 +1451,7 @@
         },
         {
           "codigoQr": "PROD_CANELITAS",
-          "codigoBarras": "7501030467116",
+          "codigoBarras": "7501030497981",
           "nombre": "Galletas Canelitas Marinela 120g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas Tradicionales y Saladas",
@@ -1477,7 +1477,7 @@
         },
         {
           "codigoQr": "PROD_BARRITAS_FRESA",
-          "codigoBarras": "7501030467154",
+          "codigoBarras": "7501000133055",
           "nombre": "Barritas Fresa Marinela 67g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas Tradicionales y Saladas",
@@ -1490,7 +1490,7 @@
         },
         {
           "codigoQr": "PROD_BARRITAS_PINA",
-          "codigoBarras": "7501030467161",
+          "codigoBarras": "7501030427209",
           "nombre": "Barritas Piña Marinela 67g",
           "categoria": "GALLETAS",
           "subcategoria": "Galletas Tradicionales y Saladas",
@@ -1568,7 +1568,7 @@
         },
         {
           "codigoQr": "PROD_GANSITO",
-          "codigoBarras": "7501000159015",
+          "codigoBarras": "7501000153107",
           "nombre": "Pastelito Gansito Marinela 50g",
           "categoria": "PAN DULCE Y PANADERÍA EMPACADA",
           "subcategoria": "Panecillos y Pastelitos",
@@ -1581,7 +1581,7 @@
         },
         {
           "codigoQr": "PROD_PINGUINOS",
-          "codigoBarras": "7501000159022",
+          "codigoBarras": "7501000153800",
           "nombre": "Pastelitos Pingüinos Marinela 80g",
           "categoria": "PAN DULCE Y PANADERÍA EMPACADA",
           "subcategoria": "Panecillos y Pastelitos",
@@ -1594,7 +1594,7 @@
         },
         {
           "codigoQr": "PROD_CHOCORROLES",
-          "codigoBarras": "7501030470014",
+          "codigoBarras": "7503030199254",
           "nombre": "Chocorroles Marinela 80g",
           "categoria": "PAN DULCE Y PANADERÍA EMPACADA",
           "subcategoria": "Panecillos y Pastelitos",
@@ -1698,7 +1698,7 @@
         },
         {
           "codigoQr": "PROD_DONAS_BIMBO",
-          "codigoBarras": "7501000159046",
+          "codigoBarras": "7501000112425",
           "nombre": "Donas Azucaradas Bimbo 105g",
           "categoria": "PAN DULCE Y PANADERÍA EMPACADA",
           "subcategoria": "Pan de Caja, Bollería y Tostado",
@@ -1711,7 +1711,7 @@
         },
         {
           "codigoQr": "PROD_MANTECADAS_VAIN",
-          "codigoBarras": "7501000112102",
+          "codigoBarras": "7501000112401",
           "nombre": "Mantecadas Vainilla Bimbo 125g",
           "categoria": "PAN DULCE Y PANADERÍA EMPACADA",
           "subcategoria": "Pan de Caja, Bollería y Tostado",
@@ -1828,7 +1828,7 @@
         },
         {
           "codigoQr": "PROD_LECHE_LALA_ENT",
-          "codigoBarras": "7501020512345",
+          "codigoBarras": "7501020515343",
           "nombre": "Leche Lala Entera 1L",
           "categoria": "LÁCTEOS Y REFRIGERADOS",
           "subcategoria": "Leches Líquidas y Sabores",
@@ -2868,7 +2868,7 @@
         },
         {
           "codigoQr": "PROD_MARUCHAN_POLLO",
-          "codigoBarras": "041789002113",
+          "codigoBarras": "0041789001918",
           "nombre": "Sopa Instantánea Maruchan Pollo 64g",
           "categoria": "SOPAS INSTANTÁNEAS Y COMIDA RÁPIDA",
           "subcategoria": "Vasos y Sobres Instantáneos",
