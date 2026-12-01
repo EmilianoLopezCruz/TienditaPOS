@@ -5,6 +5,7 @@ import application.Librerias.GeneradorTicketsPDF;
 import application.Librerias.ImpresorEtiquetasPDF;
 import application.Librerias.ListCrud;
 import application.Librerias.MotorPromocionesIA;
+import application.Librerias.PublicadorNube;
 import application.Librerias.ReconocedorCodigosMX;
 import application.Librerias.ServicioConsultasBD;
 import application.Librerias.ServicioReportesJasper;
@@ -111,9 +112,23 @@ public class CPrincipal {
         actualizarBadgeAlertas();
         actualizarEtiquetasTiles();
 
-        // Mostrar URL base del servidor móvil QR, estado BD y fecha actual
+        // Mostrar URL pública en línea + IP local y escuchar republicaciones automáticas en la nube
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
-        this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n" + ServidorQR.obtenerUrlBase());
+        this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlBase() + "\n💻 " + ServidorQR.obtenerUrlLocal());
+        ServidorQR.setOnUrlPublicaActualizada(urlPublica -> javafx.application.Platform.runLater(() -> {
+            if (this.vista.getLblServidorInfo() != null) {
+                this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + urlPublica + "\n💻 " + ServidorQR.obtenerUrlLocal());
+            }
+            Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
+            if (sel != null) {
+                actualizarVistaQR(sel.getCodigoQr(), sel.getNombre(), sel.getContenidoNeto(), sel.getPrecioVenta());
+            }
+            if (this.vista.getLblStatusCambioRapido() != null
+                    && this.vista.getLblStatusCambioRapido().getText().contains("Publicando")) {
+                this.vista.getLblStatusCambioRapido().setText("✅ ¡Cambio publicado EN LÍNEA! (" + urlPublica + ")");
+                this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
+            }
+        }));
         if (this.vista.getLblFechaHoy() != null) {
             String fechaCorta = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.forLanguageTag("es-MX")));
             this.vista.getLblFechaHoy().setText(fechaCorta);
@@ -682,13 +697,13 @@ public class CPrincipal {
             }
         });
 
-        // Botón abrir vista cliente en navegador (Portal Local en Tiempo Real)
+        // Botón abrir vista cliente en navegador (EN LÍNEA en la nube)
         this.vista.getBtnAbrirUrlCliente().setOnAction(e -> {
             try {
                 Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
                 String url = (sel != null)
-                        ? ServidorQR.obtenerUrlPortalLocalProducto(sel.getCodigoQr())
-                        : ServidorQR.obtenerUrlLocalhost() + "/";
+                        ? ServidorQR.obtenerUrlProducto(sel.getCodigoQr())
+                        : ServidorQR.obtenerUrlBase();
                 Desktop.getDesktop().browse(new URI(url));
             } catch (Exception ex) {
                 mostrarAlerta("Error", "No se pudo abrir el navegador: " + ex.getMessage());
@@ -2480,8 +2495,8 @@ public class CPrincipal {
         sincronizarProductosJsonEnDisco();
 
         if (this.vista.getLblStatusCambioRapido() != null) {
-            this.vista.getLblStatusCambioRapido().setText("✅ ¡Precio $" + pVentaFmt + " y Stock (" + stockFmt + ") guardados y publicados en tiempo real!");
-            this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
+            this.vista.getLblStatusCambioRapido().setText("⏳ Guardado en BD ($" + pVentaFmt + "). Publicando actualización EN LÍNEA...");
+            this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1; -fx-font-weight: bold;");
         }
     }
 
@@ -2754,8 +2769,12 @@ public class CPrincipal {
             File webDir = new File("web");
             if (!webDir.exists()) webDir = new File(System.getProperty("user.dir"), "web");
             if (!webDir.exists()) webDir = new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web");
+            String jsonVivo = ServidorQR.generarJsonCatalogoVivo();
             File jsonFile = new File(webDir, "productos.json");
-            java.nio.file.Files.writeString(jsonFile.toPath(), ServidorQR.generarJsonCatalogoVivo(), StandardCharsets.UTF_8);
+            java.nio.file.Files.writeString(jsonFile.toPath(), jsonVivo, StandardCharsets.UTF_8);
+
+            // Republicar en la nube (ship.page por HTTPS 443) de forma asíncrona
+            PublicadorNube.publicarAsync(webDir, jsonVivo, nuevaUrl -> {});
         } catch (Exception e) {
             System.err.println("⚠️ Error sincronizando productos.json en disco: " + e.getMessage());
         }

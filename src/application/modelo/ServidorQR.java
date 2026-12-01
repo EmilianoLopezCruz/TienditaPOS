@@ -23,6 +23,7 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 public class ServidorQR {
     private static HttpServer servidor;
@@ -31,8 +32,28 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
+    public static final String URL_HOST_PUBLICO = "https://honored-family-4j75z.ship.place";
+    private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
+    private static volatile Consumer<String> onUrlPublicaListener = null;
 
     private static volatile List<PromocionSugerida> promocionesIA = new ArrayList<>();
+
+    private static String cargarUrlPublicaInicial() {
+        File[] candidatos = new File[] {
+                new File("deployed_url.txt"),
+                new File(System.getProperty("user.dir"), "deployed_url.txt"),
+                new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\deployed_url.txt")
+        };
+        for (File f : candidatos) {
+            if (f.exists() && f.isFile()) {
+                try {
+                    String s = Files.readString(f.toPath(), StandardCharsets.UTF_8).trim().replaceAll("/+$", "");
+                    if (s.startsWith("http")) return s;
+                } catch (Exception ignored) {}
+            }
+        }
+        return URL_HOST_PUBLICO;
+    }
 
     public static synchronized void actualizarPromocionesIA(List<PromocionSugerida> nuevas) {
         if (nuevas == null) {
@@ -112,7 +133,7 @@ public class ServidorQR {
 
             servidor.start();
             System.out.println("🚀 Servidor Web QR Local iniciado en: " + obtenerUrlLocal());
-            System.out.println("🌐 Portal Web en Línea (Datos Móviles / Internet): " + URL_HOST_PUBLICO);
+            System.out.println("🌐 Portal Web en Línea (Datos Móviles / Internet): " + urlPublicaNube);
         } catch (Exception e) {
             System.err.println("❌ Error en servidor QR: " + e.getMessage());
         }
@@ -163,6 +184,23 @@ public class ServidorQR {
         }
     }
 
+    public static void actualizarUrlPublicaNube(String nuevaUrl) {
+        if (nuevaUrl == null || !nuevaUrl.startsWith("http")) return;
+        urlPublicaNube = nuevaUrl.replaceAll("/+$", "");
+        Consumer<String> cb = onUrlPublicaListener;
+        if (cb != null) {
+            cb.accept(urlPublicaNube);
+        }
+    }
+
+    public static void setOnUrlPublicaActualizada(Consumer<String> listener) {
+        onUrlPublicaListener = listener;
+        String actual = urlPublicaNube;
+        if (listener != null && actual != null) {
+            listener.accept(actual);
+        }
+    }
+
     public static String getIpLocal() {
         return ipLocal;
     }
@@ -171,10 +209,8 @@ public class ServidorQR {
         return puerto;
     }
 
-    public static final String URL_HOST_PUBLICO = "https://honored-family-4j75z.ship.place";
-
     public static String obtenerUrlBase() {
-        return obtenerUrlLocal();
+        return urlPublicaNube;
     }
 
     public static String obtenerUrlLocal() {
@@ -187,7 +223,7 @@ public class ServidorQR {
 
     public static String obtenerUrlProducto(String codigoQr) {
         String cod = (codigoQr == null) ? "" : URLEncoder.encode(codigoQr.trim(), StandardCharsets.UTF_8);
-        return obtenerUrlLocal() + "/producto?codigo=" + cod;
+        return urlPublicaNube + "/?codigo=" + cod;
     }
 
     public static String obtenerUrlPortalLocalProducto(String codigoQr) {

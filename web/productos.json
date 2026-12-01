@@ -1,4 +1,5 @@
 {
+  "version": 1796167559349,
   "tiendas": {
     "tiendita": {
       "nombre": "Tiendita de la Esquina",
@@ -12,7 +13,7 @@
           "nombre": "Refresco Pepsi Cola 1L",
           "categoria": "REFRESCOS Y GASEOSAS",
           "contenido": "1 L",
-          "precio": 20.00,
+          "precio": 67.00,
           "stock": 20,
           "disponible": true,
           "promo": null,
@@ -124,7 +125,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/coca_600ml.jpg"
+          "imagen": "img/prod_coca_lata.png"
         },
         {
           "codigoQr": "PROD_SPRITE600",
@@ -184,7 +185,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sidral_600.png"
         },
         {
           "codigoQr": "PROD_SQUIRT_600",
@@ -196,7 +197,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_squirt_600.png"
         },
         {
           "codigoQr": "PROD_FRESCA_600",
@@ -208,7 +209,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_fresca_600.png"
         },
         {
           "codigoQr": "PROD_JARRITOS_TAM",
@@ -220,7 +221,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jarritos_tam.png"
         },
         {
           "codigoQr": "PROD_JARRITOS_PINA",
@@ -232,7 +233,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jarritos_pina.png"
         },
         {
           "codigoQr": "PROD_7UP_600",
@@ -244,7 +245,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_7up_600.png"
         },
         {
           "codigoQr": "PROD_AGUA_EPURA",
@@ -280,7 +281,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_ciel_1l.png"
         },
         {
           "codigoQr": "PROD_EPURA_15L",
@@ -292,7 +293,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/agua_epura.jpg"
+          "imagen": "img/prod_epura_15l.png"
         },
         {
           "codigoQr": "PROD_BONAFONT_2L",
@@ -304,7 +305,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/agua_bonafont.jpg"
+          "imagen": "img/prod_bonafont_2l.png"
         },
         {
           "codigoQr": "PROD_PENAFIEL_MIN",
@@ -316,7 +317,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_penafiel_min.png"
         },
         {
           "codigoQr": "PROD_CIEL_15L",
@@ -328,7 +329,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_ciel_15l.png"
         },
         {
           "codigoQr": "PROD_TOPOCHICO_600",
@@ -340,7 +341,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_topochico_600.png"
         },
         {
           "codigoQr": "PROD_CIEL_600",
@@ -352,7 +353,7 @@
           "stock": 2,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_ciel_600.png"
         },
         {
           "codigoQr": "PROD_GARRAFON_EPURA",
@@ -364,7 +365,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/agua_epura.jpg"
+          "imagen": "img/prod_garrafon_epura.png"
         },
         {
           "codigoQr": "PROD_ELECTROLIT_COCO",
@@ -376,7 +377,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_electrolit_coco.png"
         },
         {
           "codigoQr": "PROD_ELECTROLIT_FRESA",
@@ -388,7 +389,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_electrolit_fresa.png"
         },
         {
           "codigoQr": "PROD_ELECTROLIT_UVA",
@@ -400,7 +401,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_electrolit_uva.png"
         },
         {
           "codigoQr": "PROD_SUEROX_FRESA",
@@ -412,7 +413,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_suerox_fresa.png"
         },
         {
           "codigoQr": "PROD_SUEROX_MORA",
@@ -424,7 +425,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_suerox_mora.png"
         },
         {
           "codigoQr": "PROD_GATORADE_PONCHE",
@@ -436,7 +437,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_gatorade_ponche.png"
         },
         {
           "codigoQr": "PROD_GATORADE_NARANJA",
@@ -448,7 +449,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_gatorade_naranja.png"
         },
         {
           "codigoQr": "PROD_POWERADE_MORAS",
@@ -460,7 +461,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_powerade_moras.png"
         },
         {
           "codigoQr": "PROD_POWERADE_UVA",
@@ -472,7 +473,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_powerade_uva.png"
         },
         {
           "codigoQr": "PROD_GATORADE_1L",
@@ -484,7 +485,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_gatorade_1l.png"
         },
         {
           "codigoQr": "PROD_JUMEX_MANGO",
@@ -496,7 +497,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jumex_mango.png"
         },
         {
           "codigoQr": "PROD_JUMEX_DURAZNO",
@@ -508,7 +509,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jumex_durazno.png"
         },
         {
           "codigoQr": "PROD_JUMEX_MANZANA",
@@ -520,7 +521,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jumex_manzana.png"
         },
         {
           "codigoQr": "PROD_BOING_MANGO",
@@ -532,7 +533,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_boing_mango.png"
         },
         {
           "codigoQr": "PROD_BOING_GUAYABA",
@@ -544,7 +545,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_boing_guayaba.png"
         },
         {
           "codigoQr": "PROD_BOING_FRESA",
@@ -556,7 +557,7 @@
           "stock": 26,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_boing_fresa.png"
         },
         {
           "codigoQr": "PROD_DELVALLE_NAR",
@@ -568,7 +569,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_delvalle_nar.png"
         },
         {
           "codigoQr": "PROD_DELVALLE_MANGO",
@@ -580,7 +581,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_delvalle_mango.png"
         },
         {
           "codigoQr": "PROD_PAU_PAU_FRUT",
@@ -592,7 +593,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pau_pau_frut.png"
         },
         {
           "codigoQr": "PROD_ADES_SOYA",
@@ -604,7 +605,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_ades_soya.png"
         },
         {
           "codigoQr": "PROD_FUZETEA_VERDE",
@@ -616,7 +617,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_fuzetea_verde.png"
         },
         {
           "codigoQr": "PROD_FUZETEA_NEGRO",
@@ -628,7 +629,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_fuzetea_negro.png"
         },
         {
           "codigoQr": "PROD_ARIZONA_MANGO",
@@ -640,7 +641,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_arizona_mango.png"
         },
         {
           "codigoQr": "PROD_ARIZONA_SANDIA",
@@ -652,7 +653,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_arizona_sandia.png"
         },
         {
           "codigoQr": "PROD_MONSTER_ORIG",
@@ -664,7 +665,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_monster_orig.png"
         },
         {
           "codigoQr": "PROD_MONSTER_ULTRA",
@@ -676,7 +677,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_monster_ultra.png"
         },
         {
           "codigoQr": "PROD_REDBULL_250",
@@ -688,7 +689,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_redbull_250.png"
         },
         {
           "codigoQr": "PROD_VIVE100_ORIG",
@@ -700,7 +701,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_vive100_orig.png"
         },
         {
           "codigoQr": "PROD_VOLT_BLUE",
@@ -712,7 +713,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_volt_blue.png"
         },
         {
           "codigoQr": "PROD_PREDATOR_473",
@@ -724,7 +725,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_predator_473.png"
         },
         {
           "codigoQr": "PROD_SABRITAS_SAL",
@@ -760,7 +761,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/sabritas_sal.jpg"
+          "imagen": "img/prod_sabritas_adobo.png"
         },
         {
           "codigoQr": "PROD_SABRITAS_HAB",
@@ -772,7 +773,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/sabritas_sal.jpg"
+          "imagen": "img/prod_sabritas_hab.png"
         },
         {
           "codigoQr": "PROD_RUFFLES_QUESO",
@@ -796,7 +797,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/ruffles_queso.jpg"
+          "imagen": "img/prod_ruffles_sal.png"
         },
         {
           "codigoQr": "PROD_CHIPS_JALAPENO",
@@ -808,7 +809,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chips_jalapeno.png"
         },
         {
           "codigoQr": "PROD_CHIPS_FUEGO",
@@ -820,7 +821,7 @@
           "stock": 17,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chips_fuego.png"
         },
         {
           "codigoQr": "PROD_CHIPS_SAL",
@@ -832,7 +833,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chips_sal.png"
         },
         {
           "codigoQr": "PROD_PRINGLES_ORIG",
@@ -844,7 +845,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pringles_orig.png"
         },
         {
           "codigoQr": "PROD_DORITOS_NACHO",
@@ -880,7 +881,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/doritos_nacho.jpg"
+          "imagen": "img/prod_doritos_incog.png"
         },
         {
           "codigoQr": "PROD_CHEETOS_TORCIDITOS",
@@ -916,7 +917,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/cheetos_torciditos.jpg"
+          "imagen": "img/prod_cheetos_poffs.png"
         },
         {
           "codigoQr": "PROD_FRITOS_LIMON",
@@ -940,7 +941,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/fritos_limon.jpg"
+          "imagen": "img/prod_fritos_chorizo.png"
         },
         {
           "codigoQr": "PROD_TOSTITOS_VERDE",
@@ -964,7 +965,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_takis_fuego.png"
         },
         {
           "codigoQr": "PROD_CACAHUATES_KARATE",
@@ -988,7 +989,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_hotnuts_orig.png"
         },
         {
           "codigoQr": "PROD_KACANG_FLAMIN",
@@ -1000,7 +1001,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_kacang_flamin.png"
         },
         {
           "codigoQr": "PROD_KACANG_SAL",
@@ -1012,7 +1013,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_kacang_sal.png"
         },
         {
           "codigoQr": "PROD_MAFER_SURTIDO",
@@ -1024,7 +1025,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mafer_surtido.png"
         },
         {
           "codigoQr": "PROD_MAFER_JAP",
@@ -1036,7 +1037,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mafer_jap.png"
         },
         {
           "codigoQr": "PROD_PISTACHES_WON",
@@ -1048,7 +1049,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pistaches_won.png"
         },
         {
           "codigoQr": "PROD_PEPITAS_VERDE",
@@ -1060,7 +1061,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pepitas_verde.png"
         },
         {
           "codigoQr": "PROD_GIRASOL_SOL",
@@ -1072,7 +1073,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_girasol_sol.png"
         },
         {
           "codigoQr": "PROD_NUECES_MIX",
@@ -1084,7 +1085,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_nueces_mix.png"
         },
         {
           "codigoQr": "PROD_ACTII_MANTEQ",
@@ -1096,7 +1097,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_actii_manteq.png"
         },
         {
           "codigoQr": "PROD_ACTII_EXTRA",
@@ -1108,7 +1109,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_actii_extra.png"
         },
         {
           "codigoQr": "PROD_ACTII_CHILE",
@@ -1120,7 +1121,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_actii_chile.png"
         },
         {
           "codigoQr": "PROD_ACTII_BOLSA",
@@ -1132,7 +1133,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_actii_bolsa.png"
         },
         {
           "codigoQr": "PROD_CHURRUMAIS",
@@ -1144,7 +1145,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_churrumais.png"
         },
         {
           "codigoQr": "PROD_RANCHERITOS",
@@ -1156,7 +1157,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_rancheritos.png"
         },
         {
           "codigoQr": "PROD_SABRITONES",
@@ -1168,7 +1169,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sabritones.png"
         },
         {
           "codigoQr": "PROD_CHICHARRON_BAR",
@@ -1180,7 +1181,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chicharron_bar.png"
         },
         {
           "codigoQr": "PROD_RUNNER_FUEGO",
@@ -1192,7 +1193,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_runner_fuego.png"
         },
         {
           "codigoQr": "PROD_CRUJITOS_QUESO",
@@ -1204,7 +1205,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/queso_panela.jpg"
+          "imagen": "img/prod_crujitos_queso.png"
         },
         {
           "codigoQr": "PROD_CHOKIS",
@@ -1240,7 +1241,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/emperador_choc.jpg"
+          "imagen": "img/prod_emperador_comb.png"
         },
         {
           "codigoQr": "PROD_EMPERADOR_LIM",
@@ -1252,7 +1253,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/emperador_choc.jpg"
+          "imagen": "img/prod_emperador_lim.png"
         },
         {
           "codigoQr": "PROD_OREO",
@@ -1288,7 +1289,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_arcoiris.png"
         },
         {
           "codigoQr": "PROD_TRIKITRAKES",
@@ -1300,7 +1301,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_trikitrakes.png"
         },
         {
           "codigoQr": "PROD_SPONCH",
@@ -1312,7 +1313,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sponch.png"
         },
         {
           "codigoQr": "PROD_CHOKIS_CHOCOB",
@@ -1324,7 +1325,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/chokis.jpg"
+          "imagen": "img/prod_chokis_chocob.png"
         },
         {
           "codigoQr": "PROD_MARIAS_GAMESA",
@@ -1348,7 +1349,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_canelitas.png"
         },
         {
           "codigoQr": "PROD_POLVORONES",
@@ -1360,7 +1361,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_polvorones.png"
         },
         {
           "codigoQr": "PROD_BARRITAS_FRESA",
@@ -1372,7 +1373,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barritas_fresa.png"
         },
         {
           "codigoQr": "PROD_BARRITAS_PINA",
@@ -1384,7 +1385,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barritas_pina.png"
         },
         {
           "codigoQr": "PROD_SALADITAS_GAM",
@@ -1396,7 +1397,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_saladitas_gam.png"
         },
         {
           "codigoQr": "PROD_CRACKETS",
@@ -1408,7 +1409,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_crackets.png"
         },
         {
           "codigoQr": "PROD_HABANERAS_INT",
@@ -1420,7 +1421,7 @@
           "stock": 0,
           "disponible": false,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_habaneras_int.png"
         },
         {
           "codigoQr": "PROD_ANIMALITOS_GAM",
@@ -1432,7 +1433,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_animalitos_gam.png"
         },
         {
           "codigoQr": "PROD_FLORENTINAS",
@@ -1444,7 +1445,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_florentinas.png"
         },
         {
           "codigoQr": "PROD_GANSITO",
@@ -1480,7 +1481,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chocorroles.png"
         },
         {
           "codigoQr": "PROD_SUBMARINOS_CHOC",
@@ -1492,7 +1493,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_submarinos_choc.png"
         },
         {
           "codigoQr": "PROD_SUBMARINOS_FRESA",
@@ -1504,7 +1505,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_submarinos_fresa.png"
         },
         {
           "codigoQr": "PROD_NAPOLITANO",
@@ -1516,7 +1517,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_napolitano.png"
         },
         {
           "codigoQr": "PROD_NITO_BIMBO",
@@ -1528,7 +1529,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_nito_bimbo.png"
         },
         {
           "codigoQr": "PROD_ROLES_GLASEADOS",
@@ -1540,7 +1541,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_roles_glaseados.png"
         },
         {
           "codigoQr": "PROD_CONCHAS_BIMBO",
@@ -1552,7 +1553,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_conchas_bimbo.png"
         },
         {
           "codigoQr": "PROD_BIGOTES_CHOC",
@@ -1564,7 +1565,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_bigotes_choc.png"
         },
         {
           "codigoQr": "PROD_DONAS_BIMBO",
@@ -1588,7 +1589,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mantecadas_vain.png"
         },
         {
           "codigoQr": "PROD_PAN_BLANCO_BIMBO",
@@ -1600,7 +1601,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pan_blanco_bimbo.png"
         },
         {
           "codigoQr": "PROD_PAN_INTEGRAL_BIM",
@@ -1612,7 +1613,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pan_integral_bim.png"
         },
         {
           "codigoQr": "PROD_MEDIAS_NOCHES",
@@ -1624,7 +1625,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_medias_noches.png"
         },
         {
           "codigoQr": "PROD_BIMBOLLOS",
@@ -1636,7 +1637,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_bimbollos.png"
         },
         {
           "codigoQr": "PROD_PAN_TOSTADO",
@@ -1648,7 +1649,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pan_tostado.png"
         },
         {
           "codigoQr": "PROD_DORADITAS_TR",
@@ -1660,7 +1661,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_doraditas_tr.png"
         },
         {
           "codigoQr": "PROD_TORTILLINAS_12",
@@ -1672,7 +1673,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_tortillinas_12.png"
         },
         {
           "codigoQr": "PROD_REBANADAS_BIMBO",
@@ -1684,7 +1685,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_rebanadas_bimbo.png"
         },
         {
           "codigoQr": "PROD_LECHE_LALA_ENT",
@@ -1720,7 +1721,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/leche_lala_entera.jpg"
+          "imagen": "img/prod_leche_lala_lig.png"
         },
         {
           "codigoQr": "PROD_LECHE_NUTRI",
@@ -1744,7 +1745,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_alpura_clasica.png"
         },
         {
           "codigoQr": "PROD_ALPURA_DESLAC",
@@ -1756,7 +1757,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_alpura_deslac.png"
         },
         {
           "codigoQr": "PROD_SANTACLARA_ENT",
@@ -1768,7 +1769,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_santaclara_ent.png"
         },
         {
           "codigoQr": "PROD_HERSHEY_CHOC_200",
@@ -1780,7 +1781,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_hershey_choc_200.png"
         },
         {
           "codigoQr": "PROD_YOMI_LALA_CHOC",
@@ -1792,7 +1793,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/leche_lala_entera.jpg"
+          "imagen": "img/prod_yomi_lala_choc.png"
         },
         {
           "codigoQr": "PROD_CLAVEL_EVAP",
@@ -1804,7 +1805,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_clavel_evap.png"
         },
         {
           "codigoQr": "PROD_DANONE_FRESA",
@@ -1828,7 +1829,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/danone_fresa.jpg"
+          "imagen": "img/prod_danone_manzana.png"
         },
         {
           "codigoQr": "PROD_YOPLAIT_FRESA",
@@ -1840,7 +1841,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_yoplait_fresa.png"
         },
         {
           "codigoQr": "PROD_ACTIVIA_CIRUELA",
@@ -1852,7 +1853,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_activia_ciruela.png"
         },
         {
           "codigoQr": "PROD_QUESO_PANELA",
@@ -1876,7 +1877,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/queso_panela.jpg"
+          "imagen": "img/prod_queso_oaxaca.png"
         },
         {
           "codigoQr": "PROD_CREMA_LALA_200",
@@ -1888,7 +1889,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/leche_lala_entera.jpg"
+          "imagen": "img/prod_crema_lala_200.png"
         },
         {
           "codigoQr": "PROD_CREMA_ALPURA_450",
@@ -1900,7 +1901,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_crema_alpura_450.png"
         },
         {
           "codigoQr": "PROD_PHILADELPHIA_180",
@@ -1912,7 +1913,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_philadelphia_180.png"
         },
         {
           "codigoQr": "PROD_MANTEQUILLA_GLORIA",
@@ -1924,7 +1925,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mantequilla_gloria.png"
         },
         {
           "codigoQr": "PROD_JAMON_FUD_290",
@@ -1936,7 +1937,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jamon_fud_290.png"
         },
         {
           "codigoQr": "PROD_JAMON_FUD_450",
@@ -1948,7 +1949,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jamon_fud_450.png"
         },
         {
           "codigoQr": "PROD_JAMON_SANRAFAEL",
@@ -1960,7 +1961,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jamon_sanrafael.png"
         },
         {
           "codigoQr": "PROD_JAMON_KIR_250",
@@ -1972,7 +1973,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jamon_kir_250.png"
         },
         {
           "codigoQr": "PROD_SALCHICHA_FUD",
@@ -1984,7 +1985,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salchicha_fud.png"
         },
         {
           "codigoQr": "PROD_SALCHICHA_VIENA",
@@ -1996,7 +1997,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salchicha_viena.png"
         },
         {
           "codigoQr": "PROD_SALCHICHA_ZWAN",
@@ -2008,7 +2009,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salchicha_zwan.png"
         },
         {
           "codigoQr": "PROD_PECHUGA_FUD",
@@ -2020,7 +2021,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pechuga_fud.png"
         },
         {
           "codigoQr": "PROD_MORTADELA_FUD",
@@ -2032,7 +2033,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mortadela_fud.png"
         },
         {
           "codigoQr": "PROD_SALCHICHA_ASAR",
@@ -2044,7 +2045,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salchicha_asar.png"
         },
         {
           "codigoQr": "PROD_CHORIZO_FUD",
@@ -2056,7 +2057,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chorizo_fud.png"
         },
         {
           "codigoQr": "PROD_CHORIZO_CHATA",
@@ -2068,7 +2069,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chorizo_chata.png"
         },
         {
           "codigoQr": "PROD_TOCINO_FUD",
@@ -2080,7 +2081,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_tocino_fud.png"
         },
         {
           "codigoQr": "PROD_QUESO_AMER_LALA",
@@ -2092,7 +2093,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/leche_lala_entera.jpg"
+          "imagen": "img/prod_queso_amer_lala.png"
         },
         {
           "codigoQr": "PROD_QUESO_AMER_KRAFT",
@@ -2104,7 +2105,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/queso_panela.jpg"
+          "imagen": "img/prod_queso_amer_kraft.png"
         },
         {
           "codigoQr": "PROD_QUESO_MANCHEGO",
@@ -2116,7 +2117,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/queso_panela.jpg"
+          "imagen": "img/prod_queso_manchego.png"
         },
         {
           "codigoQr": "PROD_PEPPERONI_FUD",
@@ -2128,7 +2129,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pepperoni_fud.png"
         },
         {
           "codigoQr": "PROD_JAMON_SERRANO",
@@ -2140,7 +2141,7 @@
           "stock": 8,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jamon_serrano.png"
         },
         {
           "codigoQr": "PROD_QUESO_PUERCO",
@@ -2152,7 +2153,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/queso_panela.jpg"
+          "imagen": "img/prod_queso_puerco.png"
         },
         {
           "codigoQr": "PROD_CHORIZO_PAVO",
@@ -2164,7 +2165,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chorizo_pavo.png"
         },
         {
           "codigoQr": "PROD_ATUN_DOLORES",
@@ -2200,7 +2201,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/atun_dolores_agua.jpg"
+          "imagen": "img/prod_atun_tuny_agua.png"
         },
         {
           "codigoQr": "PROD_ATUN_TUNY_ACEITE",
@@ -2212,7 +2213,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/atun_dolores_aceite.jpg"
+          "imagen": "img/prod_atun_tuny_aceite.png"
         },
         {
           "codigoQr": "PROD_ATUN_MAZATUN",
@@ -2224,7 +2225,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/atun_dolores_agua.jpg"
+          "imagen": "img/prod_atun_mazatun.png"
         },
         {
           "codigoQr": "PROD_ATUN_POUCH_CHIP",
@@ -2236,7 +2237,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/atun_dolores_agua.jpg"
+          "imagen": "img/prod_atun_pouch_chip.png"
         },
         {
           "codigoQr": "PROD_ENSALADA_ATUN",
@@ -2248,7 +2249,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/atun_dolores_agua.jpg"
+          "imagen": "img/prod_ensalada_atun.png"
         },
         {
           "codigoQr": "PROD_SARDINA_GUAYMEX",
@@ -2260,7 +2261,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sardina_guaymex.png"
         },
         {
           "codigoQr": "PROD_ATUN_EL_DORADO",
@@ -2272,7 +2273,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/atun_dolores_agua.jpg"
+          "imagen": "img/prod_atun_el_dorado.png"
         },
         {
           "codigoQr": "PROD_CHIPOTLE_ATUN",
@@ -2284,7 +2285,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/atun_dolores_agua.jpg"
+          "imagen": "img/prod_chipotle_atun.png"
         },
         {
           "codigoQr": "PROD_FRIJOLES_COSTENA",
@@ -2308,7 +2309,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/frijoles_costena.jpg"
+          "imagen": "img/prod_frijoles_negros.png"
         },
         {
           "codigoQr": "PROD_FRIJOLES_ISADORA",
@@ -2320,7 +2321,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/frijoles_costena.jpg"
+          "imagen": "img/prod_frijoles_isadora.png"
         },
         {
           "codigoQr": "PROD_JALAPENOS_COSTENA",
@@ -2332,7 +2333,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/frijoles_costena.jpg"
+          "imagen": "img/prod_jalapenos_costena.png"
         },
         {
           "codigoQr": "PROD_CHIPOTLES_COSTENA",
@@ -2344,7 +2345,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/frijoles_costena.jpg"
+          "imagen": "img/prod_chipotles_costena.png"
         },
         {
           "codigoQr": "PROD_ELOTE_HERDEZ_220",
@@ -2356,7 +2357,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_elote_herdez_220.png"
         },
         {
           "codigoQr": "PROD_ENSALADA_VERD_HER",
@@ -2368,7 +2369,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_ensalada_verd_her.png"
         },
         {
           "codigoQr": "PROD_CHICHAROS_HERDEZ",
@@ -2380,7 +2381,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chicharos_herdez.png"
         },
         {
           "codigoQr": "PROD_CHAMPI_HERDEZ",
@@ -2392,7 +2393,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_champi_herdez.png"
         },
         {
           "codigoQr": "PROD_DURAZNOS_ALMIBAR",
@@ -2404,7 +2405,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_duraznos_almibar.png"
         },
         {
           "codigoQr": "PROD_ARROZ_VERDEVALLE",
@@ -2416,7 +2417,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_arroz_verdevalle.png"
         },
         {
           "codigoQr": "PROD_FRIJOL_VERDEVALLE",
@@ -2428,7 +2429,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/frijoles_costena.jpg"
+          "imagen": "img/prod_frijol_verdevalle.png"
         },
         {
           "codigoQr": "PROD_LENTEJAS_VV",
@@ -2440,7 +2441,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_lentejas_vv.png"
         },
         {
           "codigoQr": "PROD_SOPA_FIDEOS_MOD",
@@ -2452,7 +2453,7 @@
           "stock": 35,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sopa_fideos_mod.png"
         },
         {
           "codigoQr": "PROD_SOPA_LETRAS_MOD",
@@ -2464,7 +2465,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sopa_letras_mod.png"
         },
         {
           "codigoQr": "PROD_SOPA_CODO_MOD",
@@ -2476,7 +2477,7 @@
           "stock": 32,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sopa_codo_mod.png"
         },
         {
           "codigoQr": "PROD_SPAGHETTI_MOD",
@@ -2488,7 +2489,7 @@
           "stock": 28,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_spaghetti_mod.png"
         },
         {
           "codigoQr": "PROD_SPAGHETTI_BARILLA",
@@ -2500,7 +2501,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_spaghetti_barilla.png"
         },
         {
           "codigoQr": "PROD_ARROZ_SOS_1KG",
@@ -2512,7 +2513,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_arroz_sos_1kg.png"
         },
         {
           "codigoQr": "PROD_MACARRON_KRAFT",
@@ -2524,7 +2525,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_macarron_kraft.png"
         },
         {
           "codigoQr": "PROD_ACEITE_NUTRIOLI",
@@ -2548,7 +2549,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/aceite_nutrioli.jpg"
+          "imagen": "img/prod_aceite_123_1l.png"
         },
         {
           "codigoQr": "PROD_ACEITE_CAPULLO",
@@ -2560,7 +2561,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/aceite_nutrioli.jpg"
+          "imagen": "img/prod_aceite_capullo.png"
         },
         {
           "codigoQr": "PROD_AZUCAR_ZULKA_1KG",
@@ -2572,7 +2573,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_azucar_zulka_1kg.png"
         },
         {
           "codigoQr": "PROD_SAL_LAFINA_1KG",
@@ -2584,7 +2585,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_sal_lafina_1kg.png"
         },
         {
           "codigoQr": "PROD_HARINA_MASECA_1KG",
@@ -2596,7 +2597,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_harina_maseca_1kg.png"
         },
         {
           "codigoQr": "PROD_HARINA_SELECTA_1KG",
@@ -2608,7 +2609,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_harina_selecta_1kg.png"
         },
         {
           "codigoQr": "PROD_HOTCAKES_PRONTO",
@@ -2620,7 +2621,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_hotcakes_pronto.png"
         },
         {
           "codigoQr": "PROD_REXAL_POLVO",
@@ -2632,7 +2633,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_rexal_polvo.png"
         },
         {
           "codigoQr": "PROD_AVENA_3MIN_500G",
@@ -2644,7 +2645,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_avena_3min_500g.png"
         },
         {
           "codigoQr": "PROD_MARUCHAN_POLLO",
@@ -2680,7 +2681,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/maruchan_pollo.jpg"
+          "imagen": "img/prod_maruchan_hab.png"
         },
         {
           "codigoQr": "PROD_MARUCHAN_RES",
@@ -2692,7 +2693,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/maruchan_pollo.jpg"
+          "imagen": "img/prod_maruchan_res.png"
         },
         {
           "codigoQr": "PROD_NISSIN_POLLO",
@@ -2704,7 +2705,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_nissin_pollo.png"
         },
         {
           "codigoQr": "PROD_NISSIN_CAMARON",
@@ -2716,7 +2717,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_nissin_camaron.png"
         },
         {
           "codigoQr": "PROD_KNORR_SOPA_FIDEOS",
@@ -2728,7 +2729,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_knorr_sopa_fideos.png"
         },
         {
           "codigoQr": "PROD_KNORR_CREMA_ELOTE",
@@ -2740,7 +2741,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_knorr_crema_elote.png"
         },
         {
           "codigoQr": "PROD_YATEKOMO_ORIG",
@@ -2752,7 +2753,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_yatekomo_orig.png"
         },
         {
           "codigoQr": "PROD_PURE_PAPA_IDAHO",
@@ -2764,7 +2765,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pure_papa_idaho.png"
         },
         {
           "codigoQr": "PROD_PURE_DELFUERTE_210",
@@ -2776,7 +2777,7 @@
           "stock": 28,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pure_delfuerte_210.png"
         },
         {
           "codigoQr": "PROD_PURE_DELFUERTE_1KG",
@@ -2788,7 +2789,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pure_delfuerte_1kg.png"
         },
         {
           "codigoQr": "PROD_KNORR_SUIZA_8",
@@ -2800,7 +2801,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_knorr_suiza_8.png"
         },
         {
           "codigoQr": "PROD_KNORR_TOMATE_8",
@@ -2812,7 +2813,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_knorr_tomate_8.png"
         },
         {
           "codigoQr": "PROD_RICO_POLLO_8",
@@ -2824,7 +2825,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_rico_pollo_8.png"
         },
         {
           "codigoQr": "PROD_MAGGI_JUGO_100",
@@ -2836,7 +2837,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_maggi_jugo_100.png"
         },
         {
           "codigoQr": "PROD_SALSA_INGLESA_CB",
@@ -2848,7 +2849,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salsa_inglesa_cb.png"
         },
         {
           "codigoQr": "PROD_MOLE_DONAMARIA",
@@ -2860,7 +2861,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mole_donamaria.png"
         },
         {
           "codigoQr": "PROD_CALDO_RES_KNORR",
@@ -2872,7 +2873,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_caldo_res_knorr.png"
         },
         {
           "codigoQr": "PROD_CONSOMATE_8",
@@ -2884,7 +2885,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_consomate_8.png"
         },
         {
           "codigoQr": "PROD_MAYONESA_MCCORMICK",
@@ -2908,7 +2909,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/mayonesa_mccormick.jpg"
+          "imagen": "img/prod_mayonesa_mc_190.png"
         },
         {
           "codigoQr": "PROD_MAYONESA_HELLMANN",
@@ -2920,7 +2921,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/mayonesa_mccormick.jpg"
+          "imagen": "img/prod_mayonesa_hellmann.png"
         },
         {
           "codigoQr": "PROD_CATSUP_HEINZ_397",
@@ -2932,7 +2933,7 @@
           "stock": 2,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_catsup_heinz_397.png"
         },
         {
           "codigoQr": "PROD_CATSUP_CLEMENTE",
@@ -2944,7 +2945,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_catsup_clemente.png"
         },
         {
           "codigoQr": "PROD_CATSUP_COSTENA",
@@ -2956,7 +2957,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/frijoles_costena.jpg"
+          "imagen": "img/prod_catsup_costena.png"
         },
         {
           "codigoQr": "PROD_MOSTAZA_MCCORMICK",
@@ -2968,7 +2969,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mostaza_mccormick.png"
         },
         {
           "codigoQr": "PROD_ADEREZO_RANCH",
@@ -2980,7 +2981,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_aderezo_ranch.png"
         },
         {
           "codigoQr": "PROD_VINAGRE_CLEMENTE",
@@ -2992,7 +2993,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_vinagre_clemente.png"
         },
         {
           "codigoQr": "PROD_MERMELADA_MC_FRES",
@@ -3004,7 +3005,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_mermelada_mc_fres.png"
         },
         {
           "codigoQr": "PROD_VALENTINA_AMAR",
@@ -3016,7 +3017,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_valentina_amar.png"
         },
         {
           "codigoQr": "PROD_VALENTINA_NEGRA",
@@ -3028,7 +3029,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_valentina_negra.png"
         },
         {
           "codigoQr": "PROD_SALSA_BUFALO",
@@ -3040,7 +3041,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salsa_bufalo.png"
         },
         {
           "codigoQr": "PROD_SALSA_BOTANERA",
@@ -3052,7 +3053,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salsa_botanera.png"
         },
         {
           "codigoQr": "PROD_SALSA_VERDE_HER",
@@ -3064,7 +3065,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salsa_verde_her.png"
         },
         {
           "codigoQr": "PROD_SALSA_ROJA_HER",
@@ -3076,7 +3077,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salsa_roja_her.png"
         },
         {
           "codigoQr": "PROD_SALSA_GUACAMOLE",
@@ -3088,7 +3089,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salsa_guacamole.png"
         },
         {
           "codigoQr": "PROD_TAJIN_CLASICO",
@@ -3100,7 +3101,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_tajin_clasico.png"
         },
         {
           "codigoQr": "PROD_MIGUELITO_100",
@@ -3112,7 +3113,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_miguelito_100.png"
         },
         {
           "codigoQr": "PROD_CHAMOY_MEGA",
@@ -3124,7 +3125,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chamoy_mega.png"
         },
         {
           "codigoQr": "PROD_NESCAFE_CLASICO",
@@ -3148,7 +3149,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/cafe_nescafe.jpg"
+          "imagen": "img/prod_nescafe_42g.png"
         },
         {
           "codigoQr": "PROD_NESCAFE_DECAF",
@@ -3160,7 +3161,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/cafe_nescafe.jpg"
+          "imagen": "img/prod_nescafe_decaf.png"
         },
         {
           "codigoQr": "PROD_NESCAFE_DOLCA",
@@ -3172,7 +3173,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/cafe_nescafe.jpg"
+          "imagen": "img/prod_nescafe_dolca.png"
         },
         {
           "codigoQr": "PROD_CAFE_LEGAL_180",
@@ -3184,7 +3185,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/cafe_nescafe.jpg"
+          "imagen": "img/prod_cafe_legal_180.png"
         },
         {
           "codigoQr": "PROD_CAFE_ORO_170",
@@ -3196,7 +3197,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/cafe_nescafe.jpg"
+          "imagen": "img/prod_cafe_oro_170.png"
         },
         {
           "codigoQr": "PROD_COFFEEMATE_400",
@@ -3208,7 +3209,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_coffeemate_400.png"
         },
         {
           "codigoQr": "PROD_COFFEEMATE_SOBRE",
@@ -3220,7 +3221,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_coffeemate_sobre.png"
         },
         {
           "codigoQr": "PROD_NESCAFE_SOBRE_10",
@@ -3232,7 +3233,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/cafe_nescafe.jpg"
+          "imagen": "img/prod_nescafe_sobre_10.png"
         },
         {
           "codigoQr": "PROD_CAPPUCCINO_NES",
@@ -3244,7 +3245,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_cappuccino_nes.png"
         },
         {
           "codigoQr": "PROD_CHOCOMILK_350",
@@ -3256,7 +3257,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chocomilk_350.png"
         },
         {
           "codigoQr": "PROD_NESQUIK_357",
@@ -3268,7 +3269,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_nesquik_357.png"
         },
         {
           "codigoQr": "PROD_CALCTOSE_400",
@@ -3280,7 +3281,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_calctose_400.png"
         },
         {
           "codigoQr": "PROD_ABUELITA_6TAB",
@@ -3292,7 +3293,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_abuelita_6tab.png"
         },
         {
           "codigoQr": "PROD_IBARRA_6TAB",
@@ -3304,7 +3305,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_ibarra_6tab.png"
         },
         {
           "codigoQr": "PROD_TE_MANZANILLA_MC",
@@ -3316,7 +3317,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_te_manzanilla_mc.png"
         },
         {
           "codigoQr": "PROD_TE_LIMON_MC",
@@ -3328,7 +3329,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_te_limon_mc.png"
         },
         {
           "codigoQr": "PROD_TE_HIERBABUENA",
@@ -3340,7 +3341,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_te_hierbabuena.png"
         },
         {
           "codigoQr": "PROD_ATOLE_MAIZENA_CHOC",
@@ -3352,7 +3353,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_atole_maizena_choc.png"
         },
         {
           "codigoQr": "PROD_ATOLE_MAIZENA_VAIN",
@@ -3364,7 +3365,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_atole_maizena_vain.png"
         },
         {
           "codigoQr": "PROD_ZUCARITAS_490",
@@ -3376,7 +3377,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_zucaritas_490.png"
         },
         {
           "codigoQr": "PROD_CORNFLAKES_500",
@@ -3388,7 +3389,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_cornflakes_500.png"
         },
         {
           "codigoQr": "PROD_CHOCOKRISPIS_530",
@@ -3400,7 +3401,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chocokrispis_530.png"
         },
         {
           "codigoQr": "PROD_FROOTLOOPS_370",
@@ -3412,7 +3413,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_frootloops_370.png"
         },
         {
           "codigoQr": "PROD_NESQUIK_CER_490",
@@ -3424,7 +3425,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_nesquik_cer_490.png"
         },
         {
           "codigoQr": "PROD_TRIX_420",
@@ -3436,7 +3437,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_trix_420.png"
         },
         {
           "codigoQr": "PROD_ALLBRAN_410",
@@ -3448,7 +3449,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_allbran_410.png"
         },
         {
           "codigoQr": "PROD_SPECIALK_410",
@@ -3460,7 +3461,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_specialk_410.png"
         },
         {
           "codigoQr": "PROD_ZUCARITAS_IND",
@@ -3472,7 +3473,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_zucaritas_ind.png"
         },
         {
           "codigoQr": "PROD_CHOCOKRISPIS_IND",
@@ -3484,7 +3485,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chocokrispis_ind.png"
         },
         {
           "codigoQr": "PROD_AVENA_QUAKER_475",
@@ -3496,7 +3497,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_avena_quaker_475.png"
         },
         {
           "codigoQr": "PROD_AVENA_QUAKER_MANZ",
@@ -3508,7 +3509,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_avena_quaker_manz.png"
         },
         {
           "codigoQr": "PROD_GRANOLA_QUAKER",
@@ -3520,7 +3521,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_granola_quaker.png"
         },
         {
           "codigoQr": "PROD_BARRA_BRANFRUT",
@@ -3532,7 +3533,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barra_branfrut.png"
         },
         {
           "codigoQr": "PROD_BARRA_BRAN_PINA",
@@ -3544,7 +3545,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barra_bran_pina.png"
         },
         {
           "codigoQr": "PROD_BARRA_SPECIALK",
@@ -3556,7 +3557,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barra_specialk.png"
         },
         {
           "codigoQr": "PROD_BARRA_QUAKER_CHOC",
@@ -3568,7 +3569,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barra_quaker_choc.png"
         },
         {
           "codigoQr": "PROD_BARRA_NATURE_VAL",
@@ -3580,7 +3581,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barra_nature_val.png"
         },
         {
           "codigoQr": "PROD_AVENA_3MIN_BOLSA",
@@ -3592,7 +3593,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_avena_3min_bolsa.png"
         },
         {
           "codigoQr": "PROD_BARRA_ALLBRAN",
@@ -3604,7 +3605,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_barra_allbran.png"
         },
         {
           "codigoQr": "PROD_CARLOSV_ORIG",
@@ -3616,7 +3617,7 @@
           "stock": 36,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_carlosv_orig.png"
         },
         {
           "codigoQr": "PROD_BUBULUBU",
@@ -3628,7 +3629,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_bubulubu.png"
         },
         {
           "codigoQr": "PROD_PALETA_PAYASO",
@@ -3640,7 +3641,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_paleta_payaso.png"
         },
         {
           "codigoQr": "PROD_KRANKY",
@@ -3652,7 +3653,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_kranky.png"
         },
         {
           "codigoQr": "PROD_HERSHEY_LECHE",
@@ -3664,7 +3665,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_hershey_leche.png"
         },
         {
           "codigoQr": "PROD_SNICKERS_52",
@@ -3676,7 +3677,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_snickers_52.png"
         },
         {
           "codigoQr": "PROD_MILKYWAY_52",
@@ -3688,7 +3689,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_milkyway_52.png"
         },
         {
           "codigoQr": "PROD_MYMS_CHOC",
@@ -3700,7 +3701,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_myms_choc.png"
         },
         {
           "codigoQr": "PROD_MYMS_CACA",
@@ -3712,7 +3713,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_myms_caca.png"
         },
         {
           "codigoQr": "PROD_KINDER_DELICE",
@@ -3724,7 +3725,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_kinder_delice.png"
         },
         {
           "codigoQr": "PROD_MAZAPAN_DELAROSA",
@@ -3736,7 +3737,7 @@
           "stock": 36,
           "disponible": true,
           "promo": null,
-          "imagen": "img/jabon_rosa_venus.jpg"
+          "imagen": "img/prod_mazapan_delarosa.png"
         },
         {
           "codigoQr": "PROD_PULPARINDO_ORIG",
@@ -3748,7 +3749,7 @@
           "stock": 40,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pulparindo_orig.png"
         },
         {
           "codigoQr": "PROD_PELON_PELORICO",
@@ -3760,7 +3761,7 @@
           "stock": 28,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pelon_pelorico.png"
         },
         {
           "codigoQr": "PROD_LUCAS_MUECAS",
@@ -3772,7 +3773,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_lucas_muecas.png"
         },
         {
           "codigoQr": "PROD_SKWINKLES_CHAMO",
@@ -3784,7 +3785,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_skwinkles_chamo.png"
         },
         {
           "codigoQr": "PROD_PANDITAS_CLAS",
@@ -3796,7 +3797,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_panditas_clas.png"
         },
         {
           "codigoQr": "PROD_TRIDENT_YERBA",
@@ -3808,7 +3809,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_trident_yerba.png"
         },
         {
           "codigoQr": "PROD_TRIDENT_MENTA",
@@ -3820,7 +3821,7 @@
           "stock": 28,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_trident_menta.png"
         },
         {
           "codigoQr": "PROD_HALLS_MENTA",
@@ -3832,7 +3833,7 @@
           "stock": 2,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_halls_menta.png"
         },
         {
           "codigoQr": "PROD_HALLS_MIEL",
@@ -3844,7 +3845,7 @@
           "stock": 28,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_halls_miel.png"
         },
         {
           "codigoQr": "PROD_ROSA_VENUS",
@@ -3868,7 +3869,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jabon_zest_135.png"
         },
         {
           "codigoQr": "PROD_JABON_DOVE_135",
@@ -3880,7 +3881,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jabon_dove_135.png"
         },
         {
           "codigoQr": "PROD_JABON_PALMOLIVE",
@@ -3892,7 +3893,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_jabon_palmolive.png"
         },
         {
           "codigoQr": "PROD_SHAMPOO_HS_375",
@@ -3904,7 +3905,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_shampoo_hs_375.png"
         },
         {
           "codigoQr": "PROD_SHAMPOO_SEDAL_340",
@@ -3916,7 +3917,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_shampoo_sedal_340.png"
         },
         {
           "codigoQr": "PROD_SHAMPOO_CAPRICE",
@@ -3928,7 +3929,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_shampoo_caprice.png"
         },
         {
           "codigoQr": "PROD_DESOD_REXONA_MEN",
@@ -3940,7 +3941,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_desod_rexona_men.png"
         },
         {
           "codigoQr": "PROD_DESOD_DOVE_FEM",
@@ -3952,7 +3953,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_desod_dove_fem.png"
         },
         {
           "codigoQr": "PROD_DESOD_OBO_BARRA",
@@ -3964,7 +3965,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_desod_obo_barra.png"
         },
         {
           "codigoQr": "PROD_COLGATE",
@@ -3988,7 +3989,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/colgate_triple.jpg"
+          "imagen": "img/prod_colgate_max_100.png"
         },
         {
           "codigoQr": "PROD_CREST_COMPLETA",
@@ -4000,7 +4001,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_crest_completa.png"
         },
         {
           "codigoQr": "PROD_CEPILLO_COLGATE",
@@ -4012,7 +4013,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/colgate_triple.jpg"
+          "imagen": "img/prod_cepillo_colgate.png"
         },
         {
           "codigoQr": "PROD_CEPILLO_ORALB",
@@ -4024,7 +4025,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_cepillo_oralb.png"
         },
         {
           "codigoQr": "PROD_ENJUAGUE_LISTERINE",
@@ -4036,7 +4037,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_enjuague_listerine.png"
         },
         {
           "codigoQr": "PROD_RASTRILLO_GILLETTE",
@@ -4048,7 +4049,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_rastrillo_gillette.png"
         },
         {
           "codigoQr": "PROD_RASTRILLO_BIC_1",
@@ -4060,7 +4061,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_rastrillo_bic_1.png"
         },
         {
           "codigoQr": "PROD_KLEENEX_BOLSILLO",
@@ -4072,7 +4073,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_kleenex_bolsillo.png"
         },
         {
           "codigoQr": "PROD_TOALLAS_SABA_10",
@@ -4084,7 +4085,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_toallas_saba_10.png"
         },
         {
           "codigoQr": "PROD_JABON_ZOTE",
@@ -4108,7 +4109,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/jabon_zote.jpg"
+          "imagen": "img/prod_jabon_zote_bla.png"
         },
         {
           "codigoQr": "PROD_DET_ROMA_1KG",
@@ -4120,7 +4121,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_det_roma_1kg.png"
         },
         {
           "codigoQr": "PROD_DET_FOCA_1KG",
@@ -4132,7 +4133,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_det_foca_1kg.png"
         },
         {
           "codigoQr": "PROD_DET_ARIEL_800",
@@ -4144,7 +4145,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_det_ariel_800.png"
         },
         {
           "codigoQr": "PROD_DET_ACE_800",
@@ -4156,7 +4157,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_det_ace_800.png"
         },
         {
           "codigoQr": "PROD_DET_MAS_COLOR",
@@ -4168,7 +4169,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_det_mas_color.png"
         },
         {
           "codigoQr": "PROD_SUAVITEL_850",
@@ -4180,7 +4181,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_suavitel_850.png"
         },
         {
           "codigoQr": "PROD_DOWNY_750",
@@ -4192,7 +4193,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_downy_750.png"
         },
         {
           "codigoQr": "PROD_BLANCA_NIEVES",
@@ -4204,7 +4205,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_blanca_nieves.png"
         },
         {
           "codigoQr": "PROD_CLORALEX",
@@ -4228,7 +4229,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pinol_1l.png"
         },
         {
           "codigoQr": "PROD_FABULOSO_LAV",
@@ -4240,7 +4241,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_fabuloso_lav.png"
         },
         {
           "codigoQr": "PROD_FABULOSO_MAR",
@@ -4252,7 +4253,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_fabuloso_mar.png"
         },
         {
           "codigoQr": "PROD_AXION_LIMON_750",
@@ -4264,7 +4265,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_axion_limon_750.png"
         },
         {
           "codigoQr": "PROD_SALVO_LIMON_900",
@@ -4276,7 +4277,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_salvo_limon_900.png"
         },
         {
           "codigoQr": "PROD_AXION_PASTA",
@@ -4288,7 +4289,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_axion_pasta.png"
         },
         {
           "codigoQr": "PROD_FIBRA_SCOTCH",
@@ -4300,7 +4301,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_fibra_scotch.png"
         },
         {
           "codigoQr": "PROD_PATO_PURIFIC",
@@ -4312,7 +4313,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pato_purific.png"
         },
         {
           "codigoQr": "PROD_RAID_CASA_JARDIN",
@@ -4324,7 +4325,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_raid_casa_jardin.png"
         },
         {
           "codigoQr": "PROD_PETALO_4R",
@@ -4336,7 +4337,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_petalo_4r.png"
         },
         {
           "codigoQr": "PROD_REGIO_4R",
@@ -4348,7 +4349,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_regio_4r.png"
         },
         {
           "codigoQr": "PROD_SUAVEL_4R",
@@ -4360,7 +4361,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_suavel_4r.png"
         },
         {
           "codigoQr": "PROD_ELITE_4R",
@@ -4372,7 +4373,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_elite_4r.png"
         },
         {
           "codigoQr": "PROD_VOGUE_4R",
@@ -4384,7 +4385,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_vogue_4r.png"
         },
         {
           "codigoQr": "PROD_SERVILLETAS_ELITE",
@@ -4396,7 +4397,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_servilletas_elite.png"
         },
         {
           "codigoQr": "PROD_SERVILLETAS_PET",
@@ -4408,7 +4409,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_servilletas_pet.png"
         },
         {
           "codigoQr": "PROD_TOALLAS_PETALO",
@@ -4420,7 +4421,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_toallas_petalo.png"
         },
         {
           "codigoQr": "PROD_KLEENEX_CAJA",
@@ -4432,7 +4433,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_kleenex_caja.png"
         },
         {
           "codigoQr": "PROD_PAPEL_INDIVIDUAL",
@@ -4444,7 +4445,7 @@
           "stock": 36,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_papel_individual.png"
         },
         {
           "codigoQr": "PROD_VASOS_REYMA_25",
@@ -4456,7 +4457,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_vasos_reyma_25.png"
         },
         {
           "codigoQr": "PROD_PLATOS_REYMA_20",
@@ -4468,7 +4469,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_platos_reyma_20.png"
         },
         {
           "codigoQr": "PROD_ALUMINIO_REYNOLDS",
@@ -4480,7 +4481,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_aluminio_reynolds.png"
         },
         {
           "codigoQr": "PROD_BOLSAS_BASURA",
@@ -4492,7 +4493,7 @@
           "stock": 16,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_bolsas_basura.png"
         },
         {
           "codigoQr": "PROD_PILAS_DURACELL_AA",
@@ -4504,7 +4505,7 @@
           "stock": 15,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pilas_duracell_aa.png"
         },
         {
           "codigoQr": "PROD_PILAS_DURACELL_AAA",
@@ -4516,7 +4517,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pilas_duracell_aaa.png"
         },
         {
           "codigoQr": "PROD_PILAS_ENERGIZER_AA",
@@ -4528,7 +4529,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pilas_energizer_aa.png"
         },
         {
           "codigoQr": "PROD_ENCENDEDOR_BIC",
@@ -4540,7 +4541,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_encendedor_bic.png"
         },
         {
           "codigoQr": "PROD_CERILLOS_TALISMAN",
@@ -4552,7 +4553,7 @@
           "stock": 40,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_cerillos_talisman.png"
         },
         {
           "codigoQr": "PROD_PLUMA_BIC_AZUL",
@@ -4564,7 +4565,7 @@
           "stock": 30,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pluma_bic_azul.png"
         },
         {
           "codigoQr": "PROD_HUGGIES_CH_14",
@@ -4576,7 +4577,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_huggies_ch_14.png"
         },
         {
           "codigoQr": "PROD_KLEENBEBE_G_14",
@@ -4588,7 +4589,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_kleenbebe_g_14.png"
         },
         {
           "codigoQr": "PROD_CHICOLASTIC_14",
@@ -4600,7 +4601,7 @@
           "stock": 12,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_chicolastic_14.png"
         },
         {
           "codigoQr": "PROD_TOALLITAS_HUGGIES",
@@ -4612,7 +4613,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_toallitas_huggies.png"
         },
         {
           "codigoQr": "PROD_TOALLITAS_KLEENB",
@@ -4624,7 +4625,7 @@
           "stock": 14,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_toallitas_kleenb.png"
         },
         {
           "codigoQr": "PROD_GERBER_MANZANA",
@@ -4636,7 +4637,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_gerber_manzana.png"
         },
         {
           "codigoQr": "PROD_GERBER_PERA",
@@ -4648,7 +4649,7 @@
           "stock": 18,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_gerber_pera.png"
         },
         {
           "codigoQr": "PROD_GERBER_PLATANO",
@@ -4660,7 +4661,7 @@
           "stock": 0,
           "disponible": false,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_gerber_platano.png"
         },
         {
           "codigoQr": "PROD_TALCO_MENNEN_100",
@@ -4672,7 +4673,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_talco_mennen_100.png"
         },
         {
           "codigoQr": "PROD_ACEITE_JOHNSON",
@@ -4684,7 +4685,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/aceite_nutrioli.jpg"
+          "imagen": "img/prod_aceite_johnson.png"
         },
         {
           "codigoQr": "PROD_PEDIGREE_SOBRE_RES",
@@ -4696,7 +4697,7 @@
           "stock": 28,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pedigree_sobre_res.png"
         },
         {
           "codigoQr": "PROD_PEDIGREE_SOBRE_POL",
@@ -4708,7 +4709,7 @@
           "stock": 26,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pedigree_sobre_pol.png"
         },
         {
           "codigoQr": "PROD_PEDIGREE_CACHORRO",
@@ -4720,7 +4721,7 @@
           "stock": 20,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pedigree_cachorro.png"
         },
         {
           "codigoQr": "PROD_PEDIGREE_2KG",
@@ -4732,7 +4733,7 @@
           "stock": 8,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_pedigree_2kg.png"
         },
         {
           "codigoQr": "PROD_DOGCHOW_2KG",
@@ -4744,7 +4745,7 @@
           "stock": 8,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_dogchow_2kg.png"
         },
         {
           "codigoQr": "PROD_WHISKAS_SOBRE_SAL",
@@ -4756,7 +4757,7 @@
           "stock": 24,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_whiskas_sobre_sal.png"
         },
         {
           "codigoQr": "PROD_WHISKAS_SOBRE_POL",
@@ -4768,7 +4769,7 @@
           "stock": 22,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_whiskas_sobre_pol.png"
         },
         {
           "codigoQr": "PROD_WHISKAS_15KG",
@@ -4780,7 +4781,7 @@
           "stock": 8,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_whiskas_15kg.png"
         },
         {
           "codigoQr": "PROD_CATCHOW_15KG",
@@ -4792,7 +4793,7 @@
           "stock": 8,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_catchow_15kg.png"
         },
         {
           "codigoQr": "PROD_CAMPEON_2KG",
@@ -4804,7 +4805,7 @@
           "stock": 10,
           "disponible": true,
           "promo": null,
-          "imagen": "img/pepsi_1l.jpg"
+          "imagen": "img/prod_campeon_2kg.png"
         }
       ],
       "promociones": [
