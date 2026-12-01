@@ -12,8 +12,17 @@ let estadoApp = {
   busqueda: "",
   tabActual: 1,
   listaVirtual: {}, // { [codigoQr]: cantidad }
-  presupuesto: ""
+  presupuesto: "",
+  imgBundle: null
 };
+
+function resolverImagen(ruta) {
+  if (!ruta) return "img/placeholder.svg";
+  if (estadoApp.imgBundle && estadoApp.imgBundle[ruta]) {
+    return estadoApp.imgBundle[ruta];
+  }
+  return ruta;
+}
 
 let toastTimer = null;
 
@@ -75,6 +84,12 @@ async function cargarDatos() {
     const res = await fetch("productos.json?t=" + Date.now());
     if (!res.ok) throw new Error("No se pudo cargar productos.json");
     estadoApp.datosTiendas = await res.json();
+    try {
+      const resImg = await fetch("img_bundle.json");
+      if (resImg.ok) {
+        estadoApp.imgBundle = await resImg.json();
+      }
+    } catch (e) {}
   } catch (err) {
     console.error("Error cargando productos.json:", err);
   }
@@ -567,7 +582,7 @@ function renderizarProductos() {
       else if (p.promo === "3X2") promoPill = `<span class="badge-promo-pill badge-2x1">3X2</span>`;
       else if (p.promo) promoPill = `<span class="badge-promo-pill badge-desc">${p.promo}</span>`;
 
-      const imgSrc = p.imagen || "img/placeholder.svg";
+      const imgSrc = resolverImagen(p.imagen);
       const cantEnLista = parseInt(estadoApp.listaVirtual[p.codigoQr], 10) || 0;
       const stockBadge = p.disponible === false
         ? `<span class="badge-stock" style="background:#fee2e2;color:#b91c1c;">● Agotado</span>`
@@ -693,7 +708,7 @@ function renderizarListaVirtual() {
       return `
       <div class="vlist-card">
         <div class="prod-thumb-wrapper" onclick="abrirFichaProducto('${p.codigoQr}')" style="cursor:pointer;">
-          <img src="${p.imagen || "img/placeholder.svg"}" alt="${p.nombre}" class="prod-thumb-img" onerror="this.src='img/placeholder.svg';">
+          <img src="${resolverImagen(p.imagen)}" alt="${p.nombre}" class="prod-thumb-img" onerror="this.src='img/placeholder.svg';">
         </div>
         <div class="prod-info">
           <div style="font-weight: 800; font-size: 14px; color: #0f172a;">${p.nombre}</div>
@@ -924,7 +939,7 @@ function abrirFichaProducto(codigoQr) {
 
   const imgEl = document.getElementById("modalProdImg");
   if (imgEl) {
-    imgEl.src = prod.imagen || "img/placeholder.svg";
+    imgEl.src = resolverImagen(prod.imagen);
     imgEl.alt = prod.nombre;
   }
 

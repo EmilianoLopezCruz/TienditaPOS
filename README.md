@@ -1,66 +1,40 @@
-# 🏪 TienditaPOS — Sistema de Punto de Venta Profesional y Portal Web Inteligente
+# TienditaPOS — Sistema Integral de Punto de Venta e Inventario
 
-**TienditaPOS** es un prototipo de grado producción diseñado para tiendas de abarrotes de la esquina, desarrollado bajo los estándares de arquitectura de software de la **Facultad de Ingeniería "Arturo Narro Siller" (FIT - UAT)**.
+Sistema de Punto de Venta (POS) en **Java 21 + JavaFX 21 + FXML** bajo arquitectura **MVC dual (`CVista` / `CPrincipal`)**, con persistencia directa en **SQL Server vía JDBC (`Conexion_SQLServer` + `BaseDatos`)**, **13 reportes JasperReports (`.jrxml`)**, módulo de **Devoluciones**, motor local de **Inteligencia Artificial (`MotorPromocionesIA`)** y conversión de lógica crítica a **Rust (`rust_modulo`)**.
 
----
-
-## 🚀 Nuevas Capacidades y Mejoras Implementadas
-
-### 1. ⚡ Flujo de Venta Ágil en 3 Fases por [ENTER] (Sin Distracciones)
-- **Pantalla Limpia**: Se eliminaron los mosaicos de distracción para evitar que el cajero se confunda o cometa errores.
-- **Fase 1 (Escaneo/Código)**: El cursor se coloca en el campo de código. Al escanear con el lector o celular + `[ENTER]`, el producto se agrega en automático al carrito (cantidad 1).
-- **Fase 2 (Paso a Cobro)**: Si el campo de código está vacío y se presiona `[ENTER]`, el sistema avanza al campo de *Monto Recibido*.
-- **Fase 3 (Cambio y Finalización)**: Al teclear la cantidad recibida + `[ENTER]`, se calcula el cambio con tipografía grande y se enfoca el botón de cobrar; presionar `[ENTER]` finaliza la compra, limpia el ticket y devuelve el cursor listo para el siguiente cliente.
-
-### 2. 🏠 Organización Modular en Habitaciones (Menús Claros)
-- Interfaz rediseñada bajo el concepto de habitaciones separadas, sin tener todo revuelto en una sola vista:
-  - 🛒 **Punto de Venta**: Cobro directo, ticket y cálculo de cambio.
-  - 📦 **Catálogo de Productos**: Búsqueda en tiempo real por nombre/categoría e inventario disponible.
-  - 🏷️ **Alta de Producto y QR**: Registro rápido donde al escanear o escribir un código se autollena todo (nombre, categoría, slug QR, precios) **excepto la cantidad**, dejando el cursor parpadeando listo para ingresar las piezas.
-  - 🎁 **Promociones Vigentes**: Gestión y publicación directa de ofertas, combos y descuentos sin etiquetas de IA.
-  - 💰 **Cortes de Caja**: Arqueos de turno por cajero.
-  - 📉 **Mermas y Ajustes**: Registro de inconsistencias y auditoría.
-
-### 3. 📄 Generación e Impresión Física de Códigos QR (PDF Único y Térmico)
-- **Apertura Limpia**: Al presionar imprimir, se genera el PDF y se abre exactamente **una sola vez**, sin cuadros de diálogo bloqueantes de Eclipse/Java.
-- **Planilla Carta Completa (PDF)**: Documento optimizado para tijera en hoja tamaño Carta (cuadrícula de 3 columnas), con borde punteado, nombre de tienda, precio grande, código de barras y QR de alta resolución.
-- **Etiqueta Individual de Anaquel**: Para imprimir únicamente el producto recién llegado.
-- **Rollo Térmico Continuo para Tickets**: Formato estándar de 80mm para impresoras térmicas de tickets.
-- **Ticket Térmico Individual**: Impresión inmediata en papel térmico del producto y código QR seleccionado.
-
-### 4. 🌐 Portal Web Móvil en Línea (Zero Cuentas para Clientes)
-- **Sitio Web Público Activo (Catálogo + Lista Virtual con Promos)**: [https://nettle-care-wm1ni.ship.place/](https://nettle-care-wm1ni.ship.place/)
-- **Ficha QR de Ejemplo (Pepsi 1L)**: [https://nettle-care-wm1ni.ship.place/?codigo=PROD_PEPSI1L](https://nettle-care-wm1ni.ship.place/?codigo=PROD_PEPSI1L)
-- Los clientes **NO necesitan registrarse ni crear cuentas**. Cualquier teléfono con datos móviles o Wi-Fi puede escanear los QR impresos y ver los precios vigentes.
+Desarrollado para el Proyecto Integrador Final — Facultad de Ingeniería "Arturo Narro Siller" (FIT - UAT).
 
 ---
 
-## 📱 ¿Cómo Escanear Códigos Sin Gastar en un Lector Físico?
+## Características Principales
 
-1. **Opción A (Recomendada): Usar el Teléfono como Lector USB/Wi-Fi**:
-   - Descarga en tu celular la app gratuita **"Barcode to PC: Wi-Fi Scanner"** (Android e iOS).
-   - Instala el pequeño servidor gratuito en tu computadora Windows (barcodetopc.com).
-   - Al escanear cualquier código con la cámara de tu teléfono, se teclea automáticamente en el campo de cobro de TienditaPOS y presiona *Enter* al instante.
-2. **Opción B: Botones de Acceso Rápido (Los 6 Más Vendidos)**:
-   - La pantalla de cobro incluye tarjetas táctiles de 1 clic para Coca Cola, Sabritas, Doritos, Chokis, Leche Lala y Atún Dolores.
-3. **Opción C: Cámara Web con DroidCam / Iriun**:
-   - Conecta tu celular a la PC por USB o Wi-Fi con DroidCam y úsalo como cámara fija de escaneo sobre el mostrador.
+- **Catálogo masivo real en SQL Server**: **400 productos**, **20 categorías** y **40 subcategorías** (2 por categoría), con imágenes individuales para los 400 artículos, baja lógica, búsqueda en BD, alertas de bajo stock y administración directa de categorías/subcategorías.
+- **Punto de Venta con flujo rápido `[ENTER]`**: Escaneo de código, carrito con cálculo automático de promociones (`COMBO`, `2X1`, `3X2`, descuento `%`), **desglose de Subtotal + IVA 16% + Descuentos + Total**, cobro en efectivo y emisión de **Ticket de Venta en PDF**.
+- **Módulo de Inventario y Mermas**: Entradas, salidas/mermas y ajustes con actualización directa de existencias y bitácora auditable (`Movimientos_Inventario`), además de edición en vivo de precios/stock con confirmación por `[ENTER]`.
+- **Módulo de Devoluciones**: Consulta de tickets por folio, devolución **parcial o total**, reintegración automática de stock en SQL Server y generación de **Comprobante Oficial de Devolución en PDF**.
+- **JasperReports (13 reportes `.jrxml` vía JDBC)**: Vista previa interactiva, parámetros dinámicos (fechas, categoría, subcategoría, logotipo institucional y fecha/hora de generación) y exportación directa a **PDF** organizada bajo jerarquía POO (`ExportablePDF` -> `ReporteBase` -> 4 subclases).
+- **Inteligencia Artificial y Rust**:
+  - `MotorPromocionesIA.java`: análisis de canasta básica y detección de merma/baja rotación desde la pestaña *Promociones e IA*.
+  - `rust_modulo/src/main.rs`: conversión a Rust del motor de cálculo de promociones + IVA 16% y sugerencias IA.
+- **Portal Web Móvil y Lista Virtual**:
+  - Sitio web público (400 productos + Lista Virtual + Promociones): [https://honored-family-4j75z.ship.place/](https://honored-family-4j75z.ship.place/)
+  - Ficha QR de ejemplo (Pepsi 1L): [https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L](https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L)
 
 ---
 
-## 🛠️ Requisitos y Ejecución en Eclipse / Terminal
+## Documentación Entregable (`docs/`)
 
-- **Java**: JDK 21 o superior.
-- **JavaFX**: JavaFX 21 SDK (`javafx.controls`, `javafx.fxml`, `javafx.graphics`).
-- **Librerías incluidas en `/lib`**:
-  - `core-3.5.3.jar` (ZXing QR)
-  - `javase-3.5.3.jar` (ZXing JavaSE)
-  - `openpdf-1.3.39.jar` (Generación de PDF)
-  - `mssql-jdbc-12.8.1.jre11.jar` (Driver SQL Server)
-- **Ejecución en Eclipse**:
-  - Importar proyecto -> Clic derecho en `TienditaPOS.launch` -> **Run As -> TienditaPOS**.
-- **Ejecución por Terminal**:
-  ```bash
-  python build.py
-  java --module-path "bin;lib/*;C:\ruta\javafx-sdk-21\lib" --add-modules javafx.controls,javafx.fxml,javafx.graphics,com.google.zxing,com.github.librepdf.openpdf -m TienditaPOS/application.Principal
-  ```
+- `docs/Documento_Requerimientos_ISO29148_TienditaPOS.pdf` (y `.docx`): SRS conforme a ISO/IEC/IEEE 29148 e ISO/IEC 25010 (entrevista al negocio, UX con 3 usuarios, diagramas UML, evidencias de IA y comparación Java vs. Rust).
+- `docs/Manual_Usuario_TienditaPOS.pdf` (y `.docx`): Guía operativa de instalación, configuración, SQL Server, catálogo, inventario, ventas, devoluciones y JasperReports.
+- `docs/Guion_Video_Presentacion.md`: Guion estructurado en los 12 temas obligatorios (14–16 minutos).
+- `docs/uml_casos_uso.png`, `docs/uml_clases.png`, `docs/uml_actividades.png`, `docs/uml_secuencia.png`.
+
+---
+
+## Ejecución y Base de Datos
+
+1. **Crear e inicializar SQL Server**: Ejecute `database/TienditaPOS.sql` en SQL Server (crea BD `TienditaPOS`, 11 tablas, 9 vistas SQL y los 400 productos).
+2. **Habilitar TCP/IP en puerto 1433**: Si Java/JDBC reporta `Connection refused: localhost:1433`, haga clic derecho en `activar_sql_tcpip.bat` -> **Ejecutar como administrador**.
+3. **Compilar y ejecutar**:
+   - En Eclipse: clic derecho sobre `TienditaPOS.launch` -> **Run As -> TienditaPOS** (JDK 21 + JavaFX 21 SDK).
+   - Por terminal: `py build.py`

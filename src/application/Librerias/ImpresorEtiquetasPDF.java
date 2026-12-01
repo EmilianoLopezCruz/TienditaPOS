@@ -32,7 +32,7 @@ public class ImpresorEtiquetasPDF {
     private static final Font FONT_CODIGO = new Font(Font.COURIER, 7, Font.BOLD, new Color(71, 85, 105));
 
     private static String construirUrlQR(String rutaBaseUrl, String codigoQr) {
-        String base = (rutaBaseUrl != null && !rutaBaseUrl.trim().isEmpty()) ? rutaBaseUrl.trim() : "https://nettle-care-wm1ni.ship.place";
+        String base = (rutaBaseUrl != null && !rutaBaseUrl.trim().isEmpty()) ? rutaBaseUrl.trim() : "https://honored-family-4j75z.ship.place";
         while (base.endsWith("/")) {
             base = base.substring(0, base.length() - 1);
         }

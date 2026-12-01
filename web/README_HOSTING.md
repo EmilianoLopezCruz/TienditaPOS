@@ -1,9 +1,9 @@
 # 🚀 Guía de Despliegue Gratuito en la Nube — Portal Web TienditaPOS
 
 > 🌐 **SITIO WEB DEMO EN VIVO ACTIVO (Prueba inmediata con datos móviles):**  
-> - **Portal General (50+ Productos Reales y Lista Virtual):** [https://nettle-care-wm1ni.ship.place/](https://nettle-care-wm1ni.ship.place/)  
-> - **Ficha QR de Prueba (Pepsi 1L):** [https://nettle-care-wm1ni.ship.place/?codigo=PROD_PEPSI1L](https://nettle-care-wm1ni.ship.place/?codigo=PROD_PEPSI1L)  
-> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=nettle-care-wm1ni&token=spc_is4yxo9mxswfatuhcep3hujr&via=api](https://ship.page/claim?slug=nettle-care-wm1ni&token=spc_is4yxo9mxswfatuhcep3hujr&via=api)
+> - **Portal General (400 Productos Reales y Lista Virtual):** [https://honored-family-4j75z.ship.place/](https://honored-family-4j75z.ship.place/)  
+> - **Ficha QR de Prueba (Pepsi 1L):** [https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L](https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L)  
+> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=honored-family-4j75z&token=spc_7ng5xdnk4mkka4juvl5je2u3&via=api](https://ship.page/claim?slug=honored-family-4j75z&token=spc_7ng5xdnk4mkka4juvl5je2u3&via=api)
 
 Este directorio `/web` contiene la aplicación web para clientes de **TienditaPOS**. 
 Está optimizada para:

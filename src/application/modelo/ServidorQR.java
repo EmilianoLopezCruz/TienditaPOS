@@ -167,7 +167,7 @@ public class ServidorQR {
         return puerto;
     }
 
-    public static final String URL_HOST_PUBLICO = "https://nettle-care-wm1ni.ship.place";
+    public static final String URL_HOST_PUBLICO = "https://honored-family-4j75z.ship.place";
 
     public static String obtenerUrlBase() {
         return URL_HOST_PUBLICO;
