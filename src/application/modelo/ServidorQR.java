@@ -6,6 +6,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.Inet4Address;
@@ -15,10 +16,12 @@ import java.net.NetworkInterface;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.Executors;
 
 public class ServidorQR {
@@ -98,7 +101,8 @@ public class ServidorQR {
 
             servidor.createContext("/producto", new ProductoHandler());
             servidor.createContext("/api/live", new LiveApiHandler());
-            servidor.createContext("/", new CatalogoHandler());
+            servidor.createContext("/productos.json", new ProductosJsonHandler());
+            servidor.createContext("/", new WebPortalHandler());
 
             servidor.setExecutor(Executors.newCachedThreadPool(r -> {
                 Thread t = new Thread(r);
@@ -170,16 +174,25 @@ public class ServidorQR {
     public static final String URL_HOST_PUBLICO = "https://honored-family-4j75z.ship.place";
 
     public static String obtenerUrlBase() {
-        return URL_HOST_PUBLICO;
+        return obtenerUrlLocal();
     }
 
     public static String obtenerUrlLocal() {
         return "http://" + ipLocal + ":" + puerto;
     }
 
+    public static String obtenerUrlLocalhost() {
+        return "http://localhost:" + puerto;
+    }
+
     public static String obtenerUrlProducto(String codigoQr) {
         String cod = (codigoQr == null) ? "" : URLEncoder.encode(codigoQr.trim(), StandardCharsets.UTF_8);
-        return URL_HOST_PUBLICO + "/?codigo=" + cod;
+        return obtenerUrlLocal() + "/producto?codigo=" + cod;
+    }
+
+    public static String obtenerUrlPortalLocalProducto(String codigoQr) {
+        String cod = (codigoQr == null) ? "" : URLEncoder.encode(codigoQr.trim(), StandardCharsets.UTF_8);
+        return obtenerUrlLocalhost() + "/?codigo=" + cod;
     }
 
     private static String[] promocionPorCodigo(String codigoQr) {
@@ -562,7 +575,7 @@ public class ServidorQR {
                 String promoDetalle = escaparHtml(prod[9]);
                 String promoTipo = escaparHtml(prod[10]);
 
-                String imgUrl = URL_HOST_PUBLICO + "/img/" + obtenerNombreImagen(prod[0]);
+                String imgUrl = "/img/" + obtenerNombreImagen(prod[0]);
                 html.append("<div style='text-align:center; background: #f8fafc; border-radius: 16px; padding: 14px; margin-bottom: 16px; border: 1px solid #e2e8f0;'>");
                 html.append("<img src='").append(imgUrl).append("' alt='").append(nombre).append("' style='max-height: 170px; max-width: 100%; object-fit: contain;'>");
                 html.append("</div>");
@@ -646,6 +659,185 @@ public class ServidorQR {
             exchange.sendResponseHeaders(200, respuesta.length);
             try (OutputStream os = exchange.getResponseBody()) {
                 os.write(respuesta);
+            }
+        }
+    }
+
+    private static File resolverDirectorioWeb() {
+        File[] candidatos = new File[] {
+                new File("web"),
+                new File(System.getProperty("user.dir"), "web"),
+                new File(System.getProperty("user.dir"), "../web")
+        };
+        for (File f : candidatos) {
+            if (f.exists() && f.isDirectory() && new File(f, "index.html").exists()) {
+                return f;
+            }
+        }
+        return null;
+    }
+
+    private static String escaparJson(String s) {
+        if (s == null) return "";
+        return s.replace("\\", "\\\\")
+                .replace("\"", "\\\"")
+                .replace("\r", "")
+                .replace("\n", " ");
+    }
+
+    public static String generarJsonCatalogoVivo() {
+        ListCrud<Producto> ref = catalogoMemoria;
+        if (ref == null || ref.cantidad() == 0) {
+            File webDir = resolverDirectorioWeb();
+            if (webDir != null) {
+                File jsonFile = new File(webDir, "productos.json");
+                if (jsonFile.exists()) {
+                    try {
+                        return Files.readString(jsonFile.toPath(), StandardCharsets.UTF_8);
+                    } catch (IOException ignored) {}
+                }
+            }
+            return "{\"tiendas\":{\"tiendita\":{\"nombre\":\"Tiendita de la Esquina\",\"productos\":[],\"promociones\":[]}}}";
+        }
+
+        List<Producto> prods = ref.obtenerTodos();
+        List<PromocionSugerida> promos = obtenerPromocionesVigentes();
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("{\n  \"version\": ").append(versionCatalogo).append(",\n  \"tiendas\": {\n    \"tiendita\": {\n");
+        sb.append("      \"nombre\": \"Tiendita de la Esquina\",\n");
+        sb.append("      \"slogan\": \"Portal Oficial de Verificación de Precios y Promociones\",\n");
+        sb.append("      \"direccion\": \"Tu tiendita de confianza\",\n");
+        sb.append("      \"color\": \"#10b981\",\n");
+        sb.append("      \"productos\": [\n");
+
+        for (int i = 0; i < prods.size(); i++) {
+            Producto p = prods.get(i);
+            double pV = 0.0;
+            try { pV = Double.parseDouble(p.getPrecioVenta()); } catch (Exception ignored) {}
+            int st = 0;
+            try { st = Integer.parseInt(p.getStockActual()); } catch (Exception ignored) {}
+            boolean disp = st > 0 && !"0".equals(p.getEstado());
+            String imgName = (p.getImagen() != null && !p.getImagen().trim().isEmpty())
+                    ? p.getImagen().trim()
+                    : obtenerNombreImagen(p.getCodigoQr());
+
+            String promoTipoProd = null;
+            for (PromocionSugerida pr : promos) {
+                for (String cod : pr.getCodigosArray()) {
+                    if (cod.equalsIgnoreCase(p.getCodigoQr()) || cod.equalsIgnoreCase(p.getCodigoBarras())) {
+                        promoTipoProd = pr.getTipo();
+                        break;
+                    }
+                }
+                if (promoTipoProd != null) break;
+            }
+            String promoJson = (promoTipoProd != null) ? "\"" + escaparJson(promoTipoProd) + "\"" : "null";
+
+            sb.append("        {\n");
+            sb.append("          \"codigoQr\": \"").append(escaparJson(p.getCodigoQr())).append("\",\n");
+            sb.append("          \"codigoBarras\": \"").append(escaparJson(p.getCodigoBarras())).append("\",\n");
+            sb.append("          \"nombre\": \"").append(escaparJson(p.getNombre())).append("\",\n");
+            sb.append("          \"categoria\": \"").append(escaparJson(p.getCategoria()).toUpperCase()).append("\",\n");
+            sb.append("          \"contenido\": \"").append(escaparJson(p.getContenidoNeto())).append("\",\n");
+            sb.append("          \"precio\": ").append(String.format(Locale.US, "%.2f", pV)).append(",\n");
+            sb.append("          \"stock\": ").append(st).append(",\n");
+            sb.append("          \"disponible\": ").append(disp).append(",\n");
+            sb.append("          \"promo\": ").append(promoJson).append(",\n");
+            sb.append("          \"imagen\": \"img/").append(escaparJson(imgName)).append("\"\n");
+            sb.append("        }").append(i < prods.size() - 1 ? "," : "").append("\n");
+        }
+        sb.append("      ],\n      \"promociones\": [\n");
+        for (int j = 0; j < promos.size(); j++) {
+            PromocionSugerida pr = promos.get(j);
+            String badge = "badge-combo";
+            if ("2X1".equalsIgnoreCase(pr.getTipo()) || "3X2".equalsIgnoreCase(pr.getTipo())) badge = "badge-2x1";
+            else if ("DESCUENTO".equalsIgnoreCase(pr.getTipo()) || "PRECIO ESPECIAL".equalsIgnoreCase(pr.getTipo())) badge = "badge-desc";
+
+            String[] codigos = pr.getCodigosArray();
+            StringBuilder arrCod = new StringBuilder("[");
+            for (int k = 0; k < codigos.length; k++) {
+                arrCod.append("\"").append(escaparJson(codigos[k])).append("\"");
+                if (k < codigos.length - 1) arrCod.append(", ");
+            }
+            arrCod.append("]");
+
+            sb.append("        {\n");
+            sb.append("          \"tipo\": \"").append(escaparJson(pr.getTipo())).append("\",\n");
+            sb.append("          \"titulo\": \"").append(escaparJson(pr.getTitulo())).append("\",\n");
+            sb.append("          \"detalle\": \"").append(escaparJson(pr.getDetalle())).append("\",\n");
+            sb.append("          \"precioCombo\": \"").append(escaparJson(pr.getPrecioCombo())).append("\",\n");
+            sb.append("          \"ahorro\": \"").append(escaparJson(pr.getJustificacion())).append("\",\n");
+            sb.append("          \"justificacion\": \"").append(escaparJson(pr.getJustificacion())).append("\",\n");
+            sb.append("          \"productosAfectados\": ").append(arrCod).append(",\n");
+            sb.append("          \"badgeClass\": \"").append(badge).append("\"\n");
+            sb.append("        }").append(j < promos.size() - 1 ? "," : "").append("\n");
+        }
+        sb.append("      ]\n    }\n  }\n}\n");
+        return sb.toString();
+    }
+
+    static class ProductosJsonHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            byte[] resp = generarJsonCatalogoVivo().getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Cache-Control", "no-cache, no-store, must-revalidate");
+            exchange.sendResponseHeaders(200, resp.length);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(resp);
+            }
+        }
+    }
+
+    static class WebPortalHandler implements HttpHandler {
+        private final CatalogoHandler fallbackHandler = new CatalogoHandler();
+
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            File webDir = resolverDirectorioWeb();
+            String path = exchange.getRequestURI().getPath();
+            if (webDir == null) {
+                fallbackHandler.handle(exchange);
+                return;
+            }
+
+            if (path == null || path.equals("/") || path.isEmpty()) {
+                path = "/index.html";
+            }
+            String rel = path.startsWith("/") ? path.substring(1) : path;
+            if (rel.contains("..")) {
+                exchange.sendResponseHeaders(403, -1);
+                return;
+            }
+
+            File target = new File(webDir, rel);
+            if (!target.exists() || target.isDirectory()) {
+                if ("index.html".equals(rel)) {
+                    fallbackHandler.handle(exchange);
+                    return;
+                }
+                exchange.sendResponseHeaders(404, -1);
+                return;
+            }
+
+            String low = rel.toLowerCase();
+            String mime = "application/octet-stream";
+            if (low.endsWith(".html")) mime = "text/html; charset=UTF-8";
+            else if (low.endsWith(".js")) mime = "application/javascript; charset=UTF-8";
+            else if (low.endsWith(".css")) mime = "text/css; charset=UTF-8";
+            else if (low.endsWith(".json")) mime = "application/json; charset=UTF-8";
+            else if (low.endsWith(".svg")) mime = "image/svg+xml";
+            else if (low.endsWith(".png")) mime = "image/png";
+            else if (low.endsWith(".jpg") || low.endsWith(".jpeg")) mime = "image/jpeg";
+
+            byte[] data = Files.readAllBytes(target.toPath());
+            exchange.getResponseHeaders().set("Content-Type", mime);
+            exchange.getResponseHeaders().set("Cache-Control", "no-cache, no-store, must-revalidate");
+            exchange.sendResponseHeaders(200, data.length);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(data);
             }
         }
     }

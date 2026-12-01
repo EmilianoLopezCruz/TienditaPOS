@@ -338,7 +338,7 @@
                                                <TextField fx:id="txtEditPrecioCompra" prefWidth="78.0" promptText="0.00" style="-fx-font-size: 12.5px;" />
                                             </children>
                                          </VBox>
-                                         <Button fx:id="btnConfirmarCambioRapido" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-primary" text="💾 [ENTER]" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
+                                         <Button fx:id="btnConfirmarCambioRapido" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-primary" text="💾 Guardar Cambios [ENTER]" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
                                          <Button fx:id="btnCambiarImagenCat" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-secondary" text="🖼️ Imagen" />
                                          <Button fx:id="btnBajaLogicaProd" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-danger-soft" text="⛔ Baja / Alta" />
                                       </children>

@@ -682,13 +682,14 @@ public class CPrincipal {
             }
         });
 
-        // Botón abrir vista cliente en navegador
+        // Botón abrir vista cliente en navegador (Portal Local en Tiempo Real)
         this.vista.getBtnAbrirUrlCliente().setOnAction(e -> {
             try {
-                String url = this.vista.getLblUrlCliente().getText();
-                if (url != null && url.startsWith("http")) {
-                    Desktop.getDesktop().browse(new URI(url));
-                }
+                Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
+                String url = (sel != null)
+                        ? ServidorQR.obtenerUrlPortalLocalProducto(sel.getCodigoQr())
+                        : ServidorQR.obtenerUrlLocalhost() + "/";
+                Desktop.getDesktop().browse(new URI(url));
             } catch (Exception ex) {
                 mostrarAlerta("Error", "No se pudo abrir el navegador: " + ex.getMessage());
             }
@@ -1557,32 +1558,36 @@ public class CPrincipal {
         objetivo.setPrecioVenta(pVentaFmt);
         objetivo.setStockActual(String.valueOf(stockActual));
         objetivo.setStockMinimo(String.valueOf(stockMinimo));
+
+        // Actualizar SQL Server primero para que ServidorQR consulte el precio nuevo
+        try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
+            if (conexion.getConexion() != null) {
+                BaseDatos bd = new BaseDatos(conexion.getConexion());
+                if (cat != null) {
+                    bd.ejecutar(
+                            "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, id_categoria = ?, id_subcategoria = ?, imagen = ? WHERE codigo_barras = ? OR codigo_qr = ?",
+                            nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo,
+                            parseEnteroSeguro(cat.getIdCategoria(), 1),
+                            parseEnteroSeguro(objetivo.getIdSubcategoria(), 1),
+                            objetivo.getImagen(), codigo, objetivo.getCodigoQr()
+                    );
+                } else {
+                    bd.ejecutar(
+                            "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, imagen = ? WHERE codigo_barras = ? OR codigo_qr = ?",
+                            nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo, objetivo.getImagen(), codigo, objetivo.getCodigoQr()
+                    );
+                }
+            }
+        } catch (Exception ex) {
+            System.err.println("⚠️ Error actualizando producto en SQL Server: " + ex.getMessage());
+        }
+
         this.vista.getTProductos().refresh();
         ServidorQR.sincronizarCatalogoMemoria();
         sincronizarProductosJsonEnDisco();
         actualizarBadgeAlertas();
         actualizarVistaQR(nuevoQr, nombre, cont, pVentaFmt);
         actualizarEtiquetasTiles();
-
-        try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
-            if (conexion.getConexion() != null) {
-                BaseDatos bd = new BaseDatos(conexion.getConexion());
-                if (cat != null) {
-                    bd.ejecutar(
-                            "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, id_categoria = ?, id_subcategoria = ?, imagen = ? WHERE codigo_barras = ?",
-                            nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo,
-                            parseEnteroSeguro(cat.getIdCategoria(), 1),
-                            parseEnteroSeguro(objetivo.getIdSubcategoria(), 1),
-                            objetivo.getImagen(), codigo
-                    );
-                } else {
-                    bd.ejecutar(
-                            "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, imagen = ? WHERE codigo_barras = ?",
-                            nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo, objetivo.getImagen(), codigo
-                    );
-                }
-            }
-        }
 
         mostrarAlerta("Éxito", "Producto actualizado correctamente.");
     }
@@ -2454,28 +2459,30 @@ public class CPrincipal {
         this.vista.getTxtProdStockAct().setText(stockFmt);
         this.vista.getTxtProdCompra().setText(pCompraFmt);
 
+        // Actualizar en SQL Server primero para evitar desfase con consultas de ServidorQR
+        try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
+            if (conexion.getConexion() != null) {
+                BaseDatos bd = new BaseDatos(conexion.getConexion());
+                bd.ejecutar("UPDATE Productos SET precio_venta = ?, stock_actual = ?, precio_compra = ? WHERE codigo_barras = ? OR codigo_qr = ?",
+                        precioV, stock, precioC, sel.getCodigoBarras(), sel.getCodigoQr());
+            }
+        } catch (Exception ex) {
+            System.err.println("⚠️ Error actualizando precio/stock en SQL Server: " + ex.getMessage());
+        }
+
         // Refrescar tabla y preview QR
         this.vista.getTProductos().refresh();
         actualizarVistaQR(sel.getCodigoQr(), sel.getNombre(), sel.getContenidoNeto(), pVentaFmt);
         actualizarEtiquetasTiles();
 
-        // Sincronizar en memoria y notificar a clientes en tiempo real
+        // Sincronizar en memoria y en web/productos.json para reflejo inmediato
         ServidorQR.sincronizarCatalogoMemoria();
         sincronizarProductosJsonEnDisco();
 
         if (this.vista.getLblStatusCambioRapido() != null) {
-            this.vista.getLblStatusCambioRapido().setText("✅ ¡Precio $" + pVentaFmt + " y Stock (" + stockFmt + ") confirmados en tiempo real!");
+            this.vista.getLblStatusCambioRapido().setText("✅ ¡Precio $" + pVentaFmt + " y Stock (" + stockFmt + ") guardados y publicados en tiempo real!");
             this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
         }
-
-        // Actualizar en base de datos si está conectada
-        try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
-            if (conexion.getConexion() != null) {
-                BaseDatos bd = new BaseDatos(conexion.getConexion());
-                bd.ejecutar("UPDATE Productos SET precio_venta = ?, stock_actual = ?, precio_compra = ? WHERE codigo_barras = ?",
-                        precioV, stock, precioC, sel.getCodigoBarras());
-            }
-        } catch (Exception ignored) {}
     }
 
     private void imprimirTicketTermicoIndividual() {
@@ -2746,88 +2753,9 @@ public class CPrincipal {
         try {
             File webDir = new File("web");
             if (!webDir.exists()) webDir = new File(System.getProperty("user.dir"), "web");
+            if (!webDir.exists()) webDir = new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web");
             File jsonFile = new File(webDir, "productos.json");
-
-            StringBuilder sb = new StringBuilder();
-            sb.append("{\n");
-            sb.append("  \"tiendas\": {\n");
-            sb.append("    \"tiendita\": {\n");
-            sb.append("      \"nombre\": \"Tiendita de la Esquina\",\n");
-            sb.append("      \"slogan\": \"Portal Oficial de Verificación de Precios y Promociones\",\n");
-            sb.append("      \"direccion\": \"Tu tiendita de confianza\",\n");
-            sb.append("      \"color\": \"#10b981\",\n");
-            sb.append("      \"productos\": [\n");
-
-            ObservableList<Producto> prods = listaproducto.obtenerTodos();
-            ObservableList<PromocionSugerida> promos = listapromociones.obtenerTodos();
-            for (int i = 0; i < prods.size(); i++) {
-                Producto p = prods.get(i);
-                double pV = 0.0;
-                try { pV = Double.parseDouble(p.getPrecioVenta()); } catch (Exception ignored) {}
-                int st = 0;
-                try { st = Integer.parseInt(p.getStockActual()); } catch (Exception ignored) {}
-                boolean disp = st > 0;
-                String imgName = ServidorQR.obtenerNombreImagen(p.getCodigoQr());
-
-                String promoTipoProd = null;
-                for (PromocionSugerida pr : promos) {
-                    for (String cod : pr.getCodigosArray()) {
-                        if (cod.equalsIgnoreCase(p.getCodigoQr()) || cod.equalsIgnoreCase(p.getCodigoBarras())) {
-                            promoTipoProd = pr.getTipo();
-                            break;
-                        }
-                    }
-                    if (promoTipoProd != null) break;
-                }
-                String promoJson = (promoTipoProd != null) ? "\"" + promoTipoProd.replace("\"", "\\\"") + "\"" : "null";
-
-                sb.append("        {\n");
-                sb.append("          \"codigoQr\": \"").append(p.getCodigoQr()).append("\",\n");
-                sb.append("          \"codigoBarras\": \"").append(p.getCodigoBarras()).append("\",\n");
-                sb.append("          \"nombre\": \"").append(p.getNombre().replace("\"", "\\\"")).append("\",\n");
-                sb.append("          \"categoria\": \"").append(p.getCategoria().toUpperCase()).append("\",\n");
-                sb.append("          \"contenido\": \"").append(p.getContenidoNeto()).append("\",\n");
-                sb.append("          \"precio\": ").append(String.format(Locale.US, "%.2f", pV)).append(",\n");
-                sb.append("          \"stock\": ").append(st).append(",\n");
-                sb.append("          \"disponible\": ").append(disp).append(",\n");
-                sb.append("          \"promo\": ").append(promoJson).append(",\n");
-                sb.append("          \"imagen\": \"img/").append(imgName).append("\"\n");
-                sb.append("        }").append(i < prods.size() - 1 ? "," : "").append("\n");
-            }
-            sb.append("      ],\n");
-            sb.append("      \"promociones\": [\n");
-
-            for (int j = 0; j < promos.size(); j++) {
-                PromocionSugerida pr = promos.get(j);
-                String badge = "badge-combo";
-                if ("2X1".equalsIgnoreCase(pr.getTipo()) || "3X2".equalsIgnoreCase(pr.getTipo())) badge = "badge-2x1";
-                else if ("DESCUENTO".equalsIgnoreCase(pr.getTipo()) || "PRECIO ESPECIAL".equalsIgnoreCase(pr.getTipo())) badge = "badge-desc";
-
-                String[] codigos = pr.getCodigosArray();
-                StringBuilder arrCod = new StringBuilder("[");
-                for (int k = 0; k < codigos.length; k++) {
-                    arrCod.append("\"").append(codigos[k].replace("\"", "\\\"")).append("\"");
-                    if (k < codigos.length - 1) arrCod.append(", ");
-                }
-                arrCod.append("]");
-
-                sb.append("        {\n");
-                sb.append("          \"tipo\": \"").append(pr.getTipo()).append("\",\n");
-                sb.append("          \"titulo\": \"").append(pr.getTitulo().replace("\"", "\\\"")).append("\",\n");
-                sb.append("          \"detalle\": \"").append(pr.getDetalle().replace("\"", "\\\"")).append("\",\n");
-                sb.append("          \"precioCombo\": \"").append(pr.getPrecioCombo()).append("\",\n");
-                sb.append("          \"ahorro\": \"").append(pr.getJustificacion().replace("\"", "\\\"")).append("\",\n");
-                sb.append("          \"justificacion\": \"").append(pr.getJustificacion().replace("\"", "\\\"")).append("\",\n");
-                sb.append("          \"productosAfectados\": ").append(arrCod.toString()).append(",\n");
-                sb.append("          \"badgeClass\": \"").append(badge).append("\"\n");
-                sb.append("        }").append(j < promos.size() - 1 ? "," : "").append("\n");
-            }
-            sb.append("      ]\n");
-            sb.append("    }\n");
-            sb.append("  }\n");
-            sb.append("}\n");
-
-            java.nio.file.Files.writeString(jsonFile.toPath(), sb.toString(), StandardCharsets.UTF_8);
+            java.nio.file.Files.writeString(jsonFile.toPath(), ServidorQR.generarJsonCatalogoVivo(), StandardCharsets.UTF_8);
         } catch (Exception e) {
             System.err.println("⚠️ Error sincronizando productos.json en disco: " + e.getMessage());
         }
