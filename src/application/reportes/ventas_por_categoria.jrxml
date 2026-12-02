@@ -121,7 +121,7 @@ ORDER BY importe_total DESC]]></queryString>
             <textField>
                 <reportElement x="0" y="4" width="350" height="14" forecolor="#64748B"/>
                 <textElement><font size="8"/></textElement>
-                <textFieldExpression><![CDATA["TienditaPOS • Sistema de Punto de Venta e Inventario (JasperReports + SQL Server)"]]></textFieldExpression>
+                <textFieldExpression><![CDATA["Sistema de Tienda • Punto de Venta e Inventario (JasperReports + SQL Server)"]]></textFieldExpression>
             </textField>
             <textField>
                 <reportElement x="435" y="4" width="120" height="14" forecolor="#64748B"/>

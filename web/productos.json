@@ -1,5 +1,5 @@
 {
-  "version": 1796250610157,
+  "version": 1796252929209,
   "cuentas": [
     {
       "id": 1,
@@ -96,7 +96,7 @@
           "categoria": "REFRESCOS Y GASEOSAS",
           "contenido": "3 L",
           "precio": 43.00,
-          "stock": 2,
+          "stock": 1,
           "disponible": true,
           "promo": null,
           "imagen": "img/pepsi_3l.jpg"
@@ -324,7 +324,7 @@
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "contenido": "1.5 L",
           "precio": 17.50,
-          "stock": 18,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_epura_15l.png"
@@ -612,7 +612,7 @@
           "categoria": "JUGOS, NÉCTARES Y TÉS",
           "contenido": "1 L",
           "precio": 30.00,
-          "stock": 12,
+          "stock": 3,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_delvalle_mango.png"
@@ -792,7 +792,7 @@
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "contenido": "45 g",
           "precio": 21.00,
-          "stock": 16,
+          "stock": 4,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_sabritas_adobo.png"
@@ -1092,7 +1092,7 @@
           "categoria": "SEMILLAS, NUECES Y BOTANAS DULCES",
           "contenido": "60 g",
           "precio": 17.00,
-          "stock": 15,
+          "stock": 1,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_pepitas_verde.png"
@@ -1296,7 +1296,7 @@
           "categoria": "GALLETAS",
           "contenido": "114 g",
           "precio": 21.50,
-          "stock": 17,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/oreo.jpg"
@@ -1560,7 +1560,7 @@
           "categoria": "PAN DULCE Y PANADERÍA EMPACADA",
           "contenido": "62 g",
           "precio": 18.00,
-          "stock": 20,
+          "stock": 3,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_nito_bimbo.png"
@@ -1824,7 +1824,7 @@
           "categoria": "LÁCTEOS Y REFRIGERADOS",
           "contenido": "190 ml",
           "precio": 14.00,
-          "stock": 22,
+          "stock": 4,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_yomi_lala_choc.png"
@@ -2052,7 +2052,7 @@
           "categoria": "CARNES FRÍAS Y SALCHICHONERÍA",
           "contenido": "250 g",
           "precio": 56.00,
-          "stock": 10,
+          "stock": 1,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_pechuga_fud.png"
@@ -2496,7 +2496,7 @@
           "categoria": "DESPENSA SECA Y GRANOS",
           "contenido": "200 g",
           "precio": 11.00,
-          "stock": 30,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_sopa_letras_mod.png"
@@ -3012,7 +3012,7 @@
           "categoria": "SALSAS, ADEREZOS Y CONDIMENTOS",
           "contenido": "250 ml",
           "precio": 38.00,
-          "stock": 10,
+          "stock": 3,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_aderezo_ranch.png"
@@ -3504,7 +3504,7 @@
           "categoria": "CEREALES Y AVENAS",
           "contenido": "35 g",
           "precio": 16.00,
-          "stock": 20,
+          "stock": 4,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_zucaritas_ind.png"
@@ -3948,7 +3948,7 @@
           "categoria": "CUIDADO PERSONAL E HIGIENE",
           "contenido": "340 ml",
           "precio": 56.00,
-          "stock": 14,
+          "stock": 1,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_shampoo_sedal_340.png"
@@ -4164,7 +4164,7 @@
           "categoria": "LIMPIEZA DEL HOGAR Y LAVANDERÍA",
           "contenido": "1 kg",
           "precio": 45.00,
-          "stock": 16,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_det_foca_1kg.png"
@@ -4416,7 +4416,7 @@
           "categoria": "PAPELERÍA, PILAS Y HOGAR",
           "contenido": "4 rollos",
           "precio": 33.00,
-          "stock": 18,
+          "stock": 3,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_vogue_4r.png"

@@ -33,7 +33,7 @@ public class GeneradorTicketsPDF {
                                           double iva, double descuento, double totalFinal,
                                           double pagado, double cambio, boolean abrirAutomatico) {
         try {
-            File outDir = new File(System.getProperty("user.home"), "Desktop/Tickets_TienditaPOS");
+            File outDir = new File(System.getProperty("user.home"), "Desktop/Tickets_Sistema_de_Tienda");
             if (!outDir.exists()) outDir.mkdirs();
             File pdfFile = new File(outDir, "Ticket_Venta_" + folio + ".pdf");
 
@@ -91,7 +91,7 @@ public class GeneradorTicketsPDF {
             doc.add(totales);
 
             Paragraph pPie = new Paragraph(
-                    "\n-----------------------------------\n¡Gracias por su compra!\nTienditaPOS • FIT-UAT\n",
+                    "\n-----------------------------------\n¡Gracias por su compra!\nSistema de Tienda • FIT-UAT\n",
                     F_SUB
             );
             pPie.setAlignment(Element.ALIGN_CENTER);
@@ -112,7 +112,7 @@ public class GeneradorTicketsPDF {
                                                     String tipo, String motivo,
                                                     List<String[]> itemsDevueltos, double totalReembolsado) {
         try {
-            File outDir = new File(System.getProperty("user.home"), "Desktop/Tickets_TienditaPOS");
+            File outDir = new File(System.getProperty("user.home"), "Desktop/Tickets_Sistema_de_Tienda");
             if (!outDir.exists()) outDir.mkdirs();
             File pdfFile = new File(outDir, "Comprobante_Devolucion_" + idDevolucion + ".pdf");
 

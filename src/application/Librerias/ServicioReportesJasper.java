@@ -60,14 +60,14 @@ public class ServicioReportesJasper {
     }
 
     public static File obtenerArchivoSalidaPdf(ReporteBase rep) {
-        File dir = new File(System.getProperty("user.home"), "Desktop/Reportes_TienditaPOS");
+        File dir = new File(System.getProperty("user.home"), "Desktop/Reportes_Sistema_de_Tienda");
         if (!dir.exists()) dir.mkdirs();
         String nombreLimpio = rep.getCodigo() + "_" + rep.getTitulo().replaceAll("[^A-Za-z0-9]", "_") + ".pdf";
         return new File(dir, nombreLimpio);
     }
 
     /**
-     * Exporta los 13 reportes oficiales a Desktop/Reportes_TienditaPOS.
+     * Exporta los 13 reportes oficiales a Desktop/Reportes_Sistema_de_Tienda.
      */
     public static int exportarTodosLosReportes(java.sql.Connection con, java.time.LocalDate ini, java.time.LocalDate fin, String nombreTienda) {
         if (con == null) return 0;

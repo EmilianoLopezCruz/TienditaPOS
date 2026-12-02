@@ -3378,7 +3378,7 @@ public class CPrincipal {
             }
             generarVistaPreviaJasper();
             int generados = ServicioReportesJasper.exportarTodosLosReportes(con.getConexion(), ini, fin, empresa);
-            File carpeta = new File(System.getProperty("user.home"), "Desktop/Reportes_TienditaPOS");
+            File carpeta = new File(System.getProperty("user.home"), "Desktop/Reportes_Sistema_de_Tienda");
             if (mostrarDialogos) {
                 if (Desktop.isDesktopSupported() && carpeta.exists()) Desktop.getDesktop().open(carpeta);
                 mostrarAlerta("Reportes Jasper Exportados", "✅ Se generaron " + generados + " de 13 PDFs en:\n" + carpeta.getAbsolutePath());
@@ -3434,7 +3434,7 @@ public class CPrincipal {
             this.vista.getLblNombreTiendaMarca().setText(cuentaActiva.getNombreTienda());
             if (this.vista.getLblNombreTiendaMarca().getScene() != null
                     && this.vista.getLblNombreTiendaMarca().getScene().getWindow() instanceof javafx.stage.Stage st) {
-                st.setTitle("Sistema Punto de Venta - " + cuentaActiva.getNombreTienda());
+                st.setTitle("Sistema de Tienda - " + cuentaActiva.getNombreTienda());
             }
         }
         if (this.vista.getLblEsloganTiendaMarca() != null) {

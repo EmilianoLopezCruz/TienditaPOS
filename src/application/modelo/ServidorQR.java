@@ -34,7 +34,7 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
-    public static final String URL_HOST_PUBLICO = "https://level-mass-uo3dt.ship.place";
+    public static final String URL_HOST_PUBLICO = "https://visual-subject-ankpd.ship.place";
     private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
     private static volatile Consumer<String> onUrlPublicaListener = null;
     private static volatile CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
@@ -1194,7 +1194,7 @@ public class ServidorQR {
             }
             html.append("</div>"); // Fin seccionPromociones
 
-            html.append("<div class='footer'>TienditaPOS • Sistema Oficial de Precios y Promociones</div>");
+            html.append("<div class='footer'>Sistema de Tienda • Portal Oficial de Precios y Promociones</div>");
             html.append("</div>");
 
             // JavaScript para pestañas y buscador en tiempo real

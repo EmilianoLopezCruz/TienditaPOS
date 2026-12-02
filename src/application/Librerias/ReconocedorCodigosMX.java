@@ -231,7 +231,7 @@ public class ReconocedorCodigosMX {
                     + ".json?fields=product_name,product_name_es,quantity,brands,categories").toURL();
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
-            conn.setRequestProperty("User-Agent", "TienditaPOS/1.0");
+            conn.setRequestProperty("User-Agent", "SistemaDeTienda/1.0");
             conn.setConnectTimeout(2200);
             conn.setReadTimeout(2500);
 

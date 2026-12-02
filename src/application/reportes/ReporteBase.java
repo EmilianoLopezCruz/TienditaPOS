@@ -31,7 +31,7 @@ public abstract class ReporteBase implements ExportablePDF {
     protected String nombreCategoria = "Todas";
     protected Integer idSubcategoria = 0;
     protected String nombreSubcategoria = "Todas";
-    protected String nombreEmpresa = "TIENDITA DE LA ESQUINA — PUNTO DE VENTA";
+    protected String nombreEmpresa = "SISTEMA DE TIENDA — PUNTO DE VENTA";
 
     public ReporteBase(String codigo, String titulo, String categoriaReporte, String archivoJrxml,
                        boolean requiereFechas, boolean requiereCategoria, boolean requiereSubcategoria) {

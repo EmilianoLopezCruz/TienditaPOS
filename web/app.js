@@ -1,5 +1,5 @@
 // ============================================================================
-// TIENDITAPOS — PORTAL MÓVIL, VERIFICADOR QR Y LISTA VIRTUAL CON PROMOCIONES
+// SISTEMA DE TIENDA — PORTAL MÓVIL, VERIFICADOR QR Y LISTA VIRTUAL CON PROMOCIONES
 // ============================================================================
 
 const STORAGE_LISTA_KEY = "tienditapos_lista_virtual_v1";
@@ -363,7 +363,7 @@ async function manejarRegistroDueno(e) {
     });
     const ct = r.headers.get("content-type") || "";
     if (!ct.includes("application/json")) {
-      throw new Error("Para crear nuevas cuentas en SQL Server, abra la página desde el servidor de su tienda o cree la cuenta en TienditaPOS.");
+      throw new Error("Para crear nuevas cuentas en SQL Server, abra la página desde el servidor de su tienda o cree la cuenta en Sistema de Tienda.");
     }
     const res = await r.json();
     if (!r.ok || !res.ok || !res.cuenta) {

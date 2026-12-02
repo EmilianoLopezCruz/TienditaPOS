@@ -40,7 +40,7 @@ public class CIndicadores extends Application {
         }
 
         stage.setScene(new Scene(root));
-        stage.setTitle("Sistema Punto de Venta - Tiendita de la Esquina (MVC + SQL Server + JasperReports)");
+        stage.setTitle("Sistema de Tienda - Tiendita de la Esquina (MVC + SQL Server + JasperReports)");
         stage.setMaximized(true);
         stage.setOnCloseRequest(e -> {
             ServidorQR.detener();
