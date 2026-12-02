@@ -92,12 +92,11 @@
 
             <Region VBox.vgrow="ALWAYS" />
 
-            <!-- Tarjeta de Estado del Servidor QR -->
+            <!-- Tarjeta de Estado del Sistema -->
             <VBox spacing="7.0" styleClass="sidebar-status-card">
                <children>
-                  <Label styleClass="sidebar-status-title" text="PORTAL MÓVIL EN LÍNEA" />
+                  <Label styleClass="sidebar-status-title" text="SISTEMA DE TIENDA" />
                   <Label fx:id="lblServidorInfo" styleClass="badge-server-sidebar" text="● Conectando..." wrapText="true" />
-                  <Button fx:id="btnCopiarLinkPublico" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-weight: 800; -fx-font-size: 11px; -fx-background-radius: 7; -fx-padding: 6 8; -fx-cursor: hand;" text="🌐 Copiar Link Público" />
                   <Label maxWidth="1.7976931348623157E308" styleClass="sidebar-meta-chip" text="FIT-UAT  •  SQL Server · MVC" />
                </children>
             </VBox>
@@ -120,7 +119,7 @@
                         <Label fx:id="lblSubtituloVista" styleClass="topbar-subtitle" text="Venta rápida y segura por fases: 1. Escaneo ➔ 2. Dinero ➔ 3. Cambio [ENTER]" />
                      </children>
                   </VBox>
-                  <Button fx:id="btnIrAMiPagina" mnemonicParsing="false" styleClass="btn-primary" text="🌐 Ir a Mi Página" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
+                  <Button fx:id="btnIrAMiPagina" mnemonicParsing="false" styleClass="btn-primary" text="🛡️ Mi Página (Admin)" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
                   <Button fx:id="btnCuentaTienda" mnemonicParsing="false" styleClass="btn-secondary" text="👤 @tiendita · Tiendita de la Esquina" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
                   <Label fx:id="lblFechaHoy" styleClass="pill-date" text="Hoy" />
                   <Label fx:id="lblTurnoBadge" styleClass="pill-shift-open" text="● Turno Abierto" />
@@ -391,8 +390,7 @@
                                                  </children>
                                               </StackPane>
 
-                                              <Label fx:id="lblUrlCliente" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="url-pill" text="http://localhost:8080/..." textAlignment="CENTER" wrapText="true" />
-                                              <Button fx:id="btnAbrirUrlCliente" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="34.0" styleClass="btn-dark" text="Abrir Ficha en Navegador" />
+                                              <Label fx:id="lblUrlCliente" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="url-pill" text="📲 Escanea este QR para entrar como cliente" textAlignment="CENTER" wrapText="true" />
 
                                               <Separator />
                                               <Label styleClass="field-label" text="OPCIONES DE IMPRESIÓN" />

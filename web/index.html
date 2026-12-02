@@ -21,17 +21,27 @@
             <span style="font-size: 10px; opacity: 0.8;">▾</span>
           </button>
           <div id="ownerDropdown" class="owner-dropdown hidden">
-            <div id="lblOwnerStore" class="owner-dropdown-title">Mi Tienda</div>
-            <button id="btnCopyOwnerQrLink" class="owner-dd-item">🔗 Copiar enlace de mi tienda</button>
+            <div id="lblOwnerStore" class="owner-dropdown-title">Administrador</div>
             <button id="btnLogoutOwner" class="owner-dd-item owner-dd-logout">🚪 Cerrar sesión</button>
           </div>
         </div>
-        <button id="btnTopAcceso" class="top-access-btn" title="Entrar como dueño o administrador">🔑 Acceso / Admin</button>
       </div>
 
-      <h1 id="nombreTienda" class="store-title">🏪 Tiendita de la Esquina</h1>
+      <h1 id="nombreTienda" class="store-title">🏪 Sistema de Tienda</h1>
       <p id="sloganTienda" class="store-tagline">Verificador Oficial de Precios, Promociones y Lista Virtual</p>
     </header>
+
+    <!-- PANTALLA DE ACCESO EXCLUSIVO POR QR (SI ENTRA SIN QR Y SIN ADMIN) -->
+    <section id="qrOnlyGate" class="hidden" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 20px; text-align: center; margin-top: 14px; box-shadow: 0 10px 25px rgba(15,23,42,0.06);">
+      <div style="font-size: 46px; margin-bottom: 10px;">📲</div>
+      <h2 style="font-size: 19px; font-weight: 800; color: #0f172a;">Acceso de Clientes Solo con QR</h2>
+      <p style="font-size: 13.5px; color: #475569; margin: 10px auto 18px; max-width: 340px; line-height: 1.5;">
+        Para consultar precios, el catálogo completo y promociones como cliente, escanea con tu cámara el <b>código QR</b> de cualquier producto o anaquel de la tienda.
+      </p>
+      <button id="btnGateAdminLogin" style="background: #0f172a; color: #ffffff; border: none; border-radius: 10px; padding: 11px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer;">🛡️ Entrar como Administrador</button>
+    </section>
+
+    <div id="portalMainContent">
 
     <!-- PANEL ADMINISTRADOR GENERAL (SOLO VISIBLE AL INICIAR SESIÓN COMO ADMIN) -->
     <section id="adminPanelOverview" class="admin-panel hidden">
@@ -156,10 +166,11 @@
       </div>
     </section>
 
+    </div>
+
     <footer class="footer">
       <p><b>Sistema de Tienda</b> • Desarrollado para FIT - UAT</p>
       <p style="font-size: 11px; margin-top: 3px;">Escaneo rápido de códigos QR de anaquel • Precios y estimador vigentes</p>
-      <button id="btnAbrirAccesoDueno" class="footer-owner-btn">👤 Soy dueño: Iniciar sesión / Crear cuenta</button>
     </footer>
   </div>
 
@@ -270,7 +281,7 @@
         <div class="modal-list-actions">
           <button id="btnModalAgregarLista" class="btn-modal-add-list">🛒 Agregar a Mi Lista</button>
         </div>
-        <button id="btnModalCerrarWide" class="btn-modal-close-wide">Volver al Catálogo</button>
+        <button id="btnModalCerrarWide" class="btn-modal-close-wide">📦 Ver Todos los Productos de la Tienda</button>
       </div>
     </div>
   </div>

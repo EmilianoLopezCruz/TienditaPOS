@@ -114,13 +114,12 @@ public class CPrincipal {
         actualizarBadgeAlertas();
         actualizarEtiquetasTiles();
 
-        // Mostrar URL pública en línea + IP local y escuchar republicaciones automáticas en la nube
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
-        this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlTiendaActiva() + "\n💻 " + ServidorQR.obtenerUrlLocal());
+        this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
         actualizarBotonCuentaTopbar();
         ServidorQR.setOnUrlPublicaActualizada(urlPublica -> javafx.application.Platform.runLater(() -> {
             if (this.vista.getLblServidorInfo() != null) {
-                this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlTiendaActiva() + "\n💻 " + ServidorQR.obtenerUrlLocal());
+                this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
             }
             Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
             if (sel != null) {
@@ -128,7 +127,7 @@ public class CPrincipal {
             }
             if (this.vista.getLblStatusCambioRapido() != null
                     && this.vista.getLblStatusCambioRapido().getText().contains("Publicando")) {
-                this.vista.getLblStatusCambioRapido().setText("✅ ¡Cambio publicado EN LÍNEA! (" + urlPublica + ")");
+                this.vista.getLblStatusCambioRapido().setText("✅ ¡Cambio publicado EN LÍNEA!");
                 this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
             }
         }));
@@ -716,19 +715,6 @@ public class CPrincipal {
             }
         });
 
-        // Botón abrir vista cliente en navegador (EN LÍNEA en la nube)
-        this.vista.getBtnAbrirUrlCliente().setOnAction(e -> {
-            try {
-                Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
-                String url = (sel != null)
-                        ? ServidorQR.obtenerUrlProducto(sel.getCodigoQr())
-                        : ServidorQR.obtenerUrlBase();
-                Desktop.getDesktop().browse(new URI(url));
-            } catch (Exception ex) {
-                mostrarAlerta("Error", "No se pudo abrir el navegador: " + ex.getMessage());
-            }
-        });
-
         // Guardar y modificar producto
         this.vista.getBtnGuardarProd().setOnAction(e -> guardarProducto());
         this.vista.getBtnActualizarProd().setOnAction(e -> modificarProducto());
@@ -822,9 +808,6 @@ public class CPrincipal {
         }
         if (this.vista.getBtnIrAMiPagina() != null) {
             this.vista.getBtnIrAMiPagina().setOnAction(e -> abrirMiPaginaConSesion());
-        }
-        if (this.vista.getBtnCopiarLinkPublico() != null) {
-            this.vista.getBtnCopiarLinkPublico().setOnAction(e -> copiarLinkPublicoParaOtros());
         }
 
         // Categorías y Subcategorías CRUD
@@ -952,7 +935,9 @@ public class CPrincipal {
 
     private void actualizarVistaQR(String codigoQr, String nombre, String contenido, String precioVenta) {
         String urlQR = ServidorQR.obtenerUrlProducto(codigoQr);
-        this.vista.getLblUrlCliente().setText(urlQR);
+        if (this.vista.getLblUrlCliente() != null) {
+            this.vista.getLblUrlCliente().setText("📲 Escanea el QR para entrar como cliente");
+        }
         WritableImage qrImg = GeneradorQR.generarCodigoQR(urlQR, 180, 180);
         this.vista.getImgCodigoQR().setImage(qrImg);
 
@@ -3445,26 +3430,11 @@ public class CPrincipal {
     private void abrirMiPaginaConSesion() {
         try {
             sincronizarProductosJsonEnDisco();
-            String urlDueno = ServidorQR.obtenerUrlTiendaActiva()
-                    + "&dueno=" + java.net.URLEncoder.encode(cuentaActiva.getUsuario(), StandardCharsets.UTF_8);
-            Desktop.getDesktop().browse(new URI(urlDueno));
+            String urlAdmin = ServidorQR.obtenerUrlTiendaActiva() + "&dueno=admin&admin=1";
+            Desktop.getDesktop().browse(new URI(urlAdmin));
         } catch (Exception ex) {
-            mostrarAlerta("Error", "No se pudo abrir tu página: " + ex.getMessage());
+            mostrarAlerta("Error", "No se pudo abrir tu página como Admin: " + ex.getMessage());
         }
-    }
-
-    private void copiarLinkPublicoParaOtros() {
-        sincronizarProductosJsonEnDisco();
-        String urlPublica = ServidorQR.obtenerUrlTiendaActiva();
-        String urlLocal = ServidorQR.obtenerUrlLocal() + "/?tienda=" + ServidorQR.obtenerSlugActivo();
-        javafx.scene.input.ClipboardContent content = new javafx.scene.input.ClipboardContent();
-        content.putString(urlPublica);
-        javafx.scene.input.Clipboard.getSystemClipboard().setContent(content);
-        mostrarAlerta("Enlace Público Copiado",
-                "🌐 Enlace público (para cualquier celular / internet) copiado al portapapeles:\n"
-                + urlPublica + "\n\n"
-                + "💻 Enlace en red Wi-Fi local:\n" + urlLocal
-                + "\n\n(Si otras personas en tu mismo Wi-Fi no pueden entrar al enlace local, ejecuta activar_sql_tcpip.bat como Administrador o compárteles el enlace 🌐 público HTTPS.)");
     }
 
     private void cambiarACuentaActiva(CuentaTienda nueva) {
@@ -3490,7 +3460,7 @@ public class CPrincipal {
 
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
         if (this.vista.getLblServidorInfo() != null) {
-            this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlTiendaActiva() + "\n💻 " + ServidorQR.obtenerUrlLocal());
+            this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
         }
         sincronizarProductosJsonEnDisco();
     }
@@ -3498,8 +3468,7 @@ public class CPrincipal {
     private void mostrarDialogoCuentaTienda() {
         Dialog<Void> dlg = new Dialog<>();
         dlg.setTitle("Cuentas de Tienda — SQL Server");
-        dlg.setHeaderText("Cuenta activa: @" + cuentaActiva.getUsuario() + " (" + cuentaActiva.getNombreTienda() + ")\n"
-                + "Enlace QR de clientes: " + ServidorQR.obtenerUrlTiendaActiva());
+        dlg.setHeaderText("Cuenta activa: @" + cuentaActiva.getUsuario() + " (" + cuentaActiva.getNombreTienda() + ")");
         dlg.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
 
         javafx.scene.control.TabPane tabs = new javafx.scene.control.TabPane();
@@ -3517,16 +3486,11 @@ public class CPrincipal {
         Label lblMsgLogin = new Label("");
         Button btnEntrar = new Button("Iniciar Sesión en SQL Server");
         btnEntrar.getStyleClass().add("btn-primary");
-        Button btnMiPagina = new Button("🌐 Abrir Mi Página (Vista Dueño)");
-        btnMiPagina.getStyleClass().add("btn-dark");
-        Button btnCopiaCliente = new Button("👥 Abrir Vista Solo Clientes");
-        btnCopiaCliente.getStyleClass().add("btn-secondary");
 
         gpLogin.addRow(0, new Label("Usuario / Correo:"), txtUser);
         gpLogin.addRow(1, new Label("Contraseña:"), txtPass);
-        gpLogin.add(new HBox(8, btnEntrar, btnMiPagina), 1, 2);
-        gpLogin.add(btnCopiaCliente, 1, 3);
-        gpLogin.add(lblMsgLogin, 0, 4, 2, 1);
+        gpLogin.add(btnEntrar, 1, 2);
+        gpLogin.add(lblMsgLogin, 0, 3, 2, 1);
 
         btnEntrar.setOnAction(ev -> {
             CuentaTienda cta = ServicioCuentasBD.autenticar(txtUser.getText(), txtPass.getText());
@@ -3537,24 +3501,6 @@ public class CPrincipal {
             } else {
                 lblMsgLogin.setText("❌ Credenciales incorrectas en SQL Server.");
                 lblMsgLogin.setStyle("-fx-text-fill: #dc2626; -fx-font-weight: bold;");
-            }
-        });
-
-        btnMiPagina.setOnAction(ev -> {
-            try {
-                String urlDueno = ServidorQR.obtenerUrlTiendaActiva()
-                        + "&dueno=" + java.net.URLEncoder.encode(cuentaActiva.getUsuario(), StandardCharsets.UTF_8);
-                Desktop.getDesktop().browse(new URI(urlDueno));
-            } catch (Exception ex) {
-                mostrarAlerta("Error", ex.getMessage());
-            }
-        });
-
-        btnCopiaCliente.setOnAction(ev -> {
-            try {
-                Desktop.getDesktop().browse(new URI(ServidorQR.obtenerUrlTiendaActiva()));
-            } catch (Exception ex) {
-                mostrarAlerta("Error", ex.getMessage());
             }
         });
 
@@ -3619,8 +3565,7 @@ public class CPrincipal {
                 fila.setAlignment(Pos.CENTER_LEFT);
                 fila.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 8 10;");
                 Label info = new Label((cItem.esAdmin() ? "🛡️ " : "🏪 ") + cItem.getNombreTienda()
-                        + " (@" + cItem.getUsuario() + " · " + cItem.getRol() + ")\n"
-                        + ServidorQR.obtenerUrlBase() + "/?tienda=" + cItem.getSlugTienda());
+                        + " (@" + cItem.getUsuario() + " · " + cItem.getRol() + ")");
                 info.setStyle("-fx-font-size: 11.5px;");
                 Region sp = new Region();
                 HBox.setHgrow(sp, Priority.ALWAYS);

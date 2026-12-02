@@ -5,6 +5,7 @@
 const STORAGE_LISTA_KEY = "tienditapos_lista_virtual_v1";
 const STORAGE_PRESUPUESTO_KEY = "tienditapos_presupuesto_v1";
 const STORAGE_SESION_DUENO_KEY = "tienditapos_sesion_dueno_v1";
+const SESSION_QR_KEY = "sistema_tienda_qr_acceso_v1";
 
 let estadoApp = {
   tiendaActual: "tiendita",
@@ -15,7 +16,8 @@ let estadoApp = {
   listaVirtual: {}, // { [codigoQr]: cantidad }
   presupuesto: "",
   imgBundle: null,
-  sesionDueno: null // { id, usuario, correo, nombreTienda, slug, slogan }
+  sesionDueno: null, // { id, usuario, correo, nombreTienda, slug, slogan }
+  accesoPorQR: false
 };
 
 function resolverImagen(ruta) {
@@ -135,11 +137,28 @@ function leerParametrosUrl() {
     );
     if (cuenta) {
       guardarSesionDueno(cuenta);
-      if (estadoApp.datosTiendas?.tiendas[cuenta.slug]) {
+      // Si no se especifico ?tienda= y no es ADMIN, ir a la tienda de la cuenta
+      if (!tiendaParam && cuenta.rol !== "ADMIN" && estadoApp.datosTiendas?.tiendas[cuenta.slug]) {
         estadoApp.tiendaActual = cuenta.slug;
       }
     } else if (info && info.usuarioDueno && info.usuarioDueno.toLowerCase() === duenoParam.trim().toLowerCase()) {
       guardarSesionDueno({ usuario: info.usuarioDueno, nombreTienda: info.nombre, slug: estadoApp.tiendaActual });
+    }
+  }
+
+  const codigoParam = params.get("codigo");
+  const qrParam = params.get("qr");
+  if (codigoParam || qrParam === "1") {
+    estadoApp.accesoPorQR = true;
+    try {
+      sessionStorage.setItem(SESSION_QR_KEY, estadoApp.tiendaActual);
+    } catch (e) {}
+  } else {
+    try {
+      const qrGuardado = sessionStorage.getItem(SESSION_QR_KEY);
+      estadoApp.accesoPorQR = Boolean(tiendaParam && qrGuardado && qrGuardado === tiendaParam);
+    } catch (e) {
+      estadoApp.accesoPorQR = false;
     }
   }
 
@@ -152,7 +171,6 @@ function leerParametrosUrl() {
     estadoApp.tabActual = 2;
   }
 
-  const codigoParam = params.get("codigo");
   if (codigoParam) {
     setTimeout(() => abrirFichaProductoPorCodigo(codigoParam), 250);
   }
@@ -223,8 +241,7 @@ function inicializarEventos() {
 }
 
 function inicializarEventosCuentaDueno() {
-  document.getElementById("btnAbrirAccesoDueno")?.addEventListener("click", () => abrirModalAuth(true));
-  document.getElementById("btnTopAcceso")?.addEventListener("click", () => abrirModalAuth(true));
+  document.getElementById("btnGateAdminLogin")?.addEventListener("click", () => abrirModalAuth(true));
   document.getElementById("btnAdminVerTablaGlobal")?.addEventListener("click", abrirModalAdminGlobal);
   document.getElementById("btnCerrarAdminGlobal")?.addEventListener("click", () => {
     document.getElementById("modalAdminGlobalOverlay")?.classList.add("hidden");
@@ -251,15 +268,10 @@ function inicializarEventosCuentaDueno() {
   document.addEventListener("click", () => {
     document.getElementById("ownerDropdown")?.classList.add("hidden");
   });
-  document.getElementById("btnCopyOwnerQrLink")?.addEventListener("click", () => {
-    const slug = estadoApp.sesionDueno?.slug || estadoApp.tiendaActual;
-    const url = window.location.origin + window.location.pathname + "?tienda=" + encodeURIComponent(slug);
-    navigator.clipboard?.writeText(url).catch(() => {});
-    document.getElementById("ownerDropdown")?.classList.add("hidden");
-    mostrarToast("🔗 Enlace de tienda copiado");
-  });
   document.getElementById("btnLogoutOwner")?.addEventListener("click", () => {
     guardarSesionDueno(null);
+    estadoApp.accesoPorQR = false;
+    try { sessionStorage.removeItem(SESSION_QR_KEY); } catch (e) {}
     document.getElementById("ownerDropdown")?.classList.add("hidden");
     renderizar();
     mostrarToast("👋 Sesión cerrada");
@@ -519,10 +531,34 @@ function renderizar() {
   const infoTienda = estadoApp.datosTiendas?.tiendas[estadoApp.tiendaActual];
   if (!infoTienda) return;
 
-  const nombreMostrar = (estadoApp.sesionDueno && estadoApp.sesionDueno.rol !== "ADMIN" && estadoApp.sesionDueno.nombreTienda)
+  const tieneSesion = Boolean(estadoApp.sesionDueno && estadoApp.sesionDueno.usuario);
+  const esAdmin = estadoApp.sesionDueno?.rol === "ADMIN";
+  const accesoPermitido = tieneSesion || estadoApp.accesoPorQR;
+
+  const gateEl = document.getElementById("qrOnlyGate");
+  const mainEl = document.getElementById("portalMainContent");
+  const adminPanel = document.getElementById("adminPanelOverview");
+  const corner = document.getElementById("ownerAccountCorner");
+
+  if (!accesoPermitido) {
+    document.getElementById("nombreTienda").textContent = "🏪 Sistema de Tienda";
+    document.getElementById("sloganTienda").textContent = "Verificador Oficial de Precios mediante Código QR";
+    document.title = "Sistema de Tienda — Acceso con QR";
+    corner?.classList.add("hidden");
+    adminPanel?.classList.add("hidden");
+    mainEl?.classList.add("hidden");
+    document.getElementById("floatingBar")?.classList.add("hidden");
+    gateEl?.classList.remove("hidden");
+    return;
+  }
+
+  gateEl?.classList.add("hidden");
+  mainEl?.classList.remove("hidden");
+
+  const nombreMostrar = (tieneSesion && !esAdmin && estadoApp.sesionDueno.nombreTienda)
     ? estadoApp.sesionDueno.nombreTienda
     : infoTienda.nombre;
-  const sloganMostrar = (estadoApp.sesionDueno && estadoApp.sesionDueno.rol !== "ADMIN" && estadoApp.sesionDueno.slogan)
+  const sloganMostrar = (tieneSesion && !esAdmin && estadoApp.sesionDueno.slogan)
     ? estadoApp.sesionDueno.slogan
     : infoTienda.slogan;
 
@@ -530,26 +566,16 @@ function renderizar() {
   document.getElementById("sloganTienda").textContent = sloganMostrar;
   document.title = nombreMostrar.replace(/^🏪\s*/, "") + " — Portal de Precios";
 
-  // Mostrar cuenta arriba a la izquierda únicamente cuando el dueño o admin inició sesión
-  const corner = document.getElementById("ownerAccountCorner");
-  const btnTop = document.getElementById("btnTopAcceso");
-  const btnFooter = document.getElementById("btnAbrirAccesoDueno");
-  const adminPanel = document.getElementById("adminPanelOverview");
-  const esAdmin = estadoApp.sesionDueno?.rol === "ADMIN";
-
+  // Mostrar insignia arriba a la izquierda únicamente cuando Admin o dueño inició sesión
   if (corner) {
-    if (estadoApp.sesionDueno && estadoApp.sesionDueno.usuario) {
+    if (tieneSesion) {
       corner.classList.remove("hidden");
-      btnTop?.classList.add("hidden");
       const lblU = document.getElementById("lblOwnerUser");
       const lblS = document.getElementById("lblOwnerStore");
       if (lblU) lblU.textContent = (esAdmin ? "🛡️ @" : "@") + estadoApp.sesionDueno.usuario + (esAdmin ? " (ADMIN)" : "");
       if (lblS) lblS.textContent = esAdmin ? "Administrador General" : (estadoApp.sesionDueno.nombreTienda || infoTienda.nombre);
-      if (btnFooter) btnFooter.textContent = "👤 Cambiar cuenta";
     } else {
       corner.classList.add("hidden");
-      btnTop?.classList.remove("hidden");
-      if (btnFooter) btnFooter.textContent = "👤 Soy dueño / Admin: Iniciar sesión";
     }
   }
 

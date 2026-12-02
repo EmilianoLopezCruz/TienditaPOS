@@ -10,7 +10,6 @@ import javafx.scene.layout.HBox;
 public class CVista {
 
     @FXML private Label lblServidorInfo;
-    @FXML private Button btnCopiarLinkPublico;
     @FXML private Label lblNombreTiendaMarca;
     @FXML private Label lblEsloganTiendaMarca;
     @FXML private TabPane tabPrincipal;
@@ -116,7 +115,6 @@ public class CVista {
 
     @FXML private ImageView imgCodigoQR;
     @FXML private Label lblUrlCliente;
-    @FXML private Button btnAbrirUrlCliente;
     @FXML private Button btnImprimirPlanilla;
     @FXML private Button btnImprimirEtiqueta;
     @FXML private Button btnImprimirTicket;
@@ -253,7 +251,6 @@ public class CVista {
     // GETTERS DE VISTA (MVC DUAL PASIVO)
     // =========================================================================
     public Label getLblServidorInfo() { return lblServidorInfo; }
-    public Button getBtnCopiarLinkPublico() { return btnCopiarLinkPublico; }
     public Label getLblNombreTiendaMarca() { return lblNombreTiendaMarca; }
     public Label getLblEsloganTiendaMarca() { return lblEsloganTiendaMarca; }
     public TabPane getTabPrincipal() { return tabPrincipal; }
@@ -357,7 +354,6 @@ public class CVista {
 
     public ImageView getImgCodigoQR() { return imgCodigoQR; }
     public Label getLblUrlCliente() { return lblUrlCliente; }
-    public Button getBtnAbrirUrlCliente() { return btnAbrirUrlCliente; }
     public Button getBtnImprimirPlanilla() { return btnImprimirPlanilla; }
     public Button getBtnImprimirEtiqueta() { return btnImprimirEtiqueta; }
     public Button getBtnImprimirTicket() { return btnImprimirTicket; }
