@@ -25,12 +25,13 @@ public abstract class ReporteBase implements ExportablePDF {
     protected boolean requiereCategoria;
     protected boolean requiereSubcategoria;
 
-    protected LocalDate fechaInicio = LocalDate.now().minusMonths(2);
+    protected LocalDate fechaInicio = LocalDate.now().minusMonths(3);
     protected LocalDate fechaFin = LocalDate.now();
     protected Integer idCategoria = 0;
     protected String nombreCategoria = "Todas";
     protected Integer idSubcategoria = 0;
     protected String nombreSubcategoria = "Todas";
+    protected String nombreEmpresa = "TIENDITA DE LA ESQUINA — PUNTO DE VENTA";
 
     public ReporteBase(String codigo, String titulo, String categoriaReporte, String archivoJrxml,
                        boolean requiereFechas, boolean requiereCategoria, boolean requiereSubcategoria) {
@@ -55,12 +56,18 @@ public abstract class ReporteBase implements ExportablePDF {
     public void setFiltros(LocalDate fechaInicio, LocalDate fechaFin,
                            Integer idCategoria, String nombreCategoria,
                            Integer idSubcategoria, String nombreSubcategoria) {
-        this.fechaInicio = (fechaInicio != null) ? fechaInicio : LocalDate.now().minusMonths(2);
+        this.fechaInicio = (fechaInicio != null) ? fechaInicio : LocalDate.now().minusMonths(3);
         this.fechaFin = (fechaFin != null) ? fechaFin : LocalDate.now();
         this.idCategoria = (idCategoria != null) ? idCategoria : 0;
         this.nombreCategoria = (nombreCategoria != null && !nombreCategoria.isEmpty()) ? nombreCategoria : "Todas";
         this.idSubcategoria = (idSubcategoria != null) ? idSubcategoria : 0;
         this.nombreSubcategoria = (nombreSubcategoria != null && !nombreSubcategoria.isEmpty()) ? nombreSubcategoria : "Todas";
+    }
+
+    public void setNombreEmpresa(String nombreEmpresa) {
+        if (nombreEmpresa != null && !nombreEmpresa.trim().isEmpty()) {
+            this.nombreEmpresa = nombreEmpresa.trim().toUpperCase() + " — PUNTO DE VENTA";
+        }
     }
 
     /**
@@ -70,7 +77,7 @@ public abstract class ReporteBase implements ExportablePDF {
     public Map<String, Object> construirParametros() {
         Map<String, Object> params = new HashMap<>();
         params.put("P_TITULO", titulo);
-        params.put("P_EMPRESA", "TIENDITA DE LA ESQUINA — PUNTO DE VENTA");
+        params.put("P_EMPRESA", nombreEmpresa);
         params.put("P_FECHA_INICIO", java.sql.Date.valueOf(fechaInicio));
         params.put("P_FECHA_FIN", java.sql.Date.valueOf(fechaFin));
         params.put("P_ID_CATEGORIA", idCategoria);

@@ -72,42 +72,42 @@ ORDER BY folio DESC]]></queryString>
                 <graphicElement><pen lineWidth="0"/></graphicElement>
             </rectangle>
             <staticText>
-                <reportElement x="4" y="3" width="38" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="4" y="3" width="34" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Center"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[Folio]]></text>
             </staticText>
             <staticText>
-                <reportElement x="44" y="3" width="96" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="40" y="3" width="84" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Left"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[Fecha/Hora]]></text>
             </staticText>
             <staticText>
-                <reportElement x="142" y="3" width="74" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="126" y="3" width="76" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Left"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[Método]]></text>
             </staticText>
             <staticText>
-                <reportElement x="218" y="3" width="76" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="204" y="3" width="96" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Left"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[Estado]]></text>
             </staticText>
             <staticText>
-                <reportElement x="296" y="3" width="36" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="302" y="3" width="32" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Center"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[Pzas]]></text>
             </staticText>
             <staticText>
-                <reportElement x="334" y="3" width="54" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="336" y="3" width="54" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Right"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[Subtotal]]></text>
             </staticText>
             <staticText>
-                <reportElement x="390" y="3" width="48" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="392" y="3" width="48" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Right"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[IVA]]></text>
             </staticText>
             <staticText>
-                <reportElement x="440" y="3" width="50" height="16" forecolor="#FFFFFF"/>
+                <reportElement x="442" y="3" width="48" height="16" forecolor="#FFFFFF"/>
                 <textElement textAlignment="Right"><font size="8.5" isBold="true"/></textElement>
                 <text><![CDATA[Desc.]]></text>
             </staticText>
@@ -124,42 +124,42 @@ ORDER BY folio DESC]]></queryString>
                 <reportElement x="0" y="19" width="555" height="1" forecolor="#E2E8F0"/>
             </line>
             <textField isBlankWhenNull="true">
-                <reportElement x="4" y="2" width="38" height="16" forecolor="#0F172A"/>
+                <reportElement x="4" y="2" width="34" height="16" forecolor="#0F172A"/>
                 <textElement textAlignment="Center"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{folio}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="44" y="2" width="96" height="16" forecolor="#0F172A"/>
-                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <reportElement x="40" y="2" width="84" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Left"><font size="7.8"/></textElement>
                 <textFieldExpression><![CDATA[$F{fecha_str}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="142" y="2" width="74" height="16" forecolor="#0F172A"/>
-                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <reportElement x="126" y="2" width="76" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Left"><font size="7.8"/></textElement>
                 <textFieldExpression><![CDATA[$F{metodo_pago}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="218" y="2" width="76" height="16" forecolor="#0F172A"/>
-                <textElement textAlignment="Left"><font size="8"/></textElement>
+                <reportElement x="204" y="2" width="96" height="16" forecolor="#0F172A"/>
+                <textElement textAlignment="Left"><font size="7.8"/></textElement>
                 <textFieldExpression><![CDATA[$F{estado}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true">
-                <reportElement x="296" y="2" width="36" height="16" forecolor="#0F172A"/>
+                <reportElement x="302" y="2" width="32" height="16" forecolor="#0F172A"/>
                 <textElement textAlignment="Center"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{total_piezas}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true" pattern="$#,##0.00">
-                <reportElement x="334" y="2" width="54" height="16" forecolor="#0F172A"/>
+                <reportElement x="336" y="2" width="54" height="16" forecolor="#0F172A"/>
                 <textElement textAlignment="Right"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{subtotal}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true" pattern="$#,##0.00">
-                <reportElement x="390" y="2" width="48" height="16" forecolor="#0F172A"/>
+                <reportElement x="392" y="2" width="48" height="16" forecolor="#0F172A"/>
                 <textElement textAlignment="Right"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{iva}]]></textFieldExpression>
             </textField>
             <textField isBlankWhenNull="true" pattern="$#,##0.00">
-                <reportElement x="440" y="2" width="50" height="16" forecolor="#0F172A"/>
+                <reportElement x="442" y="2" width="48" height="16" forecolor="#0F172A"/>
                 <textElement textAlignment="Right"><font size="8"/></textElement>
                 <textFieldExpression><![CDATA[$F{descuento}]]></textFieldExpression>
             </textField>

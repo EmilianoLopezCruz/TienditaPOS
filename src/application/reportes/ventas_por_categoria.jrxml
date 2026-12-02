@@ -130,9 +130,32 @@ ORDER BY importe_total DESC]]></queryString>
             </textField>
         </band>
     </pageFooter>
-    <summary><band height="32">
+    <summary><band height="260">
         <rectangle><reportElement x="0" y="4" width="555" height="24" backcolor="#EFF6FF" mode="Opaque"/></rectangle>
         <staticText><reportElement x="10" y="8" width="220" height="16" forecolor="#1E3A8A"/><textElement><font size="9.5" isBold="true"/></textElement><text><![CDATA[GRAN TOTAL POR CATEGORÍAS:]]></text></staticText>
         <textField pattern="$#,##0.00"><reportElement x="300" y="8" width="245" height="16" forecolor="#1E3A8A"/><textElement textAlignment="Right"><font size="10" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{V_SUM_CAT} != null ? $V{V_SUM_CAT} : java.math.BigDecimal.ZERO]]></textFieldExpression></textField>
+        <barChart>
+            <chart evaluationTime="Report" isShowLegend="false">
+                <reportElement x="0" y="38" width="555" height="214"/>
+                <chartTitle><titleExpression><![CDATA["Distribución de Ventas por Categoría (MXN)"]]></titleExpression></chartTitle>
+                <chartSubtitle/>
+                <chartLegend/>
+            </chart>
+            <categoryDataset>
+                <categorySeries>
+                    <seriesExpression><![CDATA["Importe"]]></seriesExpression>
+                    <categoryExpression><![CDATA[$F{categoria}.length() > 16 ? $F{categoria}.substring(0, 14) + ".." : $F{categoria}]]></categoryExpression>
+                    <valueExpression><![CDATA[$F{importe_total}]]></valueExpression>
+                </categorySeries>
+            </categoryDataset>
+            <barPlot isShowLabels="false">
+                <plot orientation="Horizontal">
+                    <seriesColor seriesOrder="0" color="#2563EB"/>
+                </plot>
+                <itemLabel/>
+                <categoryAxisFormat labelRotation="0.0"><axisFormat/></categoryAxisFormat>
+                <valueAxisFormat><axisFormat/></valueAxisFormat>
+            </barPlot>
+        </barChart>
     </band></summary>
 </jasperReport>

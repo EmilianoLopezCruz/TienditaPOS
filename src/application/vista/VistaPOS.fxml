@@ -782,6 +782,7 @@
                                         <Button fx:id="btnGenerarPreviewRep" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="🔍 Vista Previa" />
                                         <Button fx:id="btnExportarPdfRep" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-dark" text="📄 Exportar PDF" />
                                         <Button fx:id="btnAbrirVisorJasper" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-secondary" text="🖨️ Visor" />
+                                        <Button fx:id="btnExportarTodosPdfRep" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-dark" text="📚 Exportar 13 PDFs" />
                                      </children>
                                   </HBox>
                                </children>

@@ -258,7 +258,7 @@ public class CPrincipal {
             this.vista.getCbReporteJasper().getSelectionModel().selectFirst();
         }
         if (this.vista.getDpFechaInicioRep() != null) {
-            this.vista.getDpFechaInicioRep().setValue(LocalDate.now().minusMonths(2));
+            this.vista.getDpFechaInicioRep().setValue(LocalDate.now().minusMonths(3));
         }
         if (this.vista.getDpFechaFinRep() != null) {
             this.vista.getDpFechaFinRep().setValue(LocalDate.now());
@@ -886,6 +886,9 @@ public class CPrincipal {
         }
         if (this.vista.getBtnAbrirVisorJasper() != null) {
             this.vista.getBtnAbrirVisorJasper().setOnAction(e -> abrirVisorNativoJasper());
+        }
+        if (this.vista.getBtnExportarTodosPdfRep() != null) {
+            this.vista.getBtnExportarTodosPdfRep().setOnAction(e -> exportarTodosLosReportesPdf());
         }
         if (this.vista.getBtnPagAntRep() != null) {
             this.vista.getBtnPagAntRep().setOnAction(e -> mostrarPaginaJasper(paginaActualJasper - 1));
@@ -3279,7 +3282,7 @@ public class CPrincipal {
     private ReporteBase prepararReporteSeleccionado() {
         ReporteBase rep = (this.vista.getCbReporteJasper() != null) ? this.vista.getCbReporteJasper().getValue() : null;
         if (rep == null) return null;
-        LocalDate ini = (this.vista.getDpFechaInicioRep() != null) ? this.vista.getDpFechaInicioRep().getValue() : LocalDate.now().minusMonths(2);
+        LocalDate ini = (this.vista.getDpFechaInicioRep() != null) ? this.vista.getDpFechaInicioRep().getValue() : LocalDate.now().minusMonths(3);
         LocalDate fin = (this.vista.getDpFechaFinRep() != null) ? this.vista.getDpFechaFinRep().getValue() : LocalDate.now();
         Categoria cat = (this.vista.getCbCatReporte() != null) ? this.vista.getCbCatReporte().getValue() : null;
         Subcategoria sub = (this.vista.getCbSubcatReporte() != null) ? this.vista.getCbSubcatReporte().getValue() : null;
@@ -3289,6 +3292,9 @@ public class CPrincipal {
         Integer idSub = (sub != null) ? parseEnteroSeguro(sub.getIdSubcategoria(), 0) : 0;
         String nomSub = (sub != null) ? sub.getNombre() : "Todas";
         rep.setFiltros(ini, fin, idCat, nomCat, idSub, nomSub);
+        if (cuentaActiva != null && cuentaActiva.getNombreTienda() != null) {
+            rep.setNombreEmpresa(cuentaActiva.getNombreTienda());
+        }
         return rep;
     }
 
@@ -3350,6 +3356,26 @@ public class CPrincipal {
         ReporteBase rep = prepararReporteSeleccionado();
         if (jasperPrintActual != null && rep != null) {
             ServicioReportesJasper.abrirVisorNativo(jasperPrintActual, rep.getTitulo());
+        }
+    }
+
+    private void exportarTodosLosReportesPdf() {
+        LocalDate ini = (this.vista.getDpFechaInicioRep() != null && this.vista.getDpFechaInicioRep().getValue() != null)
+                ? this.vista.getDpFechaInicioRep().getValue() : LocalDate.now().minusMonths(3);
+        LocalDate fin = (this.vista.getDpFechaFinRep() != null && this.vista.getDpFechaFinRep().getValue() != null)
+                ? this.vista.getDpFechaFinRep().getValue() : LocalDate.now();
+        String empresa = (cuentaActiva != null) ? cuentaActiva.getNombreTienda() : "Tiendita de la Esquina";
+        try (Conexion_SQLServer con = Conexion_SQLServer.conectarDefault()) {
+            if (con.getConexion() == null) {
+                mostrarAlerta("Se Requiere SQL Server", "Habilite SQL Server TCP/IP para exportar los 13 reportes desde JDBC.");
+                return;
+            }
+            int generados = ServicioReportesJasper.exportarTodosLosReportes(con.getConexion(), ini, fin, empresa);
+            File carpeta = new File(System.getProperty("user.home"), "Desktop/Reportes_TienditaPOS");
+            if (Desktop.isDesktopSupported() && carpeta.exists()) Desktop.getDesktop().open(carpeta);
+            mostrarAlerta("Reportes Jasper Exportados", "✅ Se generaron " + generados + " de 13 PDFs en:\n" + carpeta.getAbsolutePath());
+        } catch (Exception e) {
+            mostrarAlerta("Error Exportando Reportes", e.getMessage());
         }
     }
 

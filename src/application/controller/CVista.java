@@ -183,6 +183,7 @@ public class CVista {
     @FXML private Button btnGenerarPreviewRep;
     @FXML private Button btnExportarPdfRep;
     @FXML private Button btnAbrirVisorJasper;
+    @FXML private Button btnExportarTodosPdfRep;
     @FXML private Button btnPagAntRep;
     @FXML private Label lblPagRep;
     @FXML private Button btnPagSigRep;
@@ -420,6 +421,7 @@ public class CVista {
     public Button getBtnGenerarPreviewRep() { return btnGenerarPreviewRep; }
     public Button getBtnExportarPdfRep() { return btnExportarPdfRep; }
     public Button getBtnAbrirVisorJasper() { return btnAbrirVisorJasper; }
+    public Button getBtnExportarTodosPdfRep() { return btnExportarTodosPdfRep; }
     public Button getBtnPagAntRep() { return btnPagAntRep; }
     public Label getLblPagRep() { return lblPagRep; }
     public Button getBtnPagSigRep() { return btnPagSigRep; }

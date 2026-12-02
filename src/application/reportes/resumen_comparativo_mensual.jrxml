@@ -152,9 +152,38 @@ ORDER BY anio DESC, mes DESC]]></queryString>
             </textField>
         </band>
     </pageFooter>
-    <summary><band height="32">
+    <summary><band height="245">
         <rectangle><reportElement x="0" y="4" width="555" height="24" backcolor="#EFF6FF" mode="Opaque"/></rectangle>
         <staticText><reportElement x="10" y="8" width="240" height="16" forecolor="#1E3A8A"/><textElement><font size="9.5" isBold="true"/></textElement><text><![CDATA[TOTAL COMPARATIVO HISTÓRICO:]]></text></staticText>
         <textField pattern="$#,##0.00"><reportElement x="300" y="8" width="245" height="16" forecolor="#1E3A8A"/><textElement textAlignment="Right"><font size="10" isBold="true"/></textElement><textFieldExpression><![CDATA[$V{V_MENSUAL} != null ? $V{V_MENSUAL} : java.math.BigDecimal.ZERO]]></textFieldExpression></textField>
+        <barChart>
+            <chart evaluationTime="Report">
+                <reportElement x="0" y="38" width="555" height="198"/>
+                <chartTitle><titleExpression><![CDATA["Tendencia de Ingresos Mensuales (MXN)"]]></titleExpression></chartTitle>
+                <chartSubtitle/>
+                <chartLegend position="Bottom"/>
+            </chart>
+            <categoryDataset>
+                <categorySeries>
+                    <seriesExpression><![CDATA["Ingresos Netos"]]></seriesExpression>
+                    <categoryExpression><![CDATA[$F{periodo_mensual}]]></categoryExpression>
+                    <valueExpression><![CDATA[$F{total_ingresos}]]></valueExpression>
+                </categorySeries>
+                <categorySeries>
+                    <seriesExpression><![CDATA["Subtotal sin IVA"]]></seriesExpression>
+                    <categoryExpression><![CDATA[$F{periodo_mensual}]]></categoryExpression>
+                    <valueExpression><![CDATA[$F{total_subtotal}]]></valueExpression>
+                </categorySeries>
+            </categoryDataset>
+            <barPlot>
+                <plot>
+                    <seriesColor seriesOrder="0" color="#10B981"/>
+                    <seriesColor seriesOrder="1" color="#1E3A8A"/>
+                </plot>
+                <itemLabel/>
+                <categoryAxisFormat><axisFormat/></categoryAxisFormat>
+                <valueAxisFormat><axisFormat/></valueAxisFormat>
+            </barPlot>
+        </barChart>
     </band></summary>
 </jasperReport>

@@ -65,4 +65,22 @@ public class ServicioReportesJasper {
         String nombreLimpio = rep.getCodigo() + "_" + rep.getTitulo().replaceAll("[^A-Za-z0-9]", "_") + ".pdf";
         return new File(dir, nombreLimpio);
     }
+
+    /**
+     * Exporta los 13 reportes oficiales a Desktop/Reportes_TienditaPOS.
+     */
+    public static int exportarTodosLosReportes(java.sql.Connection con, java.time.LocalDate ini, java.time.LocalDate fin, String nombreTienda) {
+        if (con == null) return 0;
+        int ok = 0;
+        for (ReporteBase rep : obtenerCatalogoReportes()) {
+            rep.setFiltros(ini, fin, 0, "Todas", 0, "Todas");
+            if (nombreTienda != null && !nombreTienda.isEmpty()) {
+                rep.setNombreEmpresa(nombreTienda);
+            }
+            if (rep.exportarPDF(con, obtenerArchivoSalidaPdf(rep))) {
+                ok++;
+            }
+        }
+        return ok;
+    }
 }
