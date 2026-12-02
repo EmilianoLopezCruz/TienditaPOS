@@ -17,8 +17,8 @@ Desarrollado para el Proyecto Integrador Final — Facultad de Ingeniería "Artu
   - `MotorPromocionesIA.java`: análisis de canasta básica y detección de merma/baja rotación desde la pestaña *Promociones e IA*.
   - `rust_modulo/src/main.rs`: conversión a Rust del motor de cálculo de promociones + IVA 16% y sugerencias IA.
 - **Portal Web Móvil y Lista Virtual**:
-  - Sitio web público (400 productos + Lista Virtual + Promociones + Cuentas por tienda): [https://round-bucket-ns9o3.ship.place/](https://round-bucket-ns9o3.ship.place/)
-  - Ficha QR de ejemplo (Pepsi 1L): [https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)
+  - Sitio web público (400 productos + Lista Virtual + Promociones + Cuentas + Admin): [https://languid-vicuna-l8kq1.ship.place/](https://languid-vicuna-l8kq1.ship.place/)
+  - Ficha QR de ejemplo (Pepsi 1L): [https://languid-vicuna-l8kq1.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://languid-vicuna-l8kq1.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)
 
 ---
 
@@ -33,8 +33,12 @@ Desarrollado para el Proyecto Integrador Final — Facultad de Ingeniería "Artu
 
 ## Ejecución y Base de Datos
 
-1. **Crear e inicializar SQL Server**: Ejecute `database/TienditaPOS.sql` en SQL Server (crea BD `TienditaPOS`, 11 tablas, 9 vistas SQL y los 400 productos).
-2. **Habilitar TCP/IP en puerto 1433**: Si Java/JDBC reporta `Connection refused: localhost:1433`, haga clic derecho en `activar_sql_tcpip.bat` -> **Ejecutar como administrador**.
-3. **Compilar y ejecutar**:
-   - En Eclipse: clic derecho sobre `TienditaPOS.launch` -> **Run As -> TienditaPOS** (JDK 21 + JavaFX 21 SDK).
+1. **Crear e inicializar SQL Server**: Ejecute `database/TienditaPOS.sql` en SQL Server (crea BD `TienditaPOS`, 13 tablas incluyendo `Cuentas_Tienda` y `Tienda_Catalogo`, 9 vistas SQL y los 400 productos).
+2. **Habilitar TCP/IP (1433) y Portal Web LAN (8080)**: Haga clic derecho en `activar_sql_tcpip.bat` -> **Ejecutar como administrador** (abre SQL Server 1433 y permite que otros dispositivos en Wi-Fi entren a `http://<IP-LOCAL>:8080`).
+3. **Cuentas Iniciales para Probar**:
+   - **Dueño Tienda 1**: usuario `tiendita` / clave `123456` (`Tiendita de la Esquina`)
+   - **Dueño Tienda 2**: usuario `abarrotes` / clave `123456` (`Abarrotes La Guadalupe`)
+   - **Administrador General (Ver Todo)**: usuario `admin` / clave `admin123`
+4. **Compilar y ejecutar**:
+   - Doble clic en `Ejecutar_TienditaPOS.bat`, o en Eclipse: clic derecho sobre `TienditaPOS.launch` -> **Run As -> TienditaPOS** (JDK 21 + JavaFX 21 SDK).
    - Por terminal: `py build.py`

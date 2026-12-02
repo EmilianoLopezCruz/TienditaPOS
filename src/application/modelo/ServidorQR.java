@@ -34,7 +34,7 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
-    public static final String URL_HOST_PUBLICO = "https://round-bucket-ns9o3.ship.place";
+    public static final String URL_HOST_PUBLICO = "https://languid-vicuna-l8kq1.ship.place";
     private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
     private static volatile Consumer<String> onUrlPublicaListener = null;
     private static volatile CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
@@ -790,7 +790,8 @@ public class ServidorQR {
               .append("      \"passwordHash\": \"").append(escaparJson(c.getPasswordHash())).append("\",\n")
               .append("      \"nombreTienda\": \"").append(escaparJson(c.getNombreTienda())).append("\",\n")
               .append("      \"slug\": \"").append(escaparJson(c.getSlugTienda())).append("\",\n")
-              .append("      \"slogan\": \"").append(escaparJson(c.getSlogan())).append("\"\n")
+              .append("      \"slogan\": \"").append(escaparJson(c.getSlogan())).append("\",\n")
+              .append("      \"rol\": \"").append(escaparJson(c.getRol())).append("\"\n")
               .append("    }").append(idx < cuentas.size() - 1 ? "," : "").append("\n");
         }
         sb.append("  ],\n  \"tiendas\": {\n");
@@ -912,7 +913,8 @@ public class ServidorQR {
                     + "\"correo\":\"" + escaparJson(c.getCorreo()) + "\","
                     + "\"nombreTienda\":\"" + escaparJson(c.getNombreTienda()) + "\","
                     + "\"slug\":\"" + escaparJson(c.getSlugTienda()) + "\","
-                    + "\"slogan\":\"" + escaparJson(c.getSlogan()) + "\""
+                    + "\"slogan\":\"" + escaparJson(c.getSlogan()) + "\","
+                    + "\"rol\":\"" + escaparJson(c.getRol()) + "\""
                     + "}";
         }
 

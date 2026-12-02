@@ -63,7 +63,7 @@ public class ServicioCuentasBD {
                 BaseDatos bd = new BaseDatos(con.getConexion());
                 ArrayList<String[]> rows = bd.consultar(
                         "Cuentas_Tienda",
-                        "id_cuenta, usuario, ISNULL(correo,''), password_hash, nombre_tienda, slug_tienda, ISNULL(slogan,''), ISNULL(color_tema,'#10b981'), estado",
+                        "id_cuenta, usuario, ISNULL(correo,''), password_hash, nombre_tienda, slug_tienda, ISNULL(slogan,''), ISNULL(color_tema,'#10b981'), ISNULL(rol,'DUENO'), estado",
                         "estado = 1 ORDER BY id_cuenta"
                 );
                 for (String[] r : rows) {
@@ -88,7 +88,7 @@ public class ServicioCuentasBD {
                 BaseDatos bd = new BaseDatos(con.getConexion());
                 ArrayList<String[]> rows = bd.consultar(
                         "Cuentas_Tienda",
-                        "id_cuenta, usuario, ISNULL(correo,''), password_hash, nombre_tienda, slug_tienda, ISNULL(slogan,''), ISNULL(color_tema,'#10b981'), estado",
+                        "id_cuenta, usuario, ISNULL(correo,''), password_hash, nombre_tienda, slug_tienda, ISNULL(slogan,''), ISNULL(color_tema,'#10b981'), ISNULL(rol,'DUENO'), estado",
                         "estado = 1 AND (LOWER(usuario) = LOWER(?) OR LOWER(correo) = LOWER(?)) AND password_hash = ?",
                         u, u, hash
                 );
@@ -141,7 +141,7 @@ public class ServicioCuentasBD {
             }
 
             int idNuevo = bd.insertarYObtenerId(
-                    "INSERT INTO Cuentas_Tienda (usuario, correo, password_hash, nombre_tienda, slug_tienda, slogan, color_tema, estado) VALUES (?, ?, ?, ?, ?, ?, ?, 1)",
+                    "INSERT INTO Cuentas_Tienda (usuario, correo, password_hash, nombre_tienda, slug_tienda, slogan, color_tema, rol, estado) VALUES (?, ?, ?, ?, ?, ?, ?, 'DUENO', 1)",
                     u, c, hash, nomT, slugFinal, slo, "#10b981"
             );
             if (idNuevo <= 0) {
@@ -155,7 +155,7 @@ public class ServicioCuentasBD {
                     idNuevo
             );
 
-            return new CuentaTienda(idNuevo, u, c, hash, nomT, slugFinal, slo, "#10b981", "1");
+            return new CuentaTienda(idNuevo, u, c, hash, nomT, slugFinal, slo, "#10b981", "DUENO", "1");
         } catch (IllegalArgumentException iae) {
             throw iae;
         } catch (Exception ex) {
@@ -308,7 +308,7 @@ public class ServicioCuentasBD {
     private static CuentaTienda mapearCuenta(String[] r) {
         return new CuentaTienda(
                 Integer.parseInt(r[0]),
-                r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8]
+                r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8], r[9]
         );
     }
 

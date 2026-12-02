@@ -1,9 +1,9 @@
 # 🚀 Guía de Despliegue Gratuito en la Nube — Portal Web TienditaPOS
 
 > 🌐 **SITIO WEB DEMO EN VIVO ACTIVO (Prueba inmediata con datos móviles):**  
-> - **Portal General (400 Productos Reales y Lista Virtual):** [https://round-bucket-ns9o3.ship.place/](https://round-bucket-ns9o3.ship.place/)  
-> - **Ficha QR de Prueba (Pepsi 1L):** [https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)  
-> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=round-bucket-ns9o3&token=spc_apjzur1rho6qfb702yvblafi&via=api](https://ship.page/claim?slug=round-bucket-ns9o3&token=spc_apjzur1rho6qfb702yvblafi&via=api)
+> - **Portal General (400 Productos Reales y Lista Virtual):** [https://languid-vicuna-l8kq1.ship.place/](https://languid-vicuna-l8kq1.ship.place/)  
+> - **Ficha QR de Prueba (Pepsi 1L):** [https://languid-vicuna-l8kq1.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://languid-vicuna-l8kq1.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)  
+> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=languid-vicuna-l8kq1&token=spc_db9dh11kle1hbl6zj84gkc2j&via=api](https://ship.page/claim?slug=languid-vicuna-l8kq1&token=spc_db9dh11kle1hbl6zj84gkc2j&via=api)
 
 Este directorio `/web` contiene la aplicación web para clientes de **TienditaPOS**. 
 Está optimizada para:

@@ -371,12 +371,62 @@ async function manejarRegistroDueno(e) {
 
 function aplicarSesionDuenoExitosa(cuenta) {
   guardarSesionDueno(cuenta);
-  if (cuenta.slug && estadoApp.datosTiendas?.tiendas?.[cuenta.slug]) {
+  if (cuenta.rol !== "ADMIN" && cuenta.slug && estadoApp.datosTiendas?.tiendas?.[cuenta.slug]) {
     estadoApp.tiendaActual = cuenta.slug;
   }
   cerrarModalAuth();
   renderizar();
-  mostrarToast("👤 Sesión iniciada: @" + cuenta.usuario);
+  mostrarToast((cuenta.rol === "ADMIN" ? "🛡️ Modo Admin activo: @" : "👤 Sesión iniciada: @") + cuenta.usuario);
+}
+
+function seleccionarTiendaDesdeAdmin(slug) {
+  if (estadoApp.datosTiendas?.tiendas?.[slug]) {
+    estadoApp.tiendaActual = slug;
+    renderizar();
+    mostrarToast("🏪 Inspeccionando: " + estadoApp.datosTiendas.tiendas[slug].nombre);
+  }
+}
+
+function renderizarPanelAdmin() {
+  const grid = document.getElementById("adminTiendasGrid");
+  const stats = document.getElementById("adminGlobalStats");
+  if (!grid || !estadoApp.datosTiendas?.tiendas) return;
+
+  const tiendas = estadoApp.datosTiendas.tiendas;
+  const cuentas = estadoApp.datosTiendas.cuentas || [];
+  const slugs = Object.keys(tiendas);
+
+  let totalProds = 0;
+  let totalPromos = 0;
+  slugs.forEach((s) => {
+    totalProds += tiendas[s].productos?.length || 0;
+    totalPromos += tiendas[s].promociones?.length || 0;
+  });
+  if (stats) {
+    stats.textContent = `${slugs.length} tiendas • ${cuentas.length} cuentas • ${totalPromos} promos`;
+  }
+
+  grid.innerHTML = slugs
+    .map((slug) => {
+      const t = tiendas[slug];
+      const cta = cuentas.find((c) => c.slug === slug);
+      const numP = t.productos?.length || 0;
+      const numPr = t.promociones?.length || 0;
+      const activo = slug === estadoApp.tiendaActual ? "active-admin-store" : "";
+      const userLbl = cta ? `@${cta.usuario} (${cta.rol || "DUENO"})` : `@${t.usuarioDueno || "dueno"}`;
+
+      return `
+      <div class="admin-store-row ${activo}">
+        <div>
+          <div style="font-weight: 800; font-size: 13px; color: #1e1b4b;">🏪 ${t.nombre}</div>
+          <div style="font-size: 11px; color: #5b21b6; margin-top: 2px;">${userLbl} • ${numP} prods • ${numPr} promos</div>
+        </div>
+        <button class="admin-store-btn" onclick="seleccionarTiendaDesdeAdmin('${slug}')">
+          ${slug === estadoApp.tiendaActual ? "Viendo ✓" : "Ver Todo ➔"}
+        </button>
+      </div>`;
+    })
+    .join("");
 }
 
 function switchTab(num) {
@@ -412,20 +462,32 @@ function renderizar() {
   document.getElementById("nombreTienda").textContent = "🏪 " + infoTienda.nombre.replace(/^🏪\s*/, "");
   document.getElementById("sloganTienda").textContent = infoTienda.slogan;
 
-  // Mostrar cuenta arriba a la izquierda únicamente cuando el dueño inició sesión
+  // Mostrar cuenta arriba a la izquierda únicamente cuando el dueño o admin inició sesión
   const corner = document.getElementById("ownerAccountCorner");
   const btnFooter = document.getElementById("btnAbrirAccesoDueno");
+  const adminPanel = document.getElementById("adminPanelOverview");
+  const esAdmin = estadoApp.sesionDueno?.rol === "ADMIN";
+
   if (corner) {
     if (estadoApp.sesionDueno && estadoApp.sesionDueno.usuario) {
       corner.classList.remove("hidden");
       const lblU = document.getElementById("lblOwnerUser");
       const lblS = document.getElementById("lblOwnerStore");
-      if (lblU) lblU.textContent = "@" + estadoApp.sesionDueno.usuario;
-      if (lblS) lblS.textContent = estadoApp.sesionDueno.nombreTienda || infoTienda.nombre;
-      if (btnFooter) btnFooter.textContent = "👤 Cambiar cuenta de dueño";
+      if (lblU) lblU.textContent = (esAdmin ? "🛡️ @" : "@") + estadoApp.sesionDueno.usuario + (esAdmin ? " (ADMIN)" : "");
+      if (lblS) lblS.textContent = esAdmin ? "Administrador General" : (estadoApp.sesionDueno.nombreTienda || infoTienda.nombre);
+      if (btnFooter) btnFooter.textContent = "👤 Cambiar cuenta";
     } else {
       corner.classList.add("hidden");
       if (btnFooter) btnFooter.textContent = "👤 Soy dueño: Iniciar sesión / Crear cuenta";
+    }
+  }
+
+  if (adminPanel) {
+    if (esAdmin) {
+      adminPanel.classList.remove("hidden");
+      renderizarPanelAdmin();
+    } else {
+      adminPanel.classList.add("hidden");
     }
   }
 

@@ -827,6 +827,7 @@ CREATE TABLE Cuentas_Tienda (
     slug_tienda VARCHAR(80) NOT NULL UNIQUE,
     slogan VARCHAR(180) NULL DEFAULT 'Precios Vigentes, Promociones y Lista Virtual',
     color_tema VARCHAR(20) NOT NULL DEFAULT '#10b981',
+    rol VARCHAR(20) NOT NULL DEFAULT 'DUENO',
     estado BIT NOT NULL DEFAULT 1,
     fecha_creacion DATETIME NOT NULL DEFAULT GETDATE()
 );
@@ -1170,16 +1171,19 @@ UPDATE Productos SET stock_actual = 2 WHERE id_producto IN (5, 29, 77, 155, 244,
 UPDATE Productos SET stock_actual = 0 WHERE id_producto IN (118, 388);
 GO
 
--- 7b. Cuentas de Tienda por defecto (clave inicial: 123456 en SHA-256)
-INSERT INTO Cuentas_Tienda (usuario, correo, password_hash, nombre_tienda, slug_tienda, slogan, color_tema, estado) VALUES
-('tiendita', 'dueno@tiendita.mx', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Tiendita de la Esquina', 'tiendita', 'Verificador Oficial de Precios, Promociones y Lista Virtual', '#10b981', 1),
-('abarrotes', 'ventas@laguadalupe.mx', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Abarrotes La Guadalupe', 'abarrotes-la-guadalupe', 'Abarrotes, Lácteos y Ofertas de Tu Colonia', '#0284c7', 1);
+-- 7b. Cuentas de Tienda por defecto (clave dueños: 123456 | admin: admin123)
+INSERT INTO Cuentas_Tienda (usuario, correo, password_hash, nombre_tienda, slug_tienda, slogan, color_tema, rol, estado) VALUES
+('tiendita', 'dueno@tiendita.mx', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Tiendita de la Esquina', 'tiendita', 'Verificador Oficial de Precios, Promociones y Lista Virtual', '#10b981', 'DUENO', 1),
+('abarrotes', 'ventas@laguadalupe.mx', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Abarrotes La Guadalupe', 'abarrotes-la-guadalupe', 'Abarrotes, Lácteos y Ofertas de Tu Colonia', '#0284c7', 'DUENO', 1),
+('admin', 'admin@tienditapos.mx', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', 'Tiendita de la Esquina', 'admin-general', 'Administrador General — Acceso a Todas las Tiendas', '#7c3aed', 'ADMIN', 1);
 GO
 
 INSERT INTO Tienda_Catalogo (id_cuenta, id_producto, precio_venta, stock_actual, activo)
 SELECT 1, id_producto, precio_venta, stock_actual, estado FROM Productos;
 INSERT INTO Tienda_Catalogo (id_cuenta, id_producto, precio_venta, stock_actual, activo)
 SELECT 2, id_producto, ROUND(precio_venta + 1.00, 2), stock_actual, estado FROM Productos WHERE id_producto <= 120;
+INSERT INTO Tienda_Catalogo (id_cuenta, id_producto, precio_venta, stock_actual, activo)
+SELECT 3, id_producto, precio_venta, stock_actual, estado FROM Productos;
 GO
 
 -- 8. Promociones Activas

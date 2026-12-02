@@ -3379,7 +3379,9 @@ public class CPrincipal {
 
     private void actualizarBotonCuentaTopbar() {
         if (this.vista.getBtnCuentaTienda() != null && cuentaActiva != null) {
-            this.vista.getBtnCuentaTienda().setText("👤 @" + cuentaActiva.getUsuario() + " · " + cuentaActiva.getNombreTienda());
+            String pref = cuentaActiva.esAdmin() ? "🛡️ @" : "👤 @";
+            String suf = cuentaActiva.esAdmin() ? " (ADMIN)" : "";
+            this.vista.getBtnCuentaTienda().setText(pref + cuentaActiva.getUsuario() + suf + " · " + cuentaActiva.getNombreTienda());
         }
     }
 
@@ -3427,9 +3429,9 @@ public class CPrincipal {
         gpLogin.setVgap(10);
         gpLogin.setPadding(new Insets(14));
         TextField txtUser = new TextField();
-        txtUser.setPromptText("Usuario o correo (ej. tiendita / abarrotes)");
+        txtUser.setPromptText("Usuario o correo (tiendita / abarrotes / admin)");
         javafx.scene.control.PasswordField txtPass = new javafx.scene.control.PasswordField();
-        txtPass.setPromptText("Contraseña (inicial: 123456)");
+        txtPass.setPromptText("Contraseña (dueños: 123456 | admin: admin123)");
         Label lblMsgLogin = new Label("");
         Button btnEntrar = new Button("Iniciar Sesión en SQL Server");
         btnEntrar.getStyleClass().add("btn-primary");
@@ -3522,8 +3524,41 @@ public class CPrincipal {
                 new javafx.scene.control.Tab("Iniciar Sesión", gpLogin),
                 new javafx.scene.control.Tab("Crear Usuario / Tienda", gpReg)
         );
+
+        if (cuentaActiva.esAdmin()) {
+            VBox boxAdmin = new VBox(8);
+            boxAdmin.setPadding(new Insets(12));
+            Label lblTitAdmin = new Label("🛡️ Todas las cuentas y tiendas registradas en SQL Server:");
+            lblTitAdmin.setStyle("-fx-font-weight: bold; -fx-text-fill: #4c1d95;");
+            boxAdmin.getChildren().add(lblTitAdmin);
+
+            for (CuentaTienda cItem : ServicioCuentasBD.listarCuentasActivas()) {
+                HBox fila = new HBox(10);
+                fila.setAlignment(Pos.CENTER_LEFT);
+                fila.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 8 10;");
+                Label info = new Label((cItem.esAdmin() ? "🛡️ " : "🏪 ") + cItem.getNombreTienda()
+                        + " (@" + cItem.getUsuario() + " · " + cItem.getRol() + ")\n"
+                        + ServidorQR.obtenerUrlBase() + "/?tienda=" + cItem.getSlugTienda());
+                info.setStyle("-fx-font-size: 11.5px;");
+                Region sp = new Region();
+                HBox.setHgrow(sp, Priority.ALWAYS);
+                Button btnIr = new Button("Administrar");
+                btnIr.getStyleClass().add("btn-secondary");
+                btnIr.setOnAction(ev -> {
+                    cambiarACuentaActiva(cItem);
+                    dlg.close();
+                });
+                fila.getChildren().addAll(info, sp, btnIr);
+                boxAdmin.getChildren().add(fila);
+            }
+            javafx.scene.control.ScrollPane scAdmin = new javafx.scene.control.ScrollPane(boxAdmin);
+            scAdmin.setFitToWidth(true);
+            scAdmin.setPrefHeight(260);
+            tabs.getTabs().add(new javafx.scene.control.Tab("🛡️ Panel Admin (Ver Todo)", scAdmin));
+        }
+
         dlg.getDialogPane().setContent(tabs);
-        dlg.getDialogPane().setPrefWidth(520);
+        dlg.getDialogPane().setPrefWidth(560);
         dlg.showAndWait();
     }
 }

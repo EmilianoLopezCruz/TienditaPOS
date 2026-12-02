@@ -30,6 +30,18 @@
       <p id="sloganTienda" class="store-tagline">Verificador Oficial de Precios, Promociones y Lista Virtual</p>
     </header>
 
+    <!-- PANEL ADMINISTRADOR GENERAL (SOLO VISIBLE AL INICIAR SESIÓN COMO ADMIN) -->
+    <section id="adminPanelOverview" class="admin-panel hidden">
+      <div class="admin-panel-header">
+        <div>
+          <span class="admin-pill">🛡️ MODO ADMINISTRADOR — VER TODO</span>
+          <h3 class="admin-panel-title">Control Global de Tiendas y Cuentas</h3>
+        </div>
+        <span id="adminGlobalStats" class="admin-stats-chip">0 tiendas</span>
+      </div>
+      <div id="adminTiendasGrid" class="admin-stores-grid"></div>
+    </section>
+
     <!-- NAVEGACIÓN EN 3 PESTAÑAS -->
     <nav class="tab-bar">
       <button id="btnTabProductos" class="tab-btn active">
@@ -162,9 +174,10 @@
 
         <form id="formAuthLogin" class="auth-form">
           <label class="auth-label">Usuario o correo</label>
-          <input id="authLoginUser" type="text" class="auth-input" placeholder="Ej. tiendita o abarrotes" required>
+          <input id="authLoginUser" type="text" class="auth-input" placeholder="Ej. tiendita, abarrotes o admin" required>
           <label class="auth-label">Contraseña</label>
           <input id="authLoginPass" type="password" class="auth-input" placeholder="Tu contraseña" required>
+          <p style="font-size: 11px; color: #64748b; margin-top: 2px;">Acceso dueño o <b>admin</b> (para ver todas las tiendas y cuentas).</p>
           <div id="authLoginError" class="auth-error hidden"></div>
           <button type="submit" class="btn-modal-add-list" style="margin-top: 10px;">Entrar a Mi Página</button>
         </form>

@@ -13,11 +13,18 @@ public class CuentaTienda {
     private String slugTienda;
     private String slogan;
     private String colorTema;
+    private String rol;
     private String estado;
 
     public CuentaTienda(int idCuenta, String usuario, String correo, String passwordHash,
                         String nombreTienda, String slugTienda, String slogan,
                         String colorTema, String estado) {
+        this(idCuenta, usuario, correo, passwordHash, nombreTienda, slugTienda, slogan, colorTema, "DUENO", estado);
+    }
+
+    public CuentaTienda(int idCuenta, String usuario, String correo, String passwordHash,
+                        String nombreTienda, String slugTienda, String slogan,
+                        String colorTema, String rol, String estado) {
         this.idCuenta = idCuenta;
         this.usuario = usuario;
         this.correo = correo;
@@ -26,7 +33,20 @@ public class CuentaTienda {
         this.slugTienda = slugTienda;
         this.slogan = slogan;
         this.colorTema = colorTema;
+        this.rol = (rol != null && !rol.trim().isEmpty()) ? rol.trim().toUpperCase() : "DUENO";
         this.estado = estado;
+    }
+
+    public String getRol() {
+        return rol;
+    }
+
+    public void setRol(String rol) {
+        this.rol = rol;
+    }
+
+    public boolean esAdmin() {
+        return "ADMIN".equalsIgnoreCase(rol);
     }
 
     public int getIdCuenta() {
