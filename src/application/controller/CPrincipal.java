@@ -820,6 +820,9 @@ public class CPrincipal {
         if (this.vista.getBtnCuentaTienda() != null) {
             this.vista.getBtnCuentaTienda().setOnAction(e -> mostrarDialogoCuentaTienda());
         }
+        if (this.vista.getBtnCopiarLinkPublico() != null) {
+            this.vista.getBtnCopiarLinkPublico().setOnAction(e -> copiarLinkPublicoParaOtros());
+        }
 
         // Categorías y Subcategorías CRUD
         if (this.vista.getTCategorias() != null) {
@@ -3383,6 +3386,20 @@ public class CPrincipal {
             String suf = cuentaActiva.esAdmin() ? " (ADMIN)" : "";
             this.vista.getBtnCuentaTienda().setText(pref + cuentaActiva.getUsuario() + suf + " · " + cuentaActiva.getNombreTienda());
         }
+    }
+
+    private void copiarLinkPublicoParaOtros() {
+        sincronizarProductosJsonEnDisco();
+        String urlPublica = ServidorQR.obtenerUrlTiendaActiva();
+        String urlLocal = ServidorQR.obtenerUrlLocal() + "/?tienda=" + ServidorQR.obtenerSlugActivo();
+        javafx.scene.input.ClipboardContent content = new javafx.scene.input.ClipboardContent();
+        content.putString(urlPublica);
+        javafx.scene.input.Clipboard.getSystemClipboard().setContent(content);
+        mostrarAlerta("Enlace Público Copiado",
+                "🌐 Enlace público (para cualquier celular / internet) copiado al portapapeles:\n"
+                + urlPublica + "\n\n"
+                + "💻 Enlace en red Wi-Fi local:\n" + urlLocal
+                + "\n\n(Si otras personas en tu mismo Wi-Fi no pueden entrar al enlace local, ejecuta activar_sql_tcpip.bat como Administrador o compárteles el enlace 🌐 público HTTPS.)");
     }
 
     private void cambiarACuentaActiva(CuentaTienda nueva) {

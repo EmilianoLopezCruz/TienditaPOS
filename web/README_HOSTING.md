@@ -1,9 +1,9 @@
 # 🚀 Guía de Despliegue Gratuito en la Nube — Portal Web TienditaPOS
 
 > 🌐 **SITIO WEB DEMO EN VIVO ACTIVO (Prueba inmediata con datos móviles):**  
-> - **Portal General (400 Productos Reales y Lista Virtual):** [https://languid-vicuna-l8kq1.ship.place/](https://languid-vicuna-l8kq1.ship.place/)  
-> - **Ficha QR de Prueba (Pepsi 1L):** [https://languid-vicuna-l8kq1.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://languid-vicuna-l8kq1.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)  
-> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=languid-vicuna-l8kq1&token=spc_db9dh11kle1hbl6zj84gkc2j&via=api](https://ship.page/claim?slug=languid-vicuna-l8kq1&token=spc_db9dh11kle1hbl6zj84gkc2j&via=api)
+> - **Portal General (400 Productos Reales y Lista Virtual):** [https://west-square-phk1j.ship.place/](https://west-square-phk1j.ship.place/)  
+> - **Ficha QR de Prueba (Pepsi 1L):** [https://west-square-phk1j.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://west-square-phk1j.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)  
+> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=west-square-phk1j&token=spc_esotyxzwxl6z9yh7ay23dq0j&via=api](https://ship.page/claim?slug=west-square-phk1j&token=spc_esotyxzwxl6z9yh7ay23dq0j&via=api)
 
 Este directorio `/web` contiene la aplicación web para clientes de **TienditaPOS**. 
 Está optimizada para:

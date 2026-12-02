@@ -10,6 +10,7 @@ import javafx.scene.layout.HBox;
 public class CVista {
 
     @FXML private Label lblServidorInfo;
+    @FXML private Button btnCopiarLinkPublico;
     @FXML private TabPane tabPrincipal;
 
     // SIDEBAR MODULAR
@@ -248,6 +249,7 @@ public class CVista {
     // GETTERS DE VISTA (MVC DUAL PASIVO)
     // =========================================================================
     public Label getLblServidorInfo() { return lblServidorInfo; }
+    public Button getBtnCopiarLinkPublico() { return btnCopiarLinkPublico; }
     public TabPane getTabPrincipal() { return tabPrincipal; }
 
     public Button getBtnNavVentas() { return btnNavVentas; }

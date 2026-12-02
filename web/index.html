@@ -12,18 +12,21 @@
   <div class="app-container">
     <!-- ENCABEZADO DE LA TIENDA -->
     <header class="header-store">
-      <!-- INSIGNIA DEL DUEÑO (SOLO VISIBLE AL INICIAR SESIÓN, ARRIBA A LA IZQUIERDA) -->
-      <div id="ownerAccountCorner" class="owner-corner hidden">
-        <button id="btnOwnerMenu" class="owner-badge-btn" title="Tu cuenta de tienda">
-          <span>👤</span>
-          <span id="lblOwnerUser">@dueno</span>
-          <span style="font-size: 10px; opacity: 0.8;">▾</span>
-        </button>
-        <div id="ownerDropdown" class="owner-dropdown hidden">
-          <div id="lblOwnerStore" class="owner-dropdown-title">Mi Tienda</div>
-          <button id="btnCopyOwnerQrLink" class="owner-dd-item">🔗 Copiar enlace de mi tienda</button>
-          <button id="btnLogoutOwner" class="owner-dd-item owner-dd-logout">🚪 Cerrar sesión</button>
+      <div class="header-top-row">
+        <!-- INSIGNIA DEL DUEÑO / ADMIN (SOLO VISIBLE AL INICIAR SESIÓN, ARRIBA A LA IZQUIERDA) -->
+        <div id="ownerAccountCorner" class="owner-corner hidden">
+          <button id="btnOwnerMenu" class="owner-badge-btn" title="Tu cuenta de tienda">
+            <span>👤</span>
+            <span id="lblOwnerUser">@dueno</span>
+            <span style="font-size: 10px; opacity: 0.8;">▾</span>
+          </button>
+          <div id="ownerDropdown" class="owner-dropdown hidden">
+            <div id="lblOwnerStore" class="owner-dropdown-title">Mi Tienda</div>
+            <button id="btnCopyOwnerQrLink" class="owner-dd-item">🔗 Copiar enlace de mi tienda</button>
+            <button id="btnLogoutOwner" class="owner-dd-item owner-dd-logout">🚪 Cerrar sesión</button>
+          </div>
         </div>
+        <button id="btnTopAcceso" class="top-access-btn" title="Entrar como dueño o administrador">🔑 Acceso / Admin</button>
       </div>
 
       <h1 id="nombreTienda" class="store-title">🏪 Tiendita de la Esquina</h1>
@@ -40,6 +43,7 @@
         <span id="adminGlobalStats" class="admin-stats-chip">0 tiendas</span>
       </div>
       <div id="adminTiendasGrid" class="admin-stores-grid"></div>
+      <button id="btnAdminVerTablaGlobal" class="btn-admin-global-view">📊 Ver Todos los Precios, Cuentas y Promos de Todas las Tiendas</button>
     </section>
 
     <!-- NAVEGACIÓN EN 3 PESTAÑAS -->
@@ -196,6 +200,20 @@
           <div id="authRegError" class="auth-error hidden"></div>
           <button type="submit" class="btn-modal-add-list" style="margin-top: 10px;">Crear Usuario y Tienda</button>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN VER TODO (CUENTAS, PRECIOS Y PROMOS GLOBALES) -->
+  <div id="modalAdminGlobalOverlay" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width: 620px; max-height: 86vh; display: flex; flex-direction: column;">
+      <div class="modal-header">
+        <h3>🛡️ Vista Administrador — Todo el Sistema</h3>
+        <button id="btnCerrarAdminGlobal" class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body" style="overflow-y: auto; flex: 1;">
+        <input id="txtAdminFiltroGlobal" type="text" class="auth-input" placeholder="🔍 Filtrar producto, precio o tienda..." style="margin-bottom: 10px;">
+        <div id="adminGlobalContenido"></div>
       </div>
     </div>
   </div>

@@ -224,6 +224,15 @@ function inicializarEventos() {
 
 function inicializarEventosCuentaDueno() {
   document.getElementById("btnAbrirAccesoDueno")?.addEventListener("click", () => abrirModalAuth(true));
+  document.getElementById("btnTopAcceso")?.addEventListener("click", () => abrirModalAuth(true));
+  document.getElementById("btnAdminVerTablaGlobal")?.addEventListener("click", abrirModalAdminGlobal);
+  document.getElementById("btnCerrarAdminGlobal")?.addEventListener("click", () => {
+    document.getElementById("modalAdminGlobalOverlay")?.classList.add("hidden");
+  });
+  document.getElementById("modalAdminGlobalOverlay")?.addEventListener("click", (e) => {
+    if (e.target.id === "modalAdminGlobalOverlay") e.target.classList.add("hidden");
+  });
+  document.getElementById("txtAdminFiltroGlobal")?.addEventListener("input", renderizarContenidoAdminGlobal);
   document.getElementById("btnCerrarAuthModal")?.addEventListener("click", cerrarModalAuth);
   document.getElementById("modalAuthOverlay")?.addEventListener("click", (e) => {
     if (e.target.id === "modalAuthOverlay") cerrarModalAuth();
@@ -422,11 +431,62 @@ function renderizarPanelAdmin() {
           <div style="font-size: 11px; color: #5b21b6; margin-top: 2px;">${userLbl} • ${numP} prods • ${numPr} promos</div>
         </div>
         <button class="admin-store-btn" onclick="seleccionarTiendaDesdeAdmin('${slug}')">
-          ${slug === estadoApp.tiendaActual ? "Viendo ✓" : "Ver Todo ➔"}
+          ${slug === estadoApp.tiendaActual ? "Viendo ✓" : "Ver Tienda ➔"}
         </button>
       </div>`;
     })
     .join("");
+}
+
+function abrirModalAdminGlobal() {
+  document.getElementById("txtAdminFiltroGlobal").value = "";
+  renderizarContenidoAdminGlobal();
+  document.getElementById("modalAdminGlobalOverlay")?.classList.remove("hidden");
+}
+
+function renderizarContenidoAdminGlobal() {
+  const cont = document.getElementById("adminGlobalContenido");
+  if (!cont || !estadoApp.datosTiendas) return;
+  const q = (document.getElementById("txtAdminFiltroGlobal")?.value || "").toLowerCase().trim();
+  const tiendas = estadoApp.datosTiendas.tiendas || {};
+  const cuentas = estadoApp.datosTiendas.cuentas || [];
+
+  let html = `<h4 style="font-size:13px;color:#4c1d95;margin-bottom:6px;">👥 Cuentas Registradas (${cuentas.length})</h4>`;
+  html += `<table class="admin-table"><thead><tr><th>Usuario</th><th>Rol</th><th>Tienda</th><th>Slug QR</th></tr></thead><tbody>`;
+  cuentas.forEach((c) => {
+    html += `<tr><td><b>@${c.usuario}</b></td><td>${c.rol || "DUENO"}</td><td>${c.nombreTienda}</td><td><code>${c.slug}</code></td></tr>`;
+  });
+  html += `</tbody></table>`;
+
+  html += `<h4 style="font-size:13px;color:#4c1d95;margin:14px 0 6px;">🏷️ Promociones Activas en Todas las Tiendas</h4>`;
+  html += `<table class="admin-table"><thead><tr><th>Tienda</th><th>Tipo</th><th>Promoción</th></tr></thead><tbody>`;
+  Object.keys(tiendas).forEach((slug) => {
+    const t = tiendas[slug];
+    (t.promociones || []).forEach((pr) => {
+      html += `<tr><td>${t.nombre}</td><td><b>${pr.tipo}</b></td><td>${pr.titulo}</td></tr>`;
+    });
+  });
+  html += `</tbody></table>`;
+
+  html += `<h4 style="font-size:13px;color:#4c1d95;margin:14px 0 6px;">📦 Catálogo Global (Muestra / Filtro por Tienda)</h4>`;
+  html += `<table class="admin-table"><thead><tr><th>Tienda</th><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead><tbody>`;
+  let mostrados = 0;
+  for (const slug of Object.keys(tiendas)) {
+    const t = tiendas[slug];
+    for (const p of (t.productos || [])) {
+      const txt = (t.nombre + " " + p.nombre + " " + p.categoria + " " + p.codigoBarras).toLowerCase();
+      if (q && !txt.includes(q)) continue;
+      html += `<tr><td>${t.nombre}</td><td>${p.nombre}</td><td><b>$${Number(p.precio).toFixed(2)}</b></td><td>${p.stock ?? 0}</td></tr>`;
+      mostrados++;
+      if (mostrados >= 120) break;
+    }
+    if (mostrados >= 120) break;
+  }
+  html += `</tbody></table>`;
+  if (mostrados >= 120) {
+    html += `<p style="font-size:11px;color:#64748b;margin-top:6px;">Mostrando primeros 120 resultados. Usa el buscador de arriba para filtrar un producto específico.</p>`;
+  }
+  cont.innerHTML = html;
 }
 
 function switchTab(num) {
@@ -464,6 +524,7 @@ function renderizar() {
 
   // Mostrar cuenta arriba a la izquierda únicamente cuando el dueño o admin inició sesión
   const corner = document.getElementById("ownerAccountCorner");
+  const btnTop = document.getElementById("btnTopAcceso");
   const btnFooter = document.getElementById("btnAbrirAccesoDueno");
   const adminPanel = document.getElementById("adminPanelOverview");
   const esAdmin = estadoApp.sesionDueno?.rol === "ADMIN";
@@ -471,6 +532,7 @@ function renderizar() {
   if (corner) {
     if (estadoApp.sesionDueno && estadoApp.sesionDueno.usuario) {
       corner.classList.remove("hidden");
+      btnTop?.classList.add("hidden");
       const lblU = document.getElementById("lblOwnerUser");
       const lblS = document.getElementById("lblOwnerStore");
       if (lblU) lblU.textContent = (esAdmin ? "🛡️ @" : "@") + estadoApp.sesionDueno.usuario + (esAdmin ? " (ADMIN)" : "");
@@ -478,7 +540,8 @@ function renderizar() {
       if (btnFooter) btnFooter.textContent = "👤 Cambiar cuenta";
     } else {
       corner.classList.add("hidden");
-      if (btnFooter) btnFooter.textContent = "👤 Soy dueño: Iniciar sesión / Crear cuenta";
+      btnTop?.classList.remove("hidden");
+      if (btnFooter) btnFooter.textContent = "👤 Soy dueño / Admin: Iniciar sesión";
     }
   }
 

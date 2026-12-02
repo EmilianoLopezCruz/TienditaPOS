@@ -97,6 +97,7 @@
                <children>
                   <Label styleClass="sidebar-status-title" text="PORTAL MÓVIL EN LÍNEA" />
                   <Label fx:id="lblServidorInfo" styleClass="badge-server-sidebar" text="● Conectando..." wrapText="true" />
+                  <Button fx:id="btnCopiarLinkPublico" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-font-weight: 800; -fx-font-size: 11px; -fx-background-radius: 7; -fx-padding: 6 8; -fx-cursor: hand;" text="🌐 Copiar Link Público" />
                   <Label maxWidth="1.7976931348623157E308" styleClass="sidebar-meta-chip" text="FIT-UAT  •  SQL Server · MVC" />
                </children>
             </VBox>
