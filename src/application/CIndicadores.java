@@ -27,7 +27,17 @@ public class CIndicadores extends Application {
         System.out.println("Categorías cargadas: " + listacategoria.cantidad()
                 + " | Subcategorías: " + listasubcategoria.cantidad()
                 + " | Productos: " + listaproducto.cantidad());
-        new CPrincipal(vista, listaproducto, listacategoria, listasubcategoria);
+        CPrincipal ctrl = new CPrincipal(vista, listaproducto, listacategoria, listasubcategoria);
+
+        boolean autoExportar = getParameters() != null && getParameters().getRaw().contains("--exportar-reportes");
+        if (autoExportar) {
+            int n = ctrl.exportarTodosLosReportesPdf(false);
+            System.out.println("AUTO_EXPORT_JASPER=" + n);
+            ServidorQR.detener();
+            javafx.application.Platform.exit();
+            System.exit(n == 13 ? 0 : 1);
+            return;
+        }
 
         stage.setScene(new Scene(root));
         stage.setTitle("Sistema Punto de Venta - Tiendita de la Esquina (MVC + SQL Server + JasperReports)");

@@ -3360,6 +3360,10 @@ public class CPrincipal {
     }
 
     private void exportarTodosLosReportesPdf() {
+        exportarTodosLosReportesPdf(true);
+    }
+
+    public int exportarTodosLosReportesPdf(boolean mostrarDialogos) {
         LocalDate ini = (this.vista.getDpFechaInicioRep() != null && this.vista.getDpFechaInicioRep().getValue() != null)
                 ? this.vista.getDpFechaInicioRep().getValue() : LocalDate.now().minusMonths(3);
         LocalDate fin = (this.vista.getDpFechaFinRep() != null && this.vista.getDpFechaFinRep().getValue() != null)
@@ -3367,15 +3371,25 @@ public class CPrincipal {
         String empresa = (cuentaActiva != null) ? cuentaActiva.getNombreTienda() : "Tiendita de la Esquina";
         try (Conexion_SQLServer con = Conexion_SQLServer.conectarDefault()) {
             if (con.getConexion() == null) {
-                mostrarAlerta("Se Requiere SQL Server", "Habilite SQL Server TCP/IP para exportar los 13 reportes desde JDBC.");
-                return;
+                if (mostrarDialogos) {
+                    mostrarAlerta("Se Requiere SQL Server", "Habilite SQL Server TCP/IP para exportar los 13 reportes desde JDBC.");
+                }
+                return 0;
             }
+            generarVistaPreviaJasper();
             int generados = ServicioReportesJasper.exportarTodosLosReportes(con.getConexion(), ini, fin, empresa);
             File carpeta = new File(System.getProperty("user.home"), "Desktop/Reportes_TienditaPOS");
-            if (Desktop.isDesktopSupported() && carpeta.exists()) Desktop.getDesktop().open(carpeta);
-            mostrarAlerta("Reportes Jasper Exportados", "✅ Se generaron " + generados + " de 13 PDFs en:\n" + carpeta.getAbsolutePath());
+            if (mostrarDialogos) {
+                if (Desktop.isDesktopSupported() && carpeta.exists()) Desktop.getDesktop().open(carpeta);
+                mostrarAlerta("Reportes Jasper Exportados", "✅ Se generaron " + generados + " de 13 PDFs en:\n" + carpeta.getAbsolutePath());
+            }
+            return generados;
         } catch (Exception e) {
-            mostrarAlerta("Error Exportando Reportes", e.getMessage());
+            e.printStackTrace();
+            if (mostrarDialogos) {
+                mostrarAlerta("Error Exportando Reportes", e.getMessage());
+            }
+            return 0;
         }
     }
 
