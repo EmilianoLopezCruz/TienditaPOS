@@ -519,8 +519,16 @@ function renderizar() {
   const infoTienda = estadoApp.datosTiendas?.tiendas[estadoApp.tiendaActual];
   if (!infoTienda) return;
 
-  document.getElementById("nombreTienda").textContent = "🏪 " + infoTienda.nombre.replace(/^🏪\s*/, "");
-  document.getElementById("sloganTienda").textContent = infoTienda.slogan;
+  const nombreMostrar = (estadoApp.sesionDueno && estadoApp.sesionDueno.rol !== "ADMIN" && estadoApp.sesionDueno.nombreTienda)
+    ? estadoApp.sesionDueno.nombreTienda
+    : infoTienda.nombre;
+  const sloganMostrar = (estadoApp.sesionDueno && estadoApp.sesionDueno.rol !== "ADMIN" && estadoApp.sesionDueno.slogan)
+    ? estadoApp.sesionDueno.slogan
+    : infoTienda.slogan;
+
+  document.getElementById("nombreTienda").textContent = "🏪 " + nombreMostrar.replace(/^🏪\s*/, "");
+  document.getElementById("sloganTienda").textContent = sloganMostrar;
+  document.title = nombreMostrar.replace(/^🏪\s*/, "") + " — Portal de Precios";
 
   // Mostrar cuenta arriba a la izquierda únicamente cuando el dueño o admin inició sesión
   const corner = document.getElementById("ownerAccountCorner");

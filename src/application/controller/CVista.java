@@ -11,6 +11,8 @@ public class CVista {
 
     @FXML private Label lblServidorInfo;
     @FXML private Button btnCopiarLinkPublico;
+    @FXML private Label lblNombreTiendaMarca;
+    @FXML private Label lblEsloganTiendaMarca;
     @FXML private TabPane tabPrincipal;
 
     // SIDEBAR MODULAR
@@ -27,6 +29,7 @@ public class CVista {
     // TOPBAR CONTEXTUAL
     @FXML private Label lblTituloVista;
     @FXML private Label lblSubtituloVista;
+    @FXML private Button btnIrAMiPagina;
     @FXML private Button btnCuentaTienda;
     @FXML private Label lblFechaHoy;
     @FXML private Label lblTurnoBadge;
@@ -250,6 +253,8 @@ public class CVista {
     // =========================================================================
     public Label getLblServidorInfo() { return lblServidorInfo; }
     public Button getBtnCopiarLinkPublico() { return btnCopiarLinkPublico; }
+    public Label getLblNombreTiendaMarca() { return lblNombreTiendaMarca; }
+    public Label getLblEsloganTiendaMarca() { return lblEsloganTiendaMarca; }
     public TabPane getTabPrincipal() { return tabPrincipal; }
 
     public Button getBtnNavVentas() { return btnNavVentas; }
@@ -267,6 +272,7 @@ public class CVista {
 
     public Label getLblTituloVista() { return lblTituloVista; }
     public Label getLblSubtituloVista() { return lblSubtituloVista; }
+    public Button getBtnIrAMiPagina() { return btnIrAMiPagina; }
     public Button getBtnCuentaTienda() { return btnCuentaTienda; }
     public Label getLblFechaHoy() { return lblFechaHoy; }
     public Label getLblTurnoBadge() { return lblTurnoBadge; }

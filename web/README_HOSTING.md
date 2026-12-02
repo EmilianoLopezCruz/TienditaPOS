@@ -1,9 +1,9 @@
 # 🚀 Guía de Despliegue Gratuito en la Nube — Portal Web TienditaPOS
 
 > 🌐 **SITIO WEB DEMO EN VIVO ACTIVO (Prueba inmediata con datos móviles):**  
-> - **Portal General (400 Productos Reales y Lista Virtual):** [https://west-square-phk1j.ship.place/](https://west-square-phk1j.ship.place/)  
-> - **Ficha QR de Prueba (Pepsi 1L):** [https://west-square-phk1j.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://west-square-phk1j.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)  
-> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=west-square-phk1j&token=spc_esotyxzwxl6z9yh7ay23dq0j&via=api](https://ship.page/claim?slug=west-square-phk1j&token=spc_esotyxzwxl6z9yh7ay23dq0j&via=api)
+> - **Portal General (400 Productos Reales y Lista Virtual):** [https://level-mass-uo3dt.ship.place/](https://level-mass-uo3dt.ship.place/)  
+> - **Ficha QR de Prueba (Pepsi 1L):** [https://level-mass-uo3dt.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://level-mass-uo3dt.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)  
+> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=level-mass-uo3dt&token=spc_4hh90c9wi58sod3v0i39yz8b&via=api](https://ship.page/claim?slug=level-mass-uo3dt&token=spc_4hh90c9wi58sod3v0i39yz8b&via=api)
 
 Este directorio `/web` contiene la aplicación web para clientes de **TienditaPOS**. 
 Está optimizada para:

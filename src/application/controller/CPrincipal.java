@@ -820,6 +820,9 @@ public class CPrincipal {
         if (this.vista.getBtnCuentaTienda() != null) {
             this.vista.getBtnCuentaTienda().setOnAction(e -> mostrarDialogoCuentaTienda());
         }
+        if (this.vista.getBtnIrAMiPagina() != null) {
+            this.vista.getBtnIrAMiPagina().setOnAction(e -> abrirMiPaginaConSesion());
+        }
         if (this.vista.getBtnCopiarLinkPublico() != null) {
             this.vista.getBtnCopiarLinkPublico().setOnAction(e -> copiarLinkPublicoParaOtros());
         }
@@ -3381,10 +3384,32 @@ public class CPrincipal {
     // =========================================================================
 
     private void actualizarBotonCuentaTopbar() {
-        if (this.vista.getBtnCuentaTienda() != null && cuentaActiva != null) {
+        if (cuentaActiva == null) return;
+        if (this.vista.getBtnCuentaTienda() != null) {
             String pref = cuentaActiva.esAdmin() ? "🛡️ @" : "👤 @";
             String suf = cuentaActiva.esAdmin() ? " (ADMIN)" : "";
             this.vista.getBtnCuentaTienda().setText(pref + cuentaActiva.getUsuario() + suf + " · " + cuentaActiva.getNombreTienda());
+        }
+        if (this.vista.getLblNombreTiendaMarca() != null) {
+            this.vista.getLblNombreTiendaMarca().setText(cuentaActiva.getNombreTienda());
+            if (this.vista.getLblNombreTiendaMarca().getScene() != null
+                    && this.vista.getLblNombreTiendaMarca().getScene().getWindow() instanceof javafx.stage.Stage st) {
+                st.setTitle("Sistema Punto de Venta - " + cuentaActiva.getNombreTienda());
+            }
+        }
+        if (this.vista.getLblEsloganTiendaMarca() != null) {
+            this.vista.getLblEsloganTiendaMarca().setText("@" + cuentaActiva.getUsuario() + " • " + cuentaActiva.getRol());
+        }
+    }
+
+    private void abrirMiPaginaConSesion() {
+        try {
+            sincronizarProductosJsonEnDisco();
+            String urlDueno = ServidorQR.obtenerUrlTiendaActiva()
+                    + "&dueno=" + java.net.URLEncoder.encode(cuentaActiva.getUsuario(), StandardCharsets.UTF_8);
+            Desktop.getDesktop().browse(new URI(urlDueno));
+        } catch (Exception ex) {
+            mostrarAlerta("Error", "No se pudo abrir tu página: " + ex.getMessage());
         }
     }
 

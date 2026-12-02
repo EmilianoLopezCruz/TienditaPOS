@@ -1,5 +1,5 @@
 {
-  "version": 1796249913600,
+  "version": 1796250610157,
   "cuentas": [
     {
       "id": 1,
@@ -96,7 +96,7 @@
           "categoria": "REFRESCOS Y GASEOSAS",
           "contenido": "3 L",
           "precio": 43.00,
-          "stock": 12,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/pepsi_3l.jpg"
@@ -384,7 +384,7 @@
           "categoria": "AGUAS Y BEBIDAS HIDRATANTES",
           "contenido": "600 ml",
           "precio": 12.00,
-          "stock": 30,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_ciel_600.png"
@@ -960,7 +960,7 @@
           "categoria": "BOTANAS SALADAS Y FRITURAS",
           "contenido": "57 g",
           "precio": 16.00,
-          "stock": 16,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/fritos_limon.jpg"
@@ -1452,8 +1452,8 @@
           "categoria": "GALLETAS",
           "contenido": "117 g",
           "precio": 21.00,
-          "stock": 12,
-          "disponible": true,
+          "stock": 0,
+          "disponible": false,
           "promo": null,
           "imagen": "img/prod_habaneras_int.png"
         },
@@ -1896,7 +1896,7 @@
           "categoria": "LÁCTEOS Y REFRIGERADOS",
           "contenido": "400 g",
           "precio": 68.00,
-          "stock": 10,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/queso_panela.jpg"
@@ -2964,7 +2964,7 @@
           "categoria": "SALSAS, ADEREZOS Y CONDIMENTOS",
           "contenido": "397 g",
           "precio": 35.00,
-          "stock": 18,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_catsup_heinz_397.png"
@@ -3864,7 +3864,7 @@
           "categoria": "DULCERÍA Y CONFITERÍA",
           "contenido": "25 g",
           "precio": 13.50,
-          "stock": 32,
+          "stock": 2,
           "disponible": true,
           "promo": null,
           "imagen": "img/prod_halls_menta.png"
@@ -4692,8 +4692,8 @@
           "categoria": "BEBÉS Y MASCOTAS",
           "contenido": "113 g",
           "precio": 19.50,
-          "stock": 18,
-          "disponible": true,
+          "stock": 0,
+          "disponible": false,
           "promo": null,
           "imagen": "img/prod_gerber_platano.png"
         },
@@ -4845,11 +4845,11 @@
       "promociones": [
         {
           "tipo": "COMBO",
-          "titulo": "¡Combo Refresco + Botana!",
-          "detalle": "Por solo $10 pesos más llévate unas Sabritas Original 45g al comprar tu Coca Cola",
+          "titulo": "¡Combo Botana + Refresco!",
+          "detalle": "Por solo $10 pesos más llévate unas Sabritas Original 45g al comprar tu Coca Cola 600ml",
           "precioCombo": "29.00",
-          "ahorro": "Promoción destacada del mes",
-          "justificacion": "Promoción destacada del mes",
+          "ahorro": "Vigente en tienda",
+          "justificacion": "Vigente en tienda",
           "productosAfectados": ["PROD_COCA600", "PROD_SABRITAS_SAL"],
           "badgeClass": "badge-combo"
         },
@@ -4858,18 +4858,18 @@
           "titulo": "¡2x1 en Doritos Nacho!",
           "detalle": "Lleva 2 paquetes de Doritos Nacho 58g por el precio de 1",
           "precioCombo": "18.00",
-          "ahorro": "Oferta especial de fin de semana",
-          "justificacion": "Oferta especial de fin de semana",
+          "ahorro": "Vigente en tienda",
+          "justificacion": "Vigente en tienda",
           "productosAfectados": ["PROD_DORITOS_NACHO"],
           "badgeClass": "badge-2x1"
         },
         {
           "tipo": "DESCUENTO",
-          "titulo": "15% OFF en Despensa",
-          "detalle": "15% de descuento directo en caja en Atún Dolores y abarrotes",
+          "titulo": "15% de Descuento en Despensa",
+          "detalle": "15% de descuento directo en Atún Dolores en Agua 140g",
           "precioCombo": "18.70",
-          "ahorro": "Ahorro directo en canasta básica",
-          "justificacion": "Ahorro directo en canasta básica",
+          "ahorro": "Vigente en tienda",
+          "justificacion": "Vigente en tienda",
           "productosAfectados": ["PROD_ATUN_DOLORES"],
           "badgeClass": "badge-desc"
         }
