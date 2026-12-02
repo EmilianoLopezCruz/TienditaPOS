@@ -12,6 +12,20 @@
   <div class="app-container">
     <!-- ENCABEZADO DE LA TIENDA -->
     <header class="header-store">
+      <!-- INSIGNIA DEL DUEÑO (SOLO VISIBLE AL INICIAR SESIÓN, ARRIBA A LA IZQUIERDA) -->
+      <div id="ownerAccountCorner" class="owner-corner hidden">
+        <button id="btnOwnerMenu" class="owner-badge-btn" title="Tu cuenta de tienda">
+          <span>👤</span>
+          <span id="lblOwnerUser">@dueno</span>
+          <span style="font-size: 10px; opacity: 0.8;">▾</span>
+        </button>
+        <div id="ownerDropdown" class="owner-dropdown hidden">
+          <div id="lblOwnerStore" class="owner-dropdown-title">Mi Tienda</div>
+          <button id="btnCopyOwnerQrLink" class="owner-dd-item">🔗 Copiar enlace de mi tienda</button>
+          <button id="btnLogoutOwner" class="owner-dd-item owner-dd-logout">🚪 Cerrar sesión</button>
+        </div>
+      </div>
+
       <h1 id="nombreTienda" class="store-title">🏪 Tiendita de la Esquina</h1>
       <p id="sloganTienda" class="store-tagline">Verificador Oficial de Precios, Promociones y Lista Virtual</p>
     </header>
@@ -129,7 +143,48 @@
     <footer class="footer">
       <p><b>TienditaPOS</b> • Desarrollado para FIT - UAT</p>
       <p style="font-size: 11px; margin-top: 3px;">Escaneo rápido de códigos QR de anaquel • Precios y estimador vigentes</p>
+      <button id="btnAbrirAccesoDueno" class="footer-owner-btn">👤 Soy dueño: Iniciar sesión / Crear cuenta</button>
     </footer>
+  </div>
+
+  <!-- MODAL DE CUENTA (INICIAR SESIÓN / CREAR USUARIO VINCULADO A BD) -->
+  <div id="modalAuthOverlay" class="modal-overlay hidden">
+    <div class="modal-card auth-modal-card">
+      <div class="modal-header">
+        <h3>👤 Cuenta de Tienda</h3>
+        <button id="btnCerrarAuthModal" class="btn-close-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="auth-tabs">
+          <button id="tabAuthLogin" class="auth-tab-btn active">Iniciar Sesión</button>
+          <button id="tabAuthRegister" class="auth-tab-btn">Crear Usuario</button>
+        </div>
+
+        <form id="formAuthLogin" class="auth-form">
+          <label class="auth-label">Usuario o correo</label>
+          <input id="authLoginUser" type="text" class="auth-input" placeholder="Ej. tiendita o abarrotes" required>
+          <label class="auth-label">Contraseña</label>
+          <input id="authLoginPass" type="password" class="auth-input" placeholder="Tu contraseña" required>
+          <div id="authLoginError" class="auth-error hidden"></div>
+          <button type="submit" class="btn-modal-add-list" style="margin-top: 10px;">Entrar a Mi Página</button>
+        </form>
+
+        <form id="formAuthRegister" class="auth-form hidden">
+          <label class="auth-label">Nombre de usuario</label>
+          <input id="authRegUser" type="text" class="auth-input" placeholder="Ej. donpepe" required>
+          <label class="auth-label">Correo electrónico</label>
+          <input id="authRegEmail" type="email" class="auth-input" placeholder="correo@ejemplo.com">
+          <label class="auth-label">Contraseña</label>
+          <input id="authRegPass" type="password" class="auth-input" placeholder="Mínimo 4 caracteres" required>
+          <label class="auth-label">Nombre de tu tienda</label>
+          <input id="authRegTienda" type="text" class="auth-input" placeholder="Ej. Abarrotes Don Pepe" required>
+          <label class="auth-label">Eslogan (opcional)</label>
+          <input id="authRegSlogan" type="text" class="auth-input" placeholder="Precios vigentes y promociones">
+          <div id="authRegError" class="auth-error hidden"></div>
+          <button type="submit" class="btn-modal-add-list" style="margin-top: 10px;">Crear Usuario y Tienda</button>
+        </form>
+      </div>
+    </div>
   </div>
 
   <!-- BARRA FLOTANTE INFERIOR DE ESTIMADO EN VIVO -->

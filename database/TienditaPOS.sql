@@ -30,6 +30,8 @@ IF OBJECT_ID('dbo.Detalle_Devoluciones', 'U') IS NOT NULL DROP TABLE dbo.Detalle
 IF OBJECT_ID('dbo.Devoluciones', 'U') IS NOT NULL DROP TABLE dbo.Devoluciones;
 IF OBJECT_ID('dbo.Promociones_Productos', 'U') IS NOT NULL DROP TABLE dbo.Promociones_Productos;
 IF OBJECT_ID('dbo.Promociones', 'U') IS NOT NULL DROP TABLE dbo.Promociones;
+IF OBJECT_ID('dbo.Tienda_Catalogo', 'U') IS NOT NULL DROP TABLE dbo.Tienda_Catalogo;
+IF OBJECT_ID('dbo.Cuentas_Tienda', 'U') IS NOT NULL DROP TABLE dbo.Cuentas_Tienda;
 IF OBJECT_ID('dbo.Movimientos_Inventario', 'U') IS NOT NULL DROP TABLE dbo.Movimientos_Inventario;
 IF OBJECT_ID('dbo.Detalle_Ventas', 'U') IS NOT NULL DROP TABLE dbo.Detalle_Ventas;
 IF OBJECT_ID('dbo.Ventas', 'U') IS NOT NULL DROP TABLE dbo.Ventas;
@@ -82,16 +84,44 @@ CREATE TABLE Productos (
 );
 GO
 
+CREATE TABLE Cuentas_Tienda (
+    id_cuenta INT IDENTITY(1,1) PRIMARY KEY,
+    usuario VARCHAR(60) NOT NULL UNIQUE,
+    correo VARCHAR(120) NULL,
+    password_hash VARCHAR(128) NOT NULL,
+    nombre_tienda VARCHAR(120) NOT NULL,
+    slug_tienda VARCHAR(80) NOT NULL UNIQUE,
+    slogan VARCHAR(180) NULL DEFAULT 'Precios Vigentes, Promociones y Lista Virtual',
+    color_tema VARCHAR(20) NOT NULL DEFAULT '#10b981',
+    estado BIT NOT NULL DEFAULT 1,
+    fecha_creacion DATETIME NOT NULL DEFAULT GETDATE()
+);
+GO
+
+CREATE TABLE Tienda_Catalogo (
+    id_cuenta INT NOT NULL,
+    id_producto INT NOT NULL,
+    precio_venta DECIMAL(10,2) NOT NULL CHECK (precio_venta >= 0),
+    stock_actual INT NOT NULL DEFAULT 0 CHECK (stock_actual >= 0),
+    activo BIT NOT NULL DEFAULT 1,
+    CONSTRAINT PK_Tienda_Catalogo PRIMARY KEY (id_cuenta, id_producto),
+    CONSTRAINT FK_TC_Cuenta FOREIGN KEY (id_cuenta) REFERENCES Cuentas_Tienda(id_cuenta) ON DELETE CASCADE,
+    CONSTRAINT FK_TC_Producto FOREIGN KEY (id_producto) REFERENCES Productos(id_producto) ON DELETE CASCADE
+);
+GO
+
 CREATE TABLE Promociones (
     id_promocion INT IDENTITY(1,1) PRIMARY KEY,
+    id_cuenta INT NOT NULL DEFAULT 1,
     titulo VARCHAR(120) NOT NULL,
     descripcion VARCHAR(255) NOT NULL,
-    tipo VARCHAR(30) NOT NULL CHECK (tipo IN ('2X1', '3X2', 'DESCUENTO', 'COMBO', 'PRECIO ESPECIAL', 'PRECIO_ESPECIAL', 'LIQUIDACION')),
+    tipo VARCHAR(30) NOT NULL CHECK (tipo IN ('2X1', '3X2', 'DESCUENTO', 'COMBO', 'PRECIO ESPECIAL', 'PRECIO_ESPECIAL', 'LIQUIDACION', 'LIQUIDACIÓN')),
     descuento_porcentaje DECIMAL(5,2) NULL,
     precio_combo DECIMAL(10,2) NULL,
     fecha_inicio DATE NOT NULL,
     fecha_fin DATE NOT NULL,
-    estado BIT NOT NULL DEFAULT 1
+    estado BIT NOT NULL DEFAULT 1,
+    CONSTRAINT FK_Promo_Cuenta FOREIGN KEY (id_cuenta) REFERENCES Cuentas_Tienda(id_cuenta)
 );
 GO
 
@@ -872,11 +902,24 @@ UPDATE Productos SET stock_actual = 2 WHERE id_producto IN (5, 29, 77, 155, 244,
 UPDATE Productos SET stock_actual = 0 WHERE id_producto IN (118, 388);
 GO
 
+-- 7b. Cuentas de Tienda por defecto (clave inicial: 123456 en SHA-256)
+INSERT INTO Cuentas_Tienda (usuario, correo, password_hash, nombre_tienda, slug_tienda, slogan, color_tema, estado) VALUES
+('tiendita', 'dueno@tiendita.mx', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Tiendita de la Esquina', 'tiendita', 'Verificador Oficial de Precios, Promociones y Lista Virtual', '#10b981', 1),
+('abarrotes', 'ventas@laguadalupe.mx', '8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92', 'Abarrotes La Guadalupe', 'abarrotes-la-guadalupe', 'Abarrotes, Lácteos y Ofertas de Tu Colonia', '#0284c7', 1);
+GO
+
+INSERT INTO Tienda_Catalogo (id_cuenta, id_producto, precio_venta, stock_actual, activo)
+SELECT 1, id_producto, precio_venta, stock_actual, estado FROM Productos;
+INSERT INTO Tienda_Catalogo (id_cuenta, id_producto, precio_venta, stock_actual, activo)
+SELECT 2, id_producto, ROUND(precio_venta + 1.00, 2), stock_actual, estado FROM Productos WHERE id_producto <= 120;
+GO
+
 -- 8. Promociones Activas
-INSERT INTO Promociones (titulo, descripcion, tipo, descuento_porcentaje, precio_combo, fecha_inicio, fecha_fin, estado) VALUES
-('¡Combo Botana + Refresco!', 'Por solo $10 pesos más llévate unas Sabritas Original 45g al comprar tu Coca Cola 600ml', 'COMBO', NULL, 29.00, '2026-01-01', '2027-12-31', 1),
-('¡2x1 en Doritos Nacho!', 'Lleva 2 paquetes de Doritos Nacho 58g por el precio de 1', '2X1', 50.00, 18.00, '2026-01-01', '2027-12-31', 1),
-('15% de Descuento en Despensa', '15% de descuento directo en Atún Dolores en Agua 140g', 'DESCUENTO', 15.00, 18.70, '2026-01-01', '2027-12-31', 1);
+INSERT INTO Promociones (id_cuenta, titulo, descripcion, tipo, descuento_porcentaje, precio_combo, fecha_inicio, fecha_fin, estado) VALUES
+(1, '¡Combo Botana + Refresco!', 'Por solo $10 pesos más llévate unas Sabritas Original 45g al comprar tu Coca Cola 600ml', 'COMBO', NULL, 29.00, '2026-01-01', '2027-12-31', 1),
+(1, '¡2x1 en Doritos Nacho!', 'Lleva 2 paquetes de Doritos Nacho 58g por el precio de 1', '2X1', 50.00, 18.00, '2026-01-01', '2027-12-31', 1),
+(1, '15% de Descuento en Despensa', '15% de descuento directo en Atún Dolores en Agua 140g', 'DESCUENTO', 15.00, 18.70, '2026-01-01', '2027-12-31', 1),
+(2, '¡2x1 en Pepsi 1L Guadalupe!', 'Llévate 2 refrescos Pepsi 1L al precio de 1 en Abarrotes La Guadalupe', '2X1', 50.00, 24.00, '2026-01-01', '2027-12-31', 1);
 GO
 
 INSERT INTO Promociones_Productos (id_promocion, id_producto)
@@ -885,6 +928,8 @@ INSERT INTO Promociones_Productos (id_promocion, id_producto)
 SELECT 2, id_producto FROM Productos WHERE codigo_qr = 'PROD_DORITOS_NACHO';
 INSERT INTO Promociones_Productos (id_promocion, id_producto)
 SELECT 3, id_producto FROM Productos WHERE codigo_qr = 'PROD_ATUN_DOLORES';
+INSERT INTO Promociones_Productos (id_promocion, id_producto)
+SELECT 4, id_producto FROM Productos WHERE codigo_qr = 'PROD_PEPSI1L';
 GO
 
 -- 9. Cortes de Caja, Ventas Históricas y Devolución de Muestra (para JasperReports)

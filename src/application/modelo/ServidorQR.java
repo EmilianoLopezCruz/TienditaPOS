@@ -1,6 +1,8 @@
 package application.modelo;
 
 import application.Librerias.ListCrud;
+import application.Librerias.PublicadorNube;
+import application.Librerias.ServicioCuentasBD;
 import application.modelo.PromocionSugerida;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
@@ -32,9 +34,11 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
-    public static final String URL_HOST_PUBLICO = "https://honored-family-4j75z.ship.place";
+    public static final String URL_HOST_PUBLICO = "https://round-bucket-ns9o3.ship.place";
     private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
     private static volatile Consumer<String> onUrlPublicaListener = null;
+    private static volatile CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
+    private static volatile boolean promocionesSincronizadas = false;
 
     private static volatile List<PromocionSugerida> promocionesIA = new ArrayList<>();
 
@@ -55,7 +59,19 @@ public class ServidorQR {
         return URL_HOST_PUBLICO;
     }
 
+    public static synchronized void setCuentaActiva(CuentaTienda cuenta) {
+        if (cuenta != null) {
+            cuentaActiva = cuenta;
+            versionCatalogo = System.currentTimeMillis();
+        }
+    }
+
+    public static CuentaTienda getCuentaActiva() {
+        return cuentaActiva;
+    }
+
     public static synchronized void actualizarPromocionesIA(List<PromocionSugerida> nuevas) {
+        promocionesSincronizadas = true;
         if (nuevas == null) {
             promocionesIA = Collections.emptyList();
         } else {
@@ -65,7 +81,7 @@ public class ServidorQR {
     }
 
     public static List<PromocionSugerida> obtenerPromocionesVigentes() {
-        if (promocionesIA != null && !promocionesIA.isEmpty()) {
+        if (promocionesSincronizadas || (promocionesIA != null && !promocionesIA.isEmpty())) {
             return new ArrayList<>(promocionesIA);
         }
         List<PromocionSugerida> defaults = new ArrayList<>();
@@ -122,6 +138,7 @@ public class ServidorQR {
 
             servidor.createContext("/producto", new ProductoHandler());
             servidor.createContext("/api/live", new LiveApiHandler());
+            servidor.createContext("/api/auth/", new AuthHandler());
             servidor.createContext("/productos.json", new ProductosJsonHandler());
             servidor.createContext("/", new WebPortalHandler());
 
@@ -213,6 +230,17 @@ public class ServidorQR {
         return urlPublicaNube;
     }
 
+    public static String obtenerSlugActivo() {
+        CuentaTienda c = cuentaActiva;
+        return (c != null && c.getSlugTienda() != null && !c.getSlugTienda().isEmpty())
+                ? c.getSlugTienda() : "tiendita";
+    }
+
+    public static String obtenerUrlTiendaActiva() {
+        String slug = URLEncoder.encode(obtenerSlugActivo(), StandardCharsets.UTF_8);
+        return urlPublicaNube + "/?tienda=" + slug;
+    }
+
     public static String obtenerUrlLocal() {
         return "http://" + ipLocal + ":" + puerto;
     }
@@ -223,12 +251,14 @@ public class ServidorQR {
 
     public static String obtenerUrlProducto(String codigoQr) {
         String cod = (codigoQr == null) ? "" : URLEncoder.encode(codigoQr.trim(), StandardCharsets.UTF_8);
-        return urlPublicaNube + "/?codigo=" + cod;
+        String slug = URLEncoder.encode(obtenerSlugActivo(), StandardCharsets.UTF_8);
+        return urlPublicaNube + "/?tienda=" + slug + "&codigo=" + cod;
     }
 
     public static String obtenerUrlPortalLocalProducto(String codigoQr) {
         String cod = (codigoQr == null) ? "" : URLEncoder.encode(codigoQr.trim(), StandardCharsets.UTF_8);
-        return obtenerUrlLocalhost() + "/?codigo=" + cod;
+        String slug = URLEncoder.encode(obtenerSlugActivo(), StandardCharsets.UTF_8);
+        return obtenerUrlLocalhost() + "/?tienda=" + slug + "&codigo=" + cod;
     }
 
     private static String[] promocionPorCodigo(String codigoQr) {
@@ -736,15 +766,69 @@ public class ServidorQR {
             return "{\"tiendas\":{\"tiendita\":{\"nombre\":\"Tiendita de la Esquina\",\"productos\":[],\"promociones\":[]}}}";
         }
 
-        List<Producto> prods = ref.obtenerTodos();
-        List<PromocionSugerida> promos = obtenerPromocionesVigentes();
+        List<CuentaTienda> cuentas = ServicioCuentasBD.listarCuentasActivas();
+        CuentaTienda activa = getCuentaActiva();
+        boolean activaEnLista = false;
+        for (CuentaTienda c : cuentas) {
+            if (c.getIdCuenta() == activa.getIdCuenta() || c.getSlugTienda().equalsIgnoreCase(activa.getSlugTienda())) {
+                activaEnLista = true;
+                break;
+            }
+        }
+        if (!activaEnLista) {
+            cuentas.add(activa);
+        }
 
         StringBuilder sb = new StringBuilder();
-        sb.append("{\n  \"version\": ").append(versionCatalogo).append(",\n  \"tiendas\": {\n    \"tiendita\": {\n");
-        sb.append("      \"nombre\": \"Tiendita de la Esquina\",\n");
-        sb.append("      \"slogan\": \"Portal Oficial de Verificación de Precios y Promociones\",\n");
+        sb.append("{\n  \"version\": ").append(versionCatalogo).append(",\n  \"cuentas\": [\n");
+        for (int idx = 0; idx < cuentas.size(); idx++) {
+            CuentaTienda c = cuentas.get(idx);
+            sb.append("    {\n")
+              .append("      \"id\": ").append(c.getIdCuenta()).append(",\n")
+              .append("      \"usuario\": \"").append(escaparJson(c.getUsuario())).append("\",\n")
+              .append("      \"correo\": \"").append(escaparJson(c.getCorreo())).append("\",\n")
+              .append("      \"passwordHash\": \"").append(escaparJson(c.getPasswordHash())).append("\",\n")
+              .append("      \"nombreTienda\": \"").append(escaparJson(c.getNombreTienda())).append("\",\n")
+              .append("      \"slug\": \"").append(escaparJson(c.getSlugTienda())).append("\",\n")
+              .append("      \"slogan\": \"").append(escaparJson(c.getSlogan())).append("\"\n")
+              .append("    }").append(idx < cuentas.size() - 1 ? "," : "").append("\n");
+        }
+        sb.append("  ],\n  \"tiendas\": {\n");
+
+        for (int idx = 0; idx < cuentas.size(); idx++) {
+            CuentaTienda cta = cuentas.get(idx);
+            boolean esActiva = (cta.getIdCuenta() == activa.getIdCuenta())
+                    || cta.getSlugTienda().equalsIgnoreCase(activa.getSlugTienda());
+            List<Producto> prodsTienda = esActiva
+                    ? ref.obtenerTodos()
+                    : ServicioCuentasBD.consultarProductosDeCuentaSnapshot(cta.getIdCuenta());
+            if (prodsTienda.isEmpty()) {
+                prodsTienda = ref.obtenerTodos();
+            }
+            List<PromocionSugerida> promosTienda = esActiva
+                    ? obtenerPromocionesVigentes()
+                    : ServicioCuentasBD.cargarPromocionesPorCuenta(cta.getIdCuenta());
+
+            escribirTiendaJson(sb, cta, prodsTienda, promosTienda);
+            sb.append(idx < cuentas.size() - 1 ? ",\n" : "\n");
+        }
+        sb.append("  }\n}\n");
+        return sb.toString();
+    }
+
+    private static void escribirTiendaJson(StringBuilder sb, CuentaTienda cta, List<Producto> prods, List<PromocionSugerida> promos) {
+        String slug = (cta.getSlugTienda() != null && !cta.getSlugTienda().isEmpty()) ? cta.getSlugTienda() : "tiendita";
+        String nomTienda = (cta.getNombreTienda() != null && !cta.getNombreTienda().isEmpty()) ? cta.getNombreTienda() : "Tiendita de la Esquina";
+        String slogan = (cta.getSlogan() != null && !cta.getSlogan().isEmpty()) ? cta.getSlogan() : "Portal Oficial de Verificación de Precios y Promociones";
+        String color = (cta.getColorTema() != null && !cta.getColorTema().isEmpty()) ? cta.getColorTema() : "#10b981";
+
+        sb.append("    \"").append(escaparJson(slug)).append("\": {\n");
+        sb.append("      \"idCuenta\": ").append(cta.getIdCuenta()).append(",\n");
+        sb.append("      \"usuarioDueno\": \"").append(escaparJson(cta.getUsuario())).append("\",\n");
+        sb.append("      \"nombre\": \"").append(escaparJson(nomTienda)).append("\",\n");
+        sb.append("      \"slogan\": \"").append(escaparJson(slogan)).append("\",\n");
         sb.append("      \"direccion\": \"Tu tiendita de confianza\",\n");
-        sb.append("      \"color\": \"#10b981\",\n");
+        sb.append("      \"color\": \"").append(escaparJson(color)).append("\",\n");
         sb.append("      \"productos\": [\n");
 
         for (int i = 0; i < prods.size(); i++) {
@@ -809,8 +893,91 @@ public class ServidorQR {
             sb.append("          \"badgeClass\": \"").append(badge).append("\"\n");
             sb.append("        }").append(j < promos.size() - 1 ? "," : "").append("\n");
         }
-        sb.append("      ]\n    }\n  }\n}\n");
-        return sb.toString();
+        sb.append("      ]\n    }");
+    }
+
+    static class AuthHandler implements HttpHandler {
+        private static String leerJsonCampo(String json, String campo) {
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("\"" + java.util.regex.Pattern.quote(campo) + "\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"")
+                    .matcher(json);
+            if (!m.find()) return "";
+            return m.group(1).replace("\\\"", "\"").replace("\\\\", "\\").trim();
+        }
+
+        private static String cuentaAJson(CuentaTienda c) {
+            return "{"
+                    + "\"id\":" + c.getIdCuenta() + ","
+                    + "\"usuario\":\"" + escaparJson(c.getUsuario()) + "\","
+                    + "\"correo\":\"" + escaparJson(c.getCorreo()) + "\","
+                    + "\"nombreTienda\":\"" + escaparJson(c.getNombreTienda()) + "\","
+                    + "\"slug\":\"" + escaparJson(c.getSlugTienda()) + "\","
+                    + "\"slogan\":\"" + escaparJson(c.getSlogan()) + "\""
+                    + "}";
+        }
+
+        @Override
+        public void handle(HttpExchange exchange) throws IOException {
+            exchange.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Methods", "POST, GET, OPTIONS");
+            exchange.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type");
+
+            if ("OPTIONS".equalsIgnoreCase(exchange.getRequestMethod())) {
+                exchange.sendResponseHeaders(204, -1);
+                return;
+            }
+
+            String path = exchange.getRequestURI().getPath();
+            String body = new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+            int status = 200;
+            String respJson;
+
+            try {
+                if (path.endsWith("/login")) {
+                    String usuario = leerJsonCampo(body, "usuario");
+                    String password = leerJsonCampo(body, "password");
+                    CuentaTienda cta = ServicioCuentasBD.autenticar(usuario, password);
+                    if (cta != null) {
+                        respJson = "{\"ok\":true,\"cuenta\":" + cuentaAJson(cta) + "}";
+                    } else {
+                        status = 401;
+                        respJson = "{\"ok\":false,\"error\":\"Usuario o contraseña incorrectos en SQL Server.\"}";
+                    }
+                } else if (path.endsWith("/register")) {
+                    String usuario = leerJsonCampo(body, "usuario");
+                    String correo = leerJsonCampo(body, "correo");
+                    String password = leerJsonCampo(body, "password");
+                    String nombreTienda = leerJsonCampo(body, "nombreTienda");
+                    String slogan = leerJsonCampo(body, "slogan");
+
+                    CuentaTienda nueva = ServicioCuentasBD.registrarCuenta(usuario, correo, password, nombreTienda, slogan);
+                    versionCatalogo = System.currentTimeMillis();
+                    File webDir = resolverDirectorioWeb();
+                    if (webDir != null) {
+                        String jsonVivo = generarJsonCatalogoVivo();
+                        Files.writeString(new File(webDir, "productos.json").toPath(), jsonVivo, StandardCharsets.UTF_8);
+                        PublicadorNube.publicarAsync(webDir, jsonVivo, null);
+                    }
+                    respJson = "{\"ok\":true,\"cuenta\":" + cuentaAJson(nueva) + "}";
+                } else {
+                    status = 404;
+                    respJson = "{\"ok\":false,\"error\":\"Ruta no encontrada\"}";
+                }
+            } catch (IllegalArgumentException iae) {
+                status = 400;
+                respJson = "{\"ok\":false,\"error\":\"" + escaparJson(iae.getMessage()) + "\"}";
+            } catch (Exception ex) {
+                status = 500;
+                respJson = "{\"ok\":false,\"error\":\"" + escaparJson(ex.getMessage()) + "\"}";
+            }
+
+            byte[] out = respJson.getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(status, out.length);
+            try (OutputStream os = exchange.getResponseBody()) {
+                os.write(out);
+            }
+        }
     }
 
     static class ProductosJsonHandler implements HttpHandler {

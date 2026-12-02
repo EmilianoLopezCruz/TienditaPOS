@@ -8,6 +8,7 @@ import application.Librerias.MotorPromocionesIA;
 import application.Librerias.PublicadorNube;
 import application.Librerias.ReconocedorCodigosMX;
 import application.Librerias.ServicioConsultasBD;
+import application.Librerias.ServicioCuentasBD;
 import application.Librerias.ServicioReportesJasper;
 import application.reportes.ReporteBase;
 import javafx.geometry.Insets;
@@ -89,6 +90,7 @@ public class CPrincipal {
     private String imagenTemporalForm = "";
     private JasperPrint jasperPrintActual = null;
     private int paginaActualJasper = 0;
+    private CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
 
     public CPrincipal(CVista vista2, ListCrud<Producto> listaproducto, ListCrud<Categoria> listacategoria) {
         this(vista2, listaproducto, listacategoria, new ListCrud<>());
@@ -114,10 +116,11 @@ public class CPrincipal {
 
         // Mostrar URL pública en línea + IP local y escuchar republicaciones automáticas en la nube
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
-        this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlBase() + "\n💻 " + ServidorQR.obtenerUrlLocal());
+        this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlTiendaActiva() + "\n💻 " + ServidorQR.obtenerUrlLocal());
+        actualizarBotonCuentaTopbar();
         ServidorQR.setOnUrlPublicaActualizada(urlPublica -> javafx.application.Platform.runLater(() -> {
             if (this.vista.getLblServidorInfo() != null) {
-                this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + urlPublica + "\n💻 " + ServidorQR.obtenerUrlLocal());
+                this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlTiendaActiva() + "\n💻 " + ServidorQR.obtenerUrlLocal());
             }
             Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
             if (sel != null) {
@@ -283,10 +286,26 @@ public class CPrincipal {
         this.vista.getCbAuditoriaTipo().setItems(tiposMov);
         this.vista.getCbAuditoriaTipo().getSelectionModel().selectFirst();
 
-        // Cargar promociones activas en la lista del modelo
+        // Cargar promociones activas desde SQL Server para la cuenta activa (o respaldo en memoria)
+        cargarPromocionesCuentaActiva();
+    }
+
+    private void cargarPromocionesCuentaActiva() {
+        List<PromocionSugerida> promosBd = ServicioCuentasBD.cargarPromocionesPorCuenta(cuentaActiva.getIdCuenta());
         listapromociones.obtenerTodos().clear();
-        for (PromocionSugerida ps : ServidorQR.obtenerPromocionesVigentes()) {
-            listapromociones.agregar(ps);
+        if (!promosBd.isEmpty()) {
+            for (PromocionSugerida ps : promosBd) {
+                listapromociones.agregar(ps);
+            }
+            ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
+        } else {
+            for (PromocionSugerida ps : ServidorQR.obtenerPromocionesVigentes()) {
+                listapromociones.agregar(ps);
+            }
+            ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
+        }
+        if (this.vista.getTPromosSugeridas() != null) {
+            this.vista.getTPromosSugeridas().refresh();
         }
     }
 
@@ -796,6 +815,10 @@ public class CPrincipal {
         }
         if (this.vista.getBtnGenerarIA() != null) {
             this.vista.getBtnGenerarIA().setOnAction(e -> generarPromocionesConIA());
+        }
+
+        if (this.vista.getBtnCuentaTienda() != null) {
+            this.vista.getBtnCuentaTienda().setOnAction(e -> mostrarDialogoCuentaTienda());
         }
 
         // Categorías y Subcategorías CRUD
@@ -1574,27 +1597,30 @@ public class CPrincipal {
         objetivo.setStockActual(String.valueOf(stockActual));
         objetivo.setStockMinimo(String.valueOf(stockMinimo));
 
-        // Actualizar SQL Server primero para que ServidorQR consulte el precio nuevo
-        try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
-            if (conexion.getConexion() != null) {
-                BaseDatos bd = new BaseDatos(conexion.getConexion());
-                if (cat != null) {
-                    bd.ejecutar(
-                            "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, id_categoria = ?, id_subcategoria = ?, imagen = ? WHERE codigo_barras = ? OR codigo_qr = ?",
-                            nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo,
-                            parseEnteroSeguro(cat.getIdCategoria(), 1),
-                            parseEnteroSeguro(objetivo.getIdSubcategoria(), 1),
-                            objetivo.getImagen(), codigo, objetivo.getCodigoQr()
-                    );
-                } else {
-                    bd.ejecutar(
-                            "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, imagen = ? WHERE codigo_barras = ? OR codigo_qr = ?",
-                            nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo, objetivo.getImagen(), codigo, objetivo.getCodigoQr()
-                    );
+        // Actualizar SQL Server primero (soporte multi-tienda + tabla Productos)
+        ServicioCuentasBD.actualizarPrecioStockCuenta(cuentaActiva.getIdCuenta(), objetivo, precioCompra, precioVenta, stockActual);
+        if (cuentaActiva.getIdCuenta() <= 1) {
+            try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
+                if (conexion.getConexion() != null) {
+                    BaseDatos bd = new BaseDatos(conexion.getConexion());
+                    if (cat != null) {
+                        bd.ejecutar(
+                                "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, id_categoria = ?, id_subcategoria = ?, imagen = ? WHERE codigo_barras = ? OR codigo_qr = ?",
+                                nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo,
+                                parseEnteroSeguro(cat.getIdCategoria(), 1),
+                                parseEnteroSeguro(objetivo.getIdSubcategoria(), 1),
+                                objetivo.getImagen(), codigo, objetivo.getCodigoQr()
+                        );
+                    } else {
+                        bd.ejecutar(
+                                "UPDATE Productos SET codigo_qr = ?, nombre = ?, contenido_neto = ?, precio_compra = ?, precio_venta = ?, stock_actual = ?, stock_minimo = ?, imagen = ? WHERE codigo_barras = ? OR codigo_qr = ?",
+                                nuevoQr, nombre, cont, precioCompra, precioVenta, stockActual, stockMinimo, objetivo.getImagen(), codigo, objetivo.getCodigoQr()
+                        );
+                    }
                 }
+            } catch (Exception ex) {
+                System.err.println("⚠️ Error actualizando producto en SQL Server: " + ex.getMessage());
             }
-        } catch (Exception ex) {
-            System.err.println("⚠️ Error actualizando producto en SQL Server: " + ex.getMessage());
         }
 
         this.vista.getTProductos().refresh();
@@ -2414,14 +2440,13 @@ public class CPrincipal {
     // PROMOCIONES VIGENTES DEL MES (DIRECTAS Y CLARAS)
     // =========================================================================
     private void aplicarPromocionesAlSistema() {
-        if (listapromociones.cantidad() == 0) {
-            mostrarAlerta("Sin Promociones", "No hay promociones registradas para publicar.");
-            return;
-        }
+        ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
+        sincronizarProductosJsonEnDisco();
+        recalcularTotalCarrito();
         mostrarAlerta("Promociones Publicadas",
-                "¡Éxito! Las promociones del mes han sido vinculadas al portal web y a los códigos QR.\n"
-                + "Cualquier cliente que escanee un anaquel o abra la página web verá las ofertas vigentes.");
+                "¡Éxito! Las " + listapromociones.cantidad() + " promociones de '" + cuentaActiva.getNombreTienda()
+                + "' se guardaron en SQL Server y se están publicando en el portal web y códigos QR.");
     }
 
     // =========================================================================
@@ -2475,15 +2500,10 @@ public class CPrincipal {
         this.vista.getTxtProdCompra().setText(pCompraFmt);
 
         // Actualizar en SQL Server primero para evitar desfase con consultas de ServidorQR
-        try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
-            if (conexion.getConexion() != null) {
-                BaseDatos bd = new BaseDatos(conexion.getConexion());
-                bd.ejecutar("UPDATE Productos SET precio_venta = ?, stock_actual = ?, precio_compra = ? WHERE codigo_barras = ? OR codigo_qr = ?",
-                        precioV, stock, precioC, sel.getCodigoBarras(), sel.getCodigoQr());
-            }
-        } catch (Exception ex) {
-            System.err.println("⚠️ Error actualizando precio/stock en SQL Server: " + ex.getMessage());
-        }
+        ServicioCuentasBD.actualizarPrecioStockCuenta(
+                cuentaActiva.getIdCuenta(), sel,
+                precioC != null ? precioC : 0.0, precioV, stock
+        );
 
         // Refrescar tabla y preview QR
         this.vista.getTProductos().refresh();
@@ -2674,6 +2694,7 @@ public class CPrincipal {
 
         listapromociones.agregar(nuevaPromo);
         this.vista.getTPromosSugeridas().refresh();
+        ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
@@ -2728,6 +2749,7 @@ public class CPrincipal {
         }
 
         this.vista.getTPromosSugeridas().refresh();
+        ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
@@ -2743,6 +2765,7 @@ public class CPrincipal {
         }
         listapromociones.eliminar(sel);
         this.vista.getTPromosSugeridas().refresh();
+        ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
@@ -3341,11 +3364,166 @@ public class CPrincipal {
             }
         }
         this.vista.getTPromosSugeridas().refresh();
+        ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
         mostrarAlerta("MotorPromocionesIA Ejecutado",
                 "🤖 Análisis de Canasta y Rotación completado.\nSe generaron " + sugerencias.size()
                 + " propuestas (" + agregadas + " nuevas agregadas a la tabla).");
+    }
+
+    // =========================================================================
+    // SISTEMA DE CUENTAS / MULTI-TIENDA VINCULADO A SQL SERVER Y QR POR CUENTA
+    // =========================================================================
+
+    private void actualizarBotonCuentaTopbar() {
+        if (this.vista.getBtnCuentaTienda() != null && cuentaActiva != null) {
+            this.vista.getBtnCuentaTienda().setText("👤 @" + cuentaActiva.getUsuario() + " · " + cuentaActiva.getNombreTienda());
+        }
+    }
+
+    private void cambiarACuentaActiva(CuentaTienda nueva) {
+        if (nueva == null) return;
+        this.cuentaActiva = nueva;
+        ServidorQR.setCuentaActiva(nueva);
+
+        ServicioCuentasBD.cargarProductosParaCuenta(nueva.getIdCuenta(), listaproducto);
+        cargarPromocionesCuentaActiva();
+        aplicarFiltrosCatalogo();
+        this.vista.getTProductos().refresh();
+        if (listaproducto.cantidad() > 0) {
+            this.vista.getTProductos().getSelectionModel().selectFirst();
+        }
+        actualizarBotonCuentaTopbar();
+        actualizarBadgeAlertas();
+        if (this.vista.getCbPromoProducto() != null) {
+            this.vista.getCbPromoProducto().setItems(listaproducto.obtenerTodos());
+        }
+        if (this.vista.getCbPromoProducto2() != null) {
+            this.vista.getCbPromoProducto2().setItems(listaproducto.obtenerTodos());
+        }
+
+        String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
+        if (this.vista.getLblServidorInfo() != null) {
+            this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n🌐 " + ServidorQR.obtenerUrlTiendaActiva() + "\n💻 " + ServidorQR.obtenerUrlLocal());
+        }
+        sincronizarProductosJsonEnDisco();
+    }
+
+    private void mostrarDialogoCuentaTienda() {
+        Dialog<Void> dlg = new Dialog<>();
+        dlg.setTitle("Cuentas de Tienda — SQL Server");
+        dlg.setHeaderText("Cuenta activa: @" + cuentaActiva.getUsuario() + " (" + cuentaActiva.getNombreTienda() + ")\n"
+                + "Enlace QR de clientes: " + ServidorQR.obtenerUrlTiendaActiva());
+        dlg.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+        javafx.scene.control.TabPane tabs = new javafx.scene.control.TabPane();
+        tabs.setTabClosingPolicy(javafx.scene.control.TabPane.TabClosingPolicy.UNAVAILABLE);
+
+        // Tab 1: Iniciar Sesión
+        GridPane gpLogin = new GridPane();
+        gpLogin.setHgap(10);
+        gpLogin.setVgap(10);
+        gpLogin.setPadding(new Insets(14));
+        TextField txtUser = new TextField();
+        txtUser.setPromptText("Usuario o correo (ej. tiendita / abarrotes)");
+        javafx.scene.control.PasswordField txtPass = new javafx.scene.control.PasswordField();
+        txtPass.setPromptText("Contraseña (inicial: 123456)");
+        Label lblMsgLogin = new Label("");
+        Button btnEntrar = new Button("Iniciar Sesión en SQL Server");
+        btnEntrar.getStyleClass().add("btn-primary");
+        Button btnMiPagina = new Button("🌐 Abrir Mi Página (Vista Dueño)");
+        btnMiPagina.getStyleClass().add("btn-dark");
+        Button btnCopiaCliente = new Button("👥 Abrir Vista Solo Clientes");
+        btnCopiaCliente.getStyleClass().add("btn-secondary");
+
+        gpLogin.addRow(0, new Label("Usuario / Correo:"), txtUser);
+        gpLogin.addRow(1, new Label("Contraseña:"), txtPass);
+        gpLogin.add(new HBox(8, btnEntrar, btnMiPagina), 1, 2);
+        gpLogin.add(btnCopiaCliente, 1, 3);
+        gpLogin.add(lblMsgLogin, 0, 4, 2, 1);
+
+        btnEntrar.setOnAction(ev -> {
+            CuentaTienda cta = ServicioCuentasBD.autenticar(txtUser.getText(), txtPass.getText());
+            if (cta != null) {
+                cambiarACuentaActiva(cta);
+                dlg.close();
+                mostrarAlerta("Sesión Iniciada", "Bienvenido @" + cta.getUsuario() + " (" + cta.getNombreTienda() + ").\nTodos los QR generados apuntan ahora a su tienda.");
+            } else {
+                lblMsgLogin.setText("❌ Credenciales incorrectas en SQL Server.");
+                lblMsgLogin.setStyle("-fx-text-fill: #dc2626; -fx-font-weight: bold;");
+            }
+        });
+
+        btnMiPagina.setOnAction(ev -> {
+            try {
+                String urlDueno = ServidorQR.obtenerUrlTiendaActiva()
+                        + "&dueno=" + java.net.URLEncoder.encode(cuentaActiva.getUsuario(), StandardCharsets.UTF_8);
+                Desktop.getDesktop().browse(new URI(urlDueno));
+            } catch (Exception ex) {
+                mostrarAlerta("Error", ex.getMessage());
+            }
+        });
+
+        btnCopiaCliente.setOnAction(ev -> {
+            try {
+                Desktop.getDesktop().browse(new URI(ServidorQR.obtenerUrlTiendaActiva()));
+            } catch (Exception ex) {
+                mostrarAlerta("Error", ex.getMessage());
+            }
+        });
+
+        // Tab 2: Crear Usuario y Tienda Nueva
+        GridPane gpReg = new GridPane();
+        gpReg.setHgap(10);
+        gpReg.setVgap(10);
+        gpReg.setPadding(new Insets(14));
+        TextField rUser = new TextField();
+        rUser.setPromptText("ej. donpepe");
+        TextField rCorreo = new TextField();
+        rCorreo.setPromptText("correo@ejemplo.com");
+        javafx.scene.control.PasswordField rPass = new javafx.scene.control.PasswordField();
+        rPass.setPromptText("Mínimo 4 caracteres");
+        TextField rTienda = new TextField();
+        rTienda.setPromptText("ej. Abarrotes Don Pepe");
+        TextField rSlogan = new TextField();
+        rSlogan.setPromptText("Precios y Promos de Tu Colonia");
+        Label lblMsgReg = new Label("");
+        Button btnCrear = new Button("Crear Usuario y Tienda en BD");
+        btnCrear.getStyleClass().add("btn-success");
+
+        gpReg.addRow(0, new Label("Usuario:"), rUser);
+        gpReg.addRow(1, new Label("Correo:"), rCorreo);
+        gpReg.addRow(2, new Label("Contraseña:"), rPass);
+        gpReg.addRow(3, new Label("Nombre de la Tienda:"), rTienda);
+        gpReg.addRow(4, new Label("Eslogan (opcional):"), rSlogan);
+        gpReg.add(btnCrear, 1, 5);
+        gpReg.add(lblMsgReg, 0, 6, 2, 1);
+
+        btnCrear.setOnAction(ev -> {
+            try {
+                CuentaTienda nueva = ServicioCuentasBD.registrarCuenta(
+                        rUser.getText(), rCorreo.getText(), rPass.getText(), rTienda.getText(), rSlogan.getText()
+                );
+                cambiarACuentaActiva(nueva);
+                dlg.close();
+                mostrarAlerta("Cuenta Creada",
+                        "✅ ¡Tienda '" + nueva.getNombreTienda() + "' creada en SQL Server!\n"
+                        + "Usuario: @" + nueva.getUsuario() + "\n"
+                        + "Los QR generados enviarán a tus clientes directo a tu tienda (" + nueva.getSlugTienda() + ").");
+            } catch (Exception ex) {
+                lblMsgReg.setText("⚠️ " + ex.getMessage());
+                lblMsgReg.setStyle("-fx-text-fill: #dc2626; -fx-font-weight: bold;");
+            }
+        });
+
+        tabs.getTabs().addAll(
+                new javafx.scene.control.Tab("Iniciar Sesión", gpLogin),
+                new javafx.scene.control.Tab("Crear Usuario / Tienda", gpReg)
+        );
+        dlg.getDialogPane().setContent(tabs);
+        dlg.getDialogPane().setPrefWidth(520);
+        dlg.showAndWait();
     }
 }

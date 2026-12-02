@@ -26,6 +26,7 @@ public class CVista {
     // TOPBAR CONTEXTUAL
     @FXML private Label lblTituloVista;
     @FXML private Label lblSubtituloVista;
+    @FXML private Button btnCuentaTienda;
     @FXML private Label lblFechaHoy;
     @FXML private Label lblTurnoBadge;
     @FXML private Label lblResumenItems;
@@ -264,6 +265,7 @@ public class CVista {
 
     public Label getLblTituloVista() { return lblTituloVista; }
     public Label getLblSubtituloVista() { return lblSubtituloVista; }
+    public Button getBtnCuentaTienda() { return btnCuentaTienda; }
     public Label getLblFechaHoy() { return lblFechaHoy; }
     public Label getLblTurnoBadge() { return lblTurnoBadge; }
     public Label getLblResumenItems() { return lblResumenItems; }

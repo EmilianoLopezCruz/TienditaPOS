@@ -1,6 +1,7 @@
 package application.Librerias;
 
 import application.modelo.Producto;
+import application.modelo.ServidorQR;
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
@@ -32,15 +33,18 @@ public class ImpresorEtiquetasPDF {
     private static final Font FONT_CODIGO = new Font(Font.COURIER, 7, Font.BOLD, new Color(71, 85, 105));
 
     private static String construirUrlQR(String rutaBaseUrl, String codigoQr) {
-        String base = (rutaBaseUrl != null && !rutaBaseUrl.trim().isEmpty()) ? rutaBaseUrl.trim() : "https://honored-family-4j75z.ship.place";
+        String base = (rutaBaseUrl != null && !rutaBaseUrl.trim().isEmpty())
+                ? rutaBaseUrl.trim() : ServidorQR.obtenerUrlBase();
         while (base.endsWith("/")) {
             base = base.substring(0, base.length() - 1);
         }
-        String cod = (codigoQr != null) ? codigoQr.trim() : "";
-        if (base.contains("ship.place") || base.contains("netlify.app") || base.contains("vercel.app") || base.contains("github.io")) {
-            return base + "/?codigo=" + cod;
-        }
-        return base + "/producto?codigo=" + cod;
+        String cod = (codigoQr != null) ? java.net.URLEncoder.encode(codigoQr.trim(), java.nio.charset.StandardCharsets.UTF_8) : "";
+        String slug = java.net.URLEncoder.encode(ServidorQR.obtenerSlugActivo(), java.nio.charset.StandardCharsets.UTF_8);
+        return base + "/?tienda=" + slug + "&codigo=" + cod;
+    }
+
+    private static String nombreTiendaMayusculas() {
+        return ServidorQR.getCuentaActiva().getNombreTienda().toUpperCase(Locale.ROOT);
     }
 
     /**
@@ -53,7 +57,7 @@ public class ImpresorEtiquetasPDF {
             PdfWriter.getInstance(document, new FileOutputStream(tempPdf));
             document.open();
 
-            Paragraph titulo = new Paragraph("TIENDITA DE LA ESQUINA — CENEFAS Y ETIQUETAS DE PRECIO CON QR", 
+            Paragraph titulo = new Paragraph(nombreTiendaMayusculas() + " — CENEFAS Y ETIQUETAS DE PRECIO CON QR", 
                     new Font(Font.HELVETICA, 12, Font.BOLD, new Color(30, 58, 138)));
             titulo.setAlignment(Element.ALIGN_CENTER);
             titulo.setSpacingAfter(15);
@@ -138,7 +142,7 @@ public class ImpresorEtiquetasPDF {
             document.open();
 
             for (Producto p : productos) {
-                Paragraph pTienda = new Paragraph("🏪 TIENDITA DE LA ESQUINA", new Font(Font.HELVETICA, 9, Font.BOLD));
+                Paragraph pTienda = new Paragraph("🏪 " + nombreTiendaMayusculas(), new Font(Font.HELVETICA, 9, Font.BOLD));
                 pTienda.setAlignment(Element.ALIGN_CENTER);
                 document.add(pTienda);
 
@@ -208,7 +212,7 @@ public class ImpresorEtiquetasPDF {
             PdfWriter.getInstance(document, new FileOutputStream(tempPdf));
             document.open();
 
-            Paragraph pTienda = new Paragraph("🏪 TIENDITA DE LA ESQUINA", new Font(Font.HELVETICA, 9, Font.BOLD));
+            Paragraph pTienda = new Paragraph("🏪 " + nombreTiendaMayusculas(), new Font(Font.HELVETICA, 9, Font.BOLD));
             pTienda.setAlignment(Element.ALIGN_CENTER);
             document.add(pTienda);
 
@@ -278,7 +282,7 @@ public class ImpresorEtiquetasPDF {
             PdfPCell cTexto = new PdfPCell();
             cTexto.setBorder(Rectangle.NO_BORDER);
 
-            cTexto.addElement(new Paragraph("TIENDITA DE LA ESQUINA", FONT_TIENDA));
+            cTexto.addElement(new Paragraph(nombreTiendaMayusculas(), FONT_TIENDA));
             cTexto.addElement(new Paragraph(p.getNombre(), FONT_NOMBRE));
 
             String cont = (p.getContenidoNeto() != null && !p.getContenidoNeto().isEmpty()) ? "Cont. " + p.getContenidoNeto() : "";

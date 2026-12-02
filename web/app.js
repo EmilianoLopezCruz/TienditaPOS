@@ -4,6 +4,7 @@
 
 const STORAGE_LISTA_KEY = "tienditapos_lista_virtual_v1";
 const STORAGE_PRESUPUESTO_KEY = "tienditapos_presupuesto_v1";
+const STORAGE_SESION_DUENO_KEY = "tienditapos_sesion_dueno_v1";
 
 let estadoApp = {
   tiendaActual: "tiendita",
@@ -13,7 +14,8 @@ let estadoApp = {
   tabActual: 1,
   listaVirtual: {}, // { [codigoQr]: cantidad }
   presupuesto: "",
-  imgBundle: null
+  imgBundle: null,
+  sesionDueno: null // { id, usuario, correo, nombreTienda, slug, slogan }
 };
 
 function resolverImagen(ruta) {
@@ -67,9 +69,27 @@ function cargarListaDesdeStorage() {
     if (rawPres !== null) {
       estadoApp.presupuesto = rawPres;
     }
+    const rawSesion = localStorage.getItem(STORAGE_SESION_DUENO_KEY);
+    if (rawSesion) {
+      const ses = JSON.parse(rawSesion);
+      if (ses && ses.usuario && ses.slug) {
+        estadoApp.sesionDueno = ses;
+      }
+    }
   } catch (e) {
     estadoApp.listaVirtual = {};
   }
+}
+
+function guardarSesionDueno(ses) {
+  estadoApp.sesionDueno = ses;
+  try {
+    if (ses) {
+      localStorage.setItem(STORAGE_SESION_DUENO_KEY, JSON.stringify(ses));
+    } else {
+      localStorage.removeItem(STORAGE_SESION_DUENO_KEY);
+    }
+  } catch (e) {}
 }
 
 function guardarListaEnStorage() {
@@ -101,8 +121,26 @@ function leerParametrosUrl() {
   const tiendaParam = params.get("tienda");
   if (tiendaParam && estadoApp.datosTiendas?.tiendas[tiendaParam]) {
     estadoApp.tiendaActual = tiendaParam;
+  } else if (estadoApp.sesionDueno?.slug && estadoApp.datosTiendas?.tiendas[estadoApp.sesionDueno.slug]) {
+    estadoApp.tiendaActual = estadoApp.sesionDueno.slug;
   } else {
     estadoApp.tiendaActual = "tiendita";
+  }
+
+  const duenoParam = params.get("dueno");
+  if (duenoParam) {
+    const info = estadoApp.datosTiendas?.tiendas[estadoApp.tiendaActual];
+    const cuenta = (estadoApp.datosTiendas?.cuentas || []).find(
+      (c) => c.usuario?.toLowerCase() === duenoParam.trim().toLowerCase()
+    );
+    if (cuenta) {
+      guardarSesionDueno(cuenta);
+      if (estadoApp.datosTiendas?.tiendas[cuenta.slug]) {
+        estadoApp.tiendaActual = cuenta.slug;
+      }
+    } else if (info && info.usuarioDueno && info.usuarioDueno.toLowerCase() === duenoParam.trim().toLowerCase()) {
+      guardarSesionDueno({ usuario: info.usuarioDueno, nombreTienda: info.nombre, slug: estadoApp.tiendaActual });
+    }
   }
 
   const tabParam = params.get("tab");
@@ -180,6 +218,165 @@ function inicializarEventos() {
       actualizarBotonModalLista(cod);
     }
   });
+
+  inicializarEventosCuentaDueno();
+}
+
+function inicializarEventosCuentaDueno() {
+  document.getElementById("btnAbrirAccesoDueno")?.addEventListener("click", () => abrirModalAuth(true));
+  document.getElementById("btnCerrarAuthModal")?.addEventListener("click", cerrarModalAuth);
+  document.getElementById("modalAuthOverlay")?.addEventListener("click", (e) => {
+    if (e.target.id === "modalAuthOverlay") cerrarModalAuth();
+  });
+
+  document.getElementById("tabAuthLogin")?.addEventListener("click", () => mostrarTabAuth("login"));
+  document.getElementById("tabAuthRegister")?.addEventListener("click", () => mostrarTabAuth("register"));
+
+  document.getElementById("formAuthLogin")?.addEventListener("submit", manejarLoginDueno);
+  document.getElementById("formAuthRegister")?.addEventListener("submit", manejarRegistroDueno);
+
+  document.getElementById("btnOwnerMenu")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    document.getElementById("ownerDropdown")?.classList.toggle("hidden");
+  });
+  document.addEventListener("click", () => {
+    document.getElementById("ownerDropdown")?.classList.add("hidden");
+  });
+  document.getElementById("btnCopyOwnerQrLink")?.addEventListener("click", () => {
+    const slug = estadoApp.sesionDueno?.slug || estadoApp.tiendaActual;
+    const url = window.location.origin + window.location.pathname + "?tienda=" + encodeURIComponent(slug);
+    navigator.clipboard?.writeText(url).catch(() => {});
+    document.getElementById("ownerDropdown")?.classList.add("hidden");
+    mostrarToast("🔗 Enlace de tienda copiado");
+  });
+  document.getElementById("btnLogoutOwner")?.addEventListener("click", () => {
+    guardarSesionDueno(null);
+    document.getElementById("ownerDropdown")?.classList.add("hidden");
+    renderizar();
+    mostrarToast("👋 Sesión cerrada");
+  });
+}
+
+function abrirModalAuth(loginDefault = true) {
+  mostrarTabAuth(loginDefault ? "login" : "register");
+  document.getElementById("authLoginError")?.classList.add("hidden");
+  document.getElementById("authRegError")?.classList.add("hidden");
+  document.getElementById("modalAuthOverlay")?.classList.remove("hidden");
+}
+
+function cerrarModalAuth() {
+  document.getElementById("modalAuthOverlay")?.classList.add("hidden");
+}
+
+function mostrarTabAuth(modo) {
+  const fLogin = document.getElementById("formAuthLogin");
+  const fReg = document.getElementById("formAuthRegister");
+  const tLogin = document.getElementById("tabAuthLogin");
+  const tReg = document.getElementById("tabAuthRegister");
+  if (modo === "login") {
+    fLogin?.classList.remove("hidden");
+    fReg?.classList.add("hidden");
+    tLogin?.classList.add("active");
+    tReg?.classList.remove("active");
+  } else {
+    fLogin?.classList.add("hidden");
+    fReg?.classList.remove("hidden");
+    tLogin?.classList.remove("active");
+    tReg?.classList.add("active");
+  }
+}
+
+async function sha256HexNavegador(texto) {
+  const data = new TextEncoder().encode(texto || "");
+  const hashBuf = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(hashBuf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function manejarLoginDueno(e) {
+  e.preventDefault();
+  const usuario = document.getElementById("authLoginUser").value.trim();
+  const password = document.getElementById("authLoginPass").value;
+  const errEl = document.getElementById("authLoginError");
+  errEl.classList.add("hidden");
+
+  // 1. Intentar autenticar directo contra SQL Server vía ServidorQR (cuando corre en servidor POS)
+  try {
+    const r = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario, password })
+    });
+    const ct = r.headers.get("content-type") || "";
+    if (ct.includes("application/json")) {
+      const res = await r.json();
+      if (r.ok && res.ok && res.cuenta) {
+        aplicarSesionDuenoExitosa(res.cuenta);
+        return;
+      } else {
+        errEl.textContent = res.error || "Usuario o contraseña incorrectos.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+    }
+  } catch (ignored) {}
+
+  // 2. Respaldo en portal en línea (ship.place) verificando contra cuentas sincronizadas desde BD
+  const hash = await sha256HexNavegador(password);
+  const cuentas = estadoApp.datosTiendas?.cuentas || [];
+  const uLow = usuario.toLowerCase();
+  const encontrada = cuentas.find(
+    (c) => ((c.usuario && c.usuario.toLowerCase() === uLow) || (c.correo && c.correo.toLowerCase() === uLow))
+      && c.passwordHash === hash
+  );
+  if (encontrada) {
+    aplicarSesionDuenoExitosa(encontrada);
+  } else {
+    errEl.textContent = "Usuario o contraseña incorrectos (verifique sus datos en BD).";
+    errEl.classList.remove("hidden");
+  }
+}
+
+async function manejarRegistroDueno(e) {
+  e.preventDefault();
+  const usuario = document.getElementById("authRegUser").value.trim();
+  const correo = document.getElementById("authRegEmail").value.trim();
+  const password = document.getElementById("authRegPass").value;
+  const nombreTienda = document.getElementById("authRegTienda").value.trim();
+  const slogan = document.getElementById("authRegSlogan").value.trim();
+  const errEl = document.getElementById("authRegError");
+  errEl.classList.add("hidden");
+
+  try {
+    const r = await fetch("/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario, correo, password, nombreTienda, slogan })
+    });
+    const ct = r.headers.get("content-type") || "";
+    if (!ct.includes("application/json")) {
+      throw new Error("Para crear nuevas cuentas en SQL Server, abra la página desde el servidor de su tienda o cree la cuenta en TienditaPOS.");
+    }
+    const res = await r.json();
+    if (!r.ok || !res.ok || !res.cuenta) {
+      throw new Error(res.error || "No se pudo registrar la cuenta.");
+    }
+    await cargarDatos();
+    aplicarSesionDuenoExitosa(res.cuenta);
+    mostrarToast("✅ Cuenta y tienda creadas en BD");
+  } catch (err) {
+    errEl.textContent = err.message || "Error al crear usuario.";
+    errEl.classList.remove("hidden");
+  }
+}
+
+function aplicarSesionDuenoExitosa(cuenta) {
+  guardarSesionDueno(cuenta);
+  if (cuenta.slug && estadoApp.datosTiendas?.tiendas?.[cuenta.slug]) {
+    estadoApp.tiendaActual = cuenta.slug;
+  }
+  cerrarModalAuth();
+  renderizar();
+  mostrarToast("👤 Sesión iniciada: @" + cuenta.usuario);
 }
 
 function switchTab(num) {
@@ -212,8 +409,25 @@ function renderizar() {
   const infoTienda = estadoApp.datosTiendas?.tiendas[estadoApp.tiendaActual];
   if (!infoTienda) return;
 
-  document.getElementById("nombreTienda").textContent = infoTienda.nombre;
+  document.getElementById("nombreTienda").textContent = "🏪 " + infoTienda.nombre.replace(/^🏪\s*/, "");
   document.getElementById("sloganTienda").textContent = infoTienda.slogan;
+
+  // Mostrar cuenta arriba a la izquierda únicamente cuando el dueño inició sesión
+  const corner = document.getElementById("ownerAccountCorner");
+  const btnFooter = document.getElementById("btnAbrirAccesoDueno");
+  if (corner) {
+    if (estadoApp.sesionDueno && estadoApp.sesionDueno.usuario) {
+      corner.classList.remove("hidden");
+      const lblU = document.getElementById("lblOwnerUser");
+      const lblS = document.getElementById("lblOwnerStore");
+      if (lblU) lblU.textContent = "@" + estadoApp.sesionDueno.usuario;
+      if (lblS) lblS.textContent = estadoApp.sesionDueno.nombreTienda || infoTienda.nombre;
+      if (btnFooter) btnFooter.textContent = "👤 Cambiar cuenta de dueño";
+    } else {
+      corner.classList.add("hidden");
+      if (btnFooter) btnFooter.textContent = "👤 Soy dueño: Iniciar sesión / Crear cuenta";
+    }
+  }
 
   const numPromos = infoTienda.promociones?.length || 0;
   document.getElementById("badgeNumPromos").textContent = `(${numPromos})`;

@@ -119,6 +119,7 @@
                         <Label fx:id="lblSubtituloVista" styleClass="topbar-subtitle" text="Venta rápida y segura por fases: 1. Escaneo ➔ 2. Dinero ➔ 3. Cambio [ENTER]" />
                      </children>
                   </VBox>
+                  <Button fx:id="btnCuentaTienda" mnemonicParsing="false" styleClass="btn-secondary" text="👤 @tiendita · Tiendita de la Esquina" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
                   <Label fx:id="lblFechaHoy" styleClass="pill-date" text="Hoy" />
                   <Label fx:id="lblTurnoBadge" styleClass="pill-shift-open" text="● Turno Abierto" />
                </children>

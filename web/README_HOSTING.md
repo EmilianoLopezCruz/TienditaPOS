@@ -1,9 +1,9 @@
 # 🚀 Guía de Despliegue Gratuito en la Nube — Portal Web TienditaPOS
 
 > 🌐 **SITIO WEB DEMO EN VIVO ACTIVO (Prueba inmediata con datos móviles):**  
-> - **Portal General (400 Productos Reales y Lista Virtual):** [https://honored-family-4j75z.ship.place/](https://honored-family-4j75z.ship.place/)  
-> - **Ficha QR de Prueba (Pepsi 1L):** [https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L](https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L)  
-> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=honored-family-4j75z&token=spc_7ng5xdnk4mkka4juvl5je2u3&via=api](https://ship.page/claim?slug=honored-family-4j75z&token=spc_7ng5xdnk4mkka4juvl5je2u3&via=api)
+> - **Portal General (400 Productos Reales y Lista Virtual):** [https://round-bucket-ns9o3.ship.place/](https://round-bucket-ns9o3.ship.place/)  
+> - **Ficha QR de Prueba (Pepsi 1L):** [https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)  
+> - **Reclamar / Extender dominio gratis:** [https://ship.page/claim?slug=round-bucket-ns9o3&token=spc_apjzur1rho6qfb702yvblafi&via=api](https://ship.page/claim?slug=round-bucket-ns9o3&token=spc_apjzur1rho6qfb702yvblafi&via=api)
 
 Este directorio `/web` contiene la aplicación web para clientes de **TienditaPOS**. 
 Está optimizada para:

@@ -17,8 +17,8 @@ Desarrollado para el Proyecto Integrador Final — Facultad de Ingeniería "Artu
   - `MotorPromocionesIA.java`: análisis de canasta básica y detección de merma/baja rotación desde la pestaña *Promociones e IA*.
   - `rust_modulo/src/main.rs`: conversión a Rust del motor de cálculo de promociones + IVA 16% y sugerencias IA.
 - **Portal Web Móvil y Lista Virtual**:
-  - Sitio web público (400 productos + Lista Virtual + Promociones): [https://honored-family-4j75z.ship.place/](https://honored-family-4j75z.ship.place/)
-  - Ficha QR de ejemplo (Pepsi 1L): [https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L](https://honored-family-4j75z.ship.place/?codigo=PROD_PEPSI1L)
+  - Sitio web público (400 productos + Lista Virtual + Promociones + Cuentas por tienda): [https://round-bucket-ns9o3.ship.place/](https://round-bucket-ns9o3.ship.place/)
+  - Ficha QR de ejemplo (Pepsi 1L): [https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L](https://round-bucket-ns9o3.ship.place/?tienda=tiendita&codigo=PROD_PEPSI1L)
 
 ---
 
