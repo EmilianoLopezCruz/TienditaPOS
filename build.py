@@ -62,6 +62,8 @@ else:
         print(stderr)
 
 for root, _, files in os.walk(src_dir):
+    if "recursos\\productos" in root or "recursos/productos" in root:
+        continue
     for f in files:
         if not f.endswith('.java'):
             src_file = os.path.join(root, f)

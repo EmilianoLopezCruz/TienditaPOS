@@ -34,7 +34,7 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
-    public static final String URL_HOST_PUBLICO = "https://morning-alfalfa-zbgd4.ship.place";
+    public static final String URL_HOST_PUBLICO = "https://cliff-beast-q4pym.ship.place";
     private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
     private static volatile Consumer<String> onUrlPublicaListener = null;
     private static volatile CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
@@ -1018,6 +1018,16 @@ public class ServidorQR {
             }
 
             File target = new File(webDir, rel);
+            if ((!target.exists() || target.isDirectory()) && rel.startsWith("img/")) {
+                String nomImg = rel.substring(4);
+                File altProd = new File("src/application/recursos/productos", nomImg);
+                if (altProd.exists() && altProd.isFile()) {
+                    target = altProd;
+                } else if ("logo_tiendita.png".equalsIgnoreCase(nomImg)) {
+                    File altLogo = new File("src/application/recursos/logo_tiendita.png");
+                    if (altLogo.exists() && altLogo.isFile()) target = altLogo;
+                }
+            }
             if (!target.exists() || target.isDirectory()) {
                 if ("index.html".equals(rel)) {
                     fallbackHandler.handle(exchange);

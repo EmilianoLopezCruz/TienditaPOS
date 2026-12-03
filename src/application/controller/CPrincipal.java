@@ -3430,8 +3430,9 @@ public class CPrincipal {
     private void abrirMiPaginaConSesion() {
         try {
             sincronizarProductosJsonEnDisco();
-            String urlAdmin = ServidorQR.obtenerUrlTiendaActiva() + "&dueno=admin&admin=1";
-            Desktop.getDesktop().browse(new URI(urlAdmin));
+            String slug = java.net.URLEncoder.encode(ServidorQR.obtenerSlugActivo(), StandardCharsets.UTF_8);
+            String urlLocalAdmin = ServidorQR.obtenerUrlLocalhost() + "/?tienda=" + slug + "&dueno=admin&admin=1";
+            Desktop.getDesktop().browse(new URI(urlLocalAdmin));
         } catch (Exception ex) {
             mostrarAlerta("Error", "No se pudo abrir tu página como Admin: " + ex.getMessage());
         }

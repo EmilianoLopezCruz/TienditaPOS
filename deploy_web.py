@@ -15,13 +15,17 @@ bundle_path = os.path.join(web_dir, "img_bundle.json")
 # Construir img_bundle.json para respetar el límite de 100 archivos de ship.page
 # manteniendo las 400 miniaturas reales disponibles en la web pública.
 img_dir = os.path.join(web_dir, "img")
+prod_res_dir = os.path.join(ROOT, "src", "application", "recursos", "productos")
+scan_dirs = [d for d in (img_dir, prod_res_dir) if os.path.isdir(d)]
+seen_names = set()
 bundle = {}
-if os.path.isdir(img_dir):
-    for fname in sorted(os.listdir(img_dir)):
+for sdir in scan_dirs:
+    for fname in sorted(os.listdir(sdir)):
         low = fname.lower()
-        if not low.endswith((".jpg", ".jpeg", ".png")) or low == "logo_tiendita.png":
+        if not low.endswith((".jpg", ".jpeg", ".png")) or low == "logo_tiendita.png" or fname in seen_names:
             continue
-        fpath = os.path.join(img_dir, fname)
+        seen_names.add(fname)
+        fpath = os.path.join(sdir, fname)
         try:
             with Image.open(fpath) as im:
                 im = im.convert("RGB")
@@ -32,6 +36,14 @@ if os.path.isdir(img_dir):
                 bundle[f"img/{fname}"] = "data:image/jpeg;base64," + b64
         except Exception as ex:
             print("Warn img:", fname, ex)
+
+# Asegurar logo actualizado en web/img/logo_tiendita.png para publicacion
+src_logo = os.path.join(ROOT, "src", "application", "recursos", "logo_tiendita.png")
+dst_logo = os.path.join(img_dir, "logo_tiendita.png")
+if os.path.isfile(src_logo):
+    os.makedirs(img_dir, exist_ok=True)
+    import shutil
+    shutil.copy2(src_logo, dst_logo)
 
 with open(bundle_path, "w", encoding="utf-8") as bf:
     json.dump(bundle, bf, separators=(",", ":"))

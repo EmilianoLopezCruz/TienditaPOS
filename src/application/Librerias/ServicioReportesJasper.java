@@ -3,9 +3,20 @@ package application.Librerias;
 import application.reportes.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
+import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperPrint;
-import net.sf.jasperreports.view.JasperViewer;
+import net.sf.jasperreports.engine.JasperPrintManager;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -51,11 +62,58 @@ public class ServicioReportesJasper {
     }
 
     public static void abrirVisorNativo(JasperPrint print, String titulo) {
-        if (print == null) return;
-        javax.swing.SwingUtilities.invokeLater(() -> {
-            JasperViewer viewer = new JasperViewer(print, false);
-            viewer.setTitle("Vista Previa JasperReports — " + titulo);
-            viewer.setVisible(true);
+        if (print == null || print.getPages() == null || print.getPages().isEmpty()) return;
+        javafx.application.Platform.runLater(() -> {
+            Stage stage = new Stage();
+            stage.setTitle("Vista Previa JasperReports — " + titulo);
+            int total = print.getPages().size();
+            final int[] idx = {0};
+
+            ImageView iv = new ImageView();
+            iv.setPreserveRatio(true);
+            iv.setFitWidth(760);
+
+            Label lblPag = new Label("Página 1 / " + total);
+            lblPag.setStyle("-fx-font-weight: bold;");
+            Button btnAnt = new Button("◀ Anterior");
+            Button btnSig = new Button("Siguiente ▶");
+            Button btnPdf = new Button("📄 Guardar PDF");
+
+            Runnable refrescar = () -> {
+                try {
+                    java.awt.Image img = JasperPrintManager.printPageToImage(print, idx[0], 1.5f);
+                    BufferedImage bi = (img instanceof BufferedImage) ? (BufferedImage) img : null;
+                    if (bi == null && img != null) {
+                        bi = new BufferedImage(img.getWidth(null), img.getHeight(null), BufferedImage.TYPE_INT_RGB);
+                        bi.getGraphics().drawImage(img, 0, 0, null);
+                    }
+                    iv.setImage(convertirBufferedImageAFx(bi));
+                    lblPag.setText("Página " + (idx[0] + 1) + " / " + total);
+                } catch (Exception ignored) {}
+            };
+
+            btnAnt.setOnAction(e -> { if (idx[0] > 0) { idx[0]--; refrescar.run(); } });
+            btnSig.setOnAction(e -> { if (idx[0] < total - 1) { idx[0]++; refrescar.run(); } });
+            btnPdf.setOnAction(e -> {
+                try {
+                    File out = new File(System.getProperty("user.home"),
+                            "Desktop/Reportes_Sistema_de_Tienda/" + titulo.replaceAll("[^A-Za-z0-9]", "_") + ".pdf");
+                    if (!out.getParentFile().exists()) out.getParentFile().mkdirs();
+                    JasperExportManager.exportReportToPdfFile(print, out.getAbsolutePath());
+                } catch (Exception ignored) {}
+            });
+
+            HBox top = new HBox(10, btnAnt, lblPag, btnSig, btnPdf);
+            top.setAlignment(Pos.CENTER);
+            top.setPadding(new Insets(10));
+            top.setStyle("-fx-background-color: #f1f5f9;");
+
+            ScrollPane sp = new ScrollPane(iv);
+            sp.setFitToWidth(true);
+            BorderPane root = new BorderPane(sp, top, null, null, null);
+            refrescar.run();
+            stage.setScene(new Scene(root, 840, 680));
+            stage.show();
         });
     }
 

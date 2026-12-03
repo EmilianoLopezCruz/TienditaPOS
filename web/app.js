@@ -242,6 +242,7 @@ function inicializarEventos() {
 
 function inicializarEventosCuentaDueno() {
   document.getElementById("btnGateAdminLogin")?.addEventListener("click", () => abrirModalAuth(true));
+  document.getElementById("btnAdminCrearCuenta")?.addEventListener("click", () => abrirModalAuth(false));
   document.getElementById("btnAdminVerTablaGlobal")?.addEventListener("click", abrirModalAdminGlobal);
   document.getElementById("btnCerrarAdminGlobal")?.addEventListener("click", () => {
     document.getElementById("modalAdminGlobalOverlay")?.classList.add("hidden");
