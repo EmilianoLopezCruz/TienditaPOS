@@ -1,14 +1,48 @@
+import glob
 import os
 import shutil
 import subprocess
+import sys
 
 base_dir = os.path.dirname(os.path.abspath(__file__))
-javafx_candidates = [
-    r'D:\javafx-sdk-26.0.2\lib',
-    r'C:\Users\Usuario\Desktop\openjfx-21.0.12_windows-x64_bin-sdk\javafx-sdk-21.0.12\lib',
-    r'C:\javafx-sdk-21\lib',
-]
-javafx_lib = next((p for p in javafx_candidates if os.path.isdir(p)), javafx_candidates[0])
+
+def encontrar_javafx_lib():
+    # 1. Variable de entorno PATH_TO_FX o JAVAFX_HOME
+    for env_var in ('PATH_TO_FX', 'JAVAFX_HOME', 'JAVAFX_LIB'):
+        val = os.environ.get(env_var, '').strip().strip('"')
+        if val:
+            if os.path.isfile(os.path.join(val, 'javafx.controls.jar')):
+                return val
+            sub = os.path.join(val, 'lib')
+            if os.path.isfile(os.path.join(sub, 'javafx.controls.jar')):
+                return sub
+
+    # 2. Búsqueda automática en rutas comunes de Windows
+    user_home = os.path.expanduser('~')
+    patrones = [
+        r'D:\javafx-sdk*\lib',
+        r'C:\javafx-sdk*\lib',
+        r'C:\Program Files\Java\javafx-sdk*\lib',
+        os.path.join(base_dir, 'javafx-sdk*', 'lib'),
+        os.path.join(user_home, 'Desktop', '*javafx*', 'lib'),
+        os.path.join(user_home, 'Desktop', '*javafx*', 'javafx-sdk*', 'lib'),
+        os.path.join(user_home, 'Downloads', '*javafx*', 'lib'),
+        os.path.join(user_home, 'Downloads', '*javafx*', 'javafx-sdk*', 'lib'),
+    ]
+    for pat in patrones:
+        for cand in sorted(glob.glob(pat), reverse=True):
+            if os.path.isfile(os.path.join(cand, 'javafx.controls.jar')):
+                return cand
+    return None
+
+javafx_lib = encontrar_javafx_lib()
+if not javafx_lib:
+    print("ERROR: No se encontró JavaFX SDK (javafx.controls.jar).")
+    print("Defina la variable de entorno PATH_TO_FX apuntando a la carpeta 'lib' de su JavaFX SDK,")
+    print("o descomprima javafx-sdk en C:\\javafx-sdk-21\\lib.")
+    sys.exit(1)
+
+print(f"Usando JavaFX SDK: {javafx_lib}")
 lib_dir = os.path.join(base_dir, 'lib')
 src_dir = os.path.join(base_dir, 'src')
 bin_dir = os.path.join(base_dir, 'bin')
@@ -59,7 +93,7 @@ stderr = res.stderr.decode('cp1252', errors='replace')
 if res.returncode != 0:
     print("Compilation ERROR:")
     print(stderr)
-    exit(1)
+    sys.exit(1)
 else:
     print("Compilation SUCCESSFUL (0 errors)!")
     if stderr.strip():

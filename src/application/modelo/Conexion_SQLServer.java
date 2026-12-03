@@ -17,7 +17,15 @@ public class Conexion_SQLServer extends ConexionBD {
         String db = System.getProperty("tiendita.db.name", BASE_DATOS_DEFAULT);
         String usr = System.getProperty("tiendita.db.user", USUARIO_DEFAULT);
         String pwd = System.getProperty("tiendita.db.password", PASSWORD_DEFAULT);
-        return new Conexion_SQLServer(srv, db, usr, pwd);
+        Conexion_SQLServer con = new Conexion_SQLServer(srv, db, usr, pwd);
+        if (con.getConexion() == null && usr != null && !usr.trim().isEmpty()) {
+            // Respaldo automático a Autenticación de Windows (integratedSecurity=true)
+            Conexion_SQLServer winAuth = new Conexion_SQLServer(srv, db, "", "");
+            if (winAuth.getConexion() != null) {
+                return winAuth;
+            }
+        }
+        return con;
     }
 
     @Override
