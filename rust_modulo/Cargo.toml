@@ -1,8 +1,15 @@
 [package]
 name = "tiendita_pos_core"
-version = "1.0.0"
+version = "2.0.0"
 edition = "2021"
 authors = ["Equipo TienditaPOS - FIT UAT"]
-description = "Conversión a Rust del módulo de Ventas, Promociones e Inteligencia Artificial de TienditaPOS"
+description = "Conversión 1:1 nativa en Rust con GUI (egui/eframe), imágenes reales, códigos QR, SQL Server, 13 reportes, cortes de caja y Motor IA"
 
 [dependencies]
+eframe = "0.29"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+qrcode = "0.14"
+chrono = "0.4"
+rfd = "0.15"
