@@ -114,6 +114,6 @@ public class CIndicadores extends Application {
 
     public static void main(String[] args) {
         cargadedatos();
-        launch(args);
+        Application.launch(CIndicadores.class, args);
     }
 }
