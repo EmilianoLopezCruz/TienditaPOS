@@ -34,7 +34,7 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
-    public static final String URL_HOST_PUBLICO = "https://cliff-beast-q4pym.ship.place";
+    public static final String URL_HOST_PUBLICO = "https://quill-lamb-dylpq.ship.place";
     private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
     private static volatile Consumer<String> onUrlPublicaListener = null;
     private static volatile CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
@@ -785,9 +785,6 @@ public class ServidorQR {
             CuentaTienda c = cuentas.get(idx);
             sb.append("    {\n")
               .append("      \"id\": ").append(c.getIdCuenta()).append(",\n")
-              .append("      \"usuario\": \"").append(escaparJson(c.getUsuario())).append("\",\n")
-              .append("      \"correo\": \"").append(escaparJson(c.getCorreo())).append("\",\n")
-              .append("      \"passwordHash\": \"").append(escaparJson(c.getPasswordHash())).append("\",\n")
               .append("      \"nombreTienda\": \"").append(escaparJson(c.getNombreTienda())).append("\",\n")
               .append("      \"slug\": \"").append(escaparJson(c.getSlugTienda())).append("\",\n")
               .append("      \"slogan\": \"").append(escaparJson(c.getSlogan())).append("\",\n")
@@ -803,9 +800,6 @@ public class ServidorQR {
             List<Producto> prodsTienda = esActiva
                     ? ref.obtenerTodos()
                     : ServicioCuentasBD.consultarProductosDeCuentaSnapshot(cta.getIdCuenta());
-            if (prodsTienda.isEmpty()) {
-                prodsTienda = ref.obtenerTodos();
-            }
             List<PromocionSugerida> promosTienda = esActiva
                     ? obtenerPromocionesVigentes()
                     : ServicioCuentasBD.cargarPromocionesPorCuenta(cta.getIdCuenta());
@@ -825,7 +819,6 @@ public class ServidorQR {
 
         sb.append("    \"").append(escaparJson(slug)).append("\": {\n");
         sb.append("      \"idCuenta\": ").append(cta.getIdCuenta()).append(",\n");
-        sb.append("      \"usuarioDueno\": \"").append(escaparJson(cta.getUsuario())).append("\",\n");
         sb.append("      \"nombre\": \"").append(escaparJson(nomTienda)).append("\",\n");
         sb.append("      \"slogan\": \"").append(escaparJson(slogan)).append("\",\n");
         sb.append("      \"direccion\": \"Tu tiendita de confianza\",\n");

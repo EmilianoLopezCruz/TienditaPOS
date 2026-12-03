@@ -148,10 +148,10 @@ public class ServicioCuentasBD {
                 throw new IllegalArgumentException("No se pudo crear la cuenta en la base de datos.");
             }
 
-            // Inicializar el catálogo de la nueva tienda con los productos activos base
+            // Inicializar el catálogo de la nueva tienda en ceros (stock_actual = 0)
             bd.ejecutar(
                     "INSERT INTO Tienda_Catalogo (id_cuenta, id_producto, precio_venta, stock_actual, activo) "
-                    + "SELECT ?, id_producto, precio_venta, stock_actual, estado FROM Productos",
+                    + "SELECT ?, id_producto, precio_venta, 0, estado FROM Productos",
                     idNuevo
             );
 

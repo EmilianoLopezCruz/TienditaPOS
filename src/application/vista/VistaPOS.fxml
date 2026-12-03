@@ -87,6 +87,16 @@
                         <SVGPath content="M12 3L2 20h20L12 3zm0 4.2L18.6 18H5.4L12 7.2zM11 10v4h2v-4h-2zm0 5.5v2h2v-2h-2z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
+                  <Label styleClass="sidebar-section-label" text="PORTAL WEB">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Button fx:id="btnIrAMiPagina" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Ir a Mi Página (Admin)">
+                     <graphic>
+                        <SVGPath content="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
+                     </graphic>
+                  </Button>
                </children>
             </VBox>
 
@@ -119,10 +129,7 @@
                         <Label fx:id="lblSubtituloVista" styleClass="topbar-subtitle" text="Venta rápida y segura por fases: 1. Escaneo ➔ 2. Dinero ➔ 3. Cambio [ENTER]" />
                      </children>
                   </VBox>
-                  <Button fx:id="btnIrAMiPagina" mnemonicParsing="false" styleClass="btn-primary" text="🛡️ Mi Página (Admin)" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
-                  <Button fx:id="btnCuentaTienda" mnemonicParsing="false" styleClass="btn-secondary" text="👤 @tiendita · Tiendita de la Esquina" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
                   <Label fx:id="lblFechaHoy" styleClass="pill-date" text="Hoy" />
-                  <Label fx:id="lblTurnoBadge" styleClass="pill-shift-open" text="● Turno Abierto" />
                </children>
             </HBox>
 
@@ -967,7 +974,7 @@
                                            <children>
                                               <Label styleClass="kpi-label" text="FONDO INICIAL DE APERTURA" />
                                               <Label fx:id="lblCorteSaldoInicial" styleClass="kpi-value-dark" text="\$350.00" />
-                                              <Label styleClass="section-caption" text="Base de cambio al abrir turno" />
+                                              <Label styleClass="section-caption" text="Base de cambio al abrir caja" />
                                            </children>
                                         </VBox>
                                      </children>
@@ -982,7 +989,7 @@
                                         </StackPane>
                                         <VBox spacing="2.0">
                                            <children>
-                                              <Label styleClass="kpi-label" text="VENTAS DEL TURNO (SISTEMA)" />
+                                              <Label styleClass="kpi-label" text="VENTAS DEL DÍA (SISTEMA)" />
                                               <Label fx:id="lblCorteVentasSistema" styleClass="kpi-value-green" text="\$0.00" />
                                               <Label styleClass="section-caption" text="Efectivo + transferencias" />
                                            </children>
@@ -1025,7 +1032,7 @@
                                      </children>
                                   </VBox>
                                   <Region HBox.hgrow="ALWAYS" />
-                                  <Button fx:id="btnCerrarTurno" mnemonicParsing="false" prefHeight="46.0" styleClass="btn-danger" text="Cerrar Turno y Guardar Corte" />
+                                  <Button fx:id="btnCerrarTurno" mnemonicParsing="false" prefHeight="46.0" styleClass="btn-danger" text="Cerrar Caja y Guardar Corte" />
                                 </children>
                             </HBox>
 
@@ -1035,7 +1042,7 @@
                                   <HBox alignment="CENTER_LEFT" spacing="8.0">
                                      <children>
                                         <Label styleClass="section-title" text="Historial de Cortes de Caja" />
-                                        <Label styleClass="section-caption" text="• Registro consolidado de turnos y tickets cobrados" />
+                                        <Label styleClass="section-caption" text="• Registro consolidado de cortes y tickets cobrados" />
                                      </children>
                                   </HBox>
                                   <TableView fx:id="tCortes" VBox.vgrow="ALWAYS">

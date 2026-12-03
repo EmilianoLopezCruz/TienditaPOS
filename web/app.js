@@ -129,20 +129,27 @@ function leerParametrosUrl() {
     estadoApp.tiendaActual = "tiendita";
   }
 
+  const adminParam = params.get("admin");
   const duenoParam = params.get("dueno");
-  if (duenoParam) {
+  if (adminParam === "1") {
+    const info = estadoApp.datosTiendas?.tiendas[estadoApp.tiendaActual];
+    guardarSesionDueno({
+      rol: "ADMIN",
+      nombreTienda: info?.nombre || "Sistema de Tienda",
+      slug: estadoApp.tiendaActual
+    });
+  } else if (duenoParam) {
     const info = estadoApp.datosTiendas?.tiendas[estadoApp.tiendaActual];
     const cuenta = (estadoApp.datosTiendas?.cuentas || []).find(
-      (c) => c.usuario?.toLowerCase() === duenoParam.trim().toLowerCase()
+      (c) => (c.slug && c.slug.toLowerCase() === duenoParam.trim().toLowerCase())
     );
     if (cuenta) {
       guardarSesionDueno(cuenta);
-      // Si no se especifico ?tienda= y no es ADMIN, ir a la tienda de la cuenta
       if (!tiendaParam && cuenta.rol !== "ADMIN" && estadoApp.datosTiendas?.tiendas[cuenta.slug]) {
         estadoApp.tiendaActual = cuenta.slug;
       }
-    } else if (info && info.usuarioDueno && info.usuarioDueno.toLowerCase() === duenoParam.trim().toLowerCase()) {
-      guardarSesionDueno({ usuario: info.usuarioDueno, nombreTienda: info.nombre, slug: estadoApp.tiendaActual });
+    } else if (info) {
+      guardarSesionDueno({ rol: "DUENO", nombreTienda: info.nombre, slug: estadoApp.tiendaActual });
     }
   }
 
@@ -435,13 +442,13 @@ function renderizarPanelAdmin() {
       const numP = t.productos?.length || 0;
       const numPr = t.promociones?.length || 0;
       const activo = slug === estadoApp.tiendaActual ? "active-admin-store" : "";
-      const userLbl = cta ? `@${cta.usuario} (${cta.rol || "DUENO"})` : `@${t.usuarioDueno || "dueno"}`;
+      const rolLbl = cta ? (cta.rol || "DUENO") : "TIENDA";
 
       return `
       <div class="admin-store-row ${activo}">
         <div>
           <div style="font-weight: 800; font-size: 13px; color: #1e1b4b;">🏪 ${t.nombre}</div>
-          <div style="font-size: 11px; color: #5b21b6; margin-top: 2px;">${userLbl} • ${numP} prods • ${numPr} promos</div>
+          <div style="font-size: 11px; color: #5b21b6; margin-top: 2px;">${rolLbl} • ${numP} prods • ${numPr} promos</div>
         </div>
         <button class="admin-store-btn" onclick="seleccionarTiendaDesdeAdmin('${slug}')">
           ${slug === estadoApp.tiendaActual ? "Viendo ✓" : "Ver Tienda ➔"}
@@ -464,10 +471,10 @@ function renderizarContenidoAdminGlobal() {
   const tiendas = estadoApp.datosTiendas.tiendas || {};
   const cuentas = estadoApp.datosTiendas.cuentas || [];
 
-  let html = `<h4 style="font-size:13px;color:#4c1d95;margin-bottom:6px;">👥 Cuentas Registradas (${cuentas.length})</h4>`;
-  html += `<table class="admin-table"><thead><tr><th>Usuario</th><th>Rol</th><th>Tienda</th><th>Slug QR</th></tr></thead><tbody>`;
+  let html = `<h4 style="font-size:13px;color:#4c1d95;margin-bottom:6px;">🏪 Tiendas Registradas (${cuentas.length})</h4>`;
+  html += `<table class="admin-table"><thead><tr><th>Rol</th><th>Tienda</th><th>Identificador QR</th></tr></thead><tbody>`;
   cuentas.forEach((c) => {
-    html += `<tr><td><b>@${c.usuario}</b></td><td>${c.rol || "DUENO"}</td><td>${c.nombreTienda}</td><td><code>${c.slug}</code></td></tr>`;
+    html += `<tr><td>${c.rol || "DUENO"}</td><td><b>${c.nombreTienda}</b></td><td><code>${c.slug}</code></td></tr>`;
   });
   html += `</tbody></table>`;
 
@@ -532,7 +539,7 @@ function renderizar() {
   const infoTienda = estadoApp.datosTiendas?.tiendas[estadoApp.tiendaActual];
   if (!infoTienda) return;
 
-  const tieneSesion = Boolean(estadoApp.sesionDueno && estadoApp.sesionDueno.usuario);
+  const tieneSesion = Boolean(estadoApp.sesionDueno && (estadoApp.sesionDueno.rol || estadoApp.sesionDueno.usuario));
   const esAdmin = estadoApp.sesionDueno?.rol === "ADMIN";
   const accesoPermitido = tieneSesion || estadoApp.accesoPorQR;
 
@@ -573,7 +580,7 @@ function renderizar() {
       corner.classList.remove("hidden");
       const lblU = document.getElementById("lblOwnerUser");
       const lblS = document.getElementById("lblOwnerStore");
-      if (lblU) lblU.textContent = (esAdmin ? "🛡️ @" : "@") + estadoApp.sesionDueno.usuario + (esAdmin ? " (ADMIN)" : "");
+      if (lblU) lblU.textContent = esAdmin ? "🛡️ Modo Admin" : "🏪 Vista Privada";
       if (lblS) lblS.textContent = esAdmin ? "Administrador General" : (estadoApp.sesionDueno.nombreTienda || infoTienda.nombre);
     } else {
       corner.classList.add("hidden");

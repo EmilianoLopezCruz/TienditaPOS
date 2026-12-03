@@ -29,9 +29,7 @@ public class CVista {
     @FXML private Label lblTituloVista;
     @FXML private Label lblSubtituloVista;
     @FXML private Button btnIrAMiPagina;
-    @FXML private Button btnCuentaTienda;
     @FXML private Label lblFechaHoy;
-    @FXML private Label lblTurnoBadge;
     @FXML private Label lblResumenItems;
     @FXML private Label lblQrNombrePreview;
     @FXML private Label lblQrPrecioPreview;
@@ -271,9 +269,9 @@ public class CVista {
     public Label getLblTituloVista() { return lblTituloVista; }
     public Label getLblSubtituloVista() { return lblSubtituloVista; }
     public Button getBtnIrAMiPagina() { return btnIrAMiPagina; }
-    public Button getBtnCuentaTienda() { return btnCuentaTienda; }
+    public Button getBtnCuentaTienda() { return null; }
     public Label getLblFechaHoy() { return lblFechaHoy; }
-    public Label getLblTurnoBadge() { return lblTurnoBadge; }
+    public Label getLblTurnoBadge() { return null; }
     public Label getLblResumenItems() { return lblResumenItems; }
     public Label getLblQrNombrePreview() { return lblQrNombrePreview; }
     public Label getLblQrPrecioPreview() { return lblQrPrecioPreview; }

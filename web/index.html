@@ -53,10 +53,7 @@
         <span id="adminGlobalStats" class="admin-stats-chip">0 tiendas</span>
       </div>
       <div id="adminTiendasGrid" class="admin-stores-grid"></div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
-        <button id="btnAdminVerTablaGlobal" class="btn-admin-global-view" style="flex: 1; margin-top: 0;">📊 Ver Todos los Precios, Cuentas y Promos</button>
-        <button id="btnAdminCrearCuenta" class="btn-admin-global-view" style="background: #10b981; margin-top: 0;">➕ Crear Cuenta / Tienda en BD</button>
-      </div>
+      <button id="btnAdminVerTablaGlobal" class="btn-admin-global-view">📊 Ver Todos los Precios, Tiendas y Promos</button>
     </section>
 
     <!-- NAVEGACIÓN EN 3 PESTAÑAS -->
@@ -192,10 +189,10 @@
 
         <form id="formAuthLogin" class="auth-form">
           <label class="auth-label">Usuario o correo</label>
-          <input id="authLoginUser" type="text" class="auth-input" placeholder="Ej. tiendita, abarrotes o admin" required>
+          <input id="authLoginUser" type="text" class="auth-input" placeholder="Usuario" required>
           <label class="auth-label">Contraseña</label>
-          <input id="authLoginPass" type="password" class="auth-input" placeholder="Tu contraseña" required>
-          <p style="font-size: 11px; color: #64748b; margin-top: 2px;">Acceso dueño o <b>admin</b> (para ver todas las tiendas y cuentas).</p>
+          <input id="authLoginPass" type="password" class="auth-input" placeholder="Contraseña" required>
+          <p style="font-size: 11px; color: #64748b; margin-top: 2px;">Acceso exclusivo de administración conectado a SQL Server.</p>
           <div id="authLoginError" class="auth-error hidden"></div>
           <button type="submit" class="btn-modal-add-list" style="margin-top: 10px;">Entrar a Mi Página</button>
         </form>

@@ -175,7 +175,7 @@ public class CPrincipal {
                 "Consulta de tickets, devolución total o parcial, reintegro a stock y comprobante PDF",
                 "13 reportes oficiales .jrxml conectados directo por JDBC a SQL Server con vista previa y PDF",
                 "Promociones manuales y sugerencias automáticas con MotorPromocionesIA",
-                "Arqueo de turno en vivo separando efectivo físico y transferencias",
+                "Arqueo de caja en vivo separando efectivo físico y transferencias",
                 "Registro auditable de mermas, robo hormiga, ajustes y resurtidos"
         };
 
@@ -808,6 +808,11 @@ public class CPrincipal {
 
         if (this.vista.getBtnCuentaTienda() != null) {
             this.vista.getBtnCuentaTienda().setOnAction(e -> mostrarDialogoCuentaTienda());
+        }
+        if (this.vista.getLblNombreTiendaMarca() != null) {
+            this.vista.getLblNombreTiendaMarca().setOnMouseClicked(e -> {
+                if (e.getClickCount() >= 2) mostrarDialogoCuentaTienda();
+            });
         }
         if (this.vista.getBtnIrAMiPagina() != null) {
             this.vista.getBtnIrAMiPagina().setOnAction(e -> abrirMiPaginaConSesion());
@@ -1782,10 +1787,10 @@ public class CPrincipal {
                             dineroReal, diferencia, "Cierre realizado: " + etiquetaObs, idCorteActivo
                     );
                     int nuevoCorteBd = bd.insertarYObtenerId(
-                            "INSERT INTO Cortes_Caja (saldo_inicial, total_ventas_sistema, estado, observaciones) VALUES (350.00, 0.00, 'ABIERTO', 'Nuevo turno')"
+                            "INSERT INTO Cortes_Caja (saldo_inicial, total_ventas_sistema, estado, observaciones) VALUES (350.00, 0.00, 'ABIERTO', 'Caja abierta del día')"
                     );
                     if (!okCierre || nuevoCorteBd <= 0) {
-                        throw new SQLException("No se pudo cerrar el corte actual o abrir el siguiente turno.");
+                        throw new SQLException("No se pudo cerrar el corte actual ni abrir la siguiente caja.");
                     }
                     siguienteCorteId = nuevoCorteBd;
                     conn.commit();
@@ -1829,7 +1834,7 @@ public class CPrincipal {
 
         mostrarAlerta(
                 "Corte de Caja Cerrado",
-                "Ventas totales del turno: $" + df.format(ventasSistemaActivo)
+                "Ventas totales del corte: $" + df.format(ventasSistemaActivo)
                         + (ventasTransferencia > 0 ? " (Transferencia: $" + df.format(ventasTransferencia) + ")" : "")
                         + "\nEfectivo Esperado en Caja: $" + df.format(efectivoEsperado)
                         + "\nEfectivo Real Contado: $" + df.format(dineroReal)
@@ -1945,9 +1950,6 @@ public class CPrincipal {
         this.vista.getLblCorteSaldoInicial().setText("$" + df.format(saldoInicialActivo));
         this.vista.getLblCorteVentasSistema().setText("$" + df.format(ventasSistemaActivo));
         this.vista.getLblCorteTotalEsperado().setText("$" + df.format(efectivoEsperado));
-        if (this.vista.getLblTurnoBadge() != null) {
-            this.vista.getLblTurnoBadge().setText("● Turno #" + idCorteActivo + " Abierto");
-        }
         actualizarDiferenciaCorteEnVivo();
     }
 
@@ -3415,11 +3417,6 @@ public class CPrincipal {
 
     private void actualizarBotonCuentaTopbar() {
         if (cuentaActiva == null) return;
-        if (this.vista.getBtnCuentaTienda() != null) {
-            String pref = cuentaActiva.esAdmin() ? "🛡️ @" : "👤 @";
-            String suf = cuentaActiva.esAdmin() ? " (ADMIN)" : "";
-            this.vista.getBtnCuentaTienda().setText(pref + cuentaActiva.getUsuario() + suf + " · " + cuentaActiva.getNombreTienda());
-        }
         if (this.vista.getLblNombreTiendaMarca() != null) {
             this.vista.getLblNombreTiendaMarca().setText(cuentaActiva.getNombreTienda());
             if (this.vista.getLblNombreTiendaMarca().getScene() != null
@@ -3428,7 +3425,7 @@ public class CPrincipal {
             }
         }
         if (this.vista.getLblEsloganTiendaMarca() != null) {
-            this.vista.getLblEsloganTiendaMarca().setText("@" + cuentaActiva.getUsuario() + " • " + cuentaActiva.getRol());
+            this.vista.getLblEsloganTiendaMarca().setText("Punto de Venta · QR");
         }
     }
 
@@ -3436,7 +3433,7 @@ public class CPrincipal {
         try {
             sincronizarProductosJsonEnDisco();
             String slug = java.net.URLEncoder.encode(ServidorQR.obtenerSlugActivo(), StandardCharsets.UTF_8);
-            String urlLocalAdmin = ServidorQR.obtenerUrlLocalhost() + "/?tienda=" + slug + "&dueno=admin&admin=1";
+            String urlLocalAdmin = ServidorQR.obtenerUrlLocalhost() + "/?tienda=" + slug + "&admin=1";
             Desktop.getDesktop().browse(new URI(urlLocalAdmin));
         } catch (Exception ex) {
             mostrarAlerta("Error", "No se pudo abrir tu página como Admin: " + ex.getMessage());
