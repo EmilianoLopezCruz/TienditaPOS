@@ -1,0 +1,859 @@
+/* ============================================================================
+   TIENDITA POS — STUDIO RETAIL UI (Sidebar Oscura + Workspace Limpio)
+   Inspirado en Square / Shopify POS · 100% JavaFX Nativo
+   ============================================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f8fafc;
+    -fx-background-color: #f4f6fa;
+    -fx-focus-color: #10b981;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ============================================================================
+   SIDEBAR LATERAL OSCURA (OBSIDIAN SLATE)
+   ============================================================================ */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #0b1120 0%, #0f172a 65%, #111c33 100%);
+    -fx-padding: 20 14 18 14;
+    -fx-border-color: transparent #1e293b transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.brand-mark {
+    -fx-background-color: linear-gradient(to bottom right, #10b981, #059669);
+    -fx-background-radius: 11;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-max-width: 40;
+    -fx-max-height: 40;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.35), 10, 0, 0, 3);
+}
+
+.brand-mark-svg {
+    -fx-fill: #ffffff;
+}
+
+.brand-name {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16.5px;
+    -fx-font-weight: 900;
+}
+
+.brand-tagline {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-font-weight: 500;
+}
+
+.sidebar-divider {
+    -fx-background-color: rgba(148, 163, 184, 0.16);
+    -fx-min-height: 1;
+    -fx-max-height: 1;
+}
+
+.sidebar-section-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 10px;
+    -fx-font-weight: 800;
+    -fx-padding: 6 10 2 10;
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 600;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 11 14 11 14;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 3.5;
+    -fx-cursor: hand;
+    -fx-graphic-text-gap: 12;
+}
+
+.nav-btn .nav-icon {
+    -fx-fill: #64748b;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-text-fill: #ffffff;
+}
+
+.nav-btn:hover .nav-icon {
+    -fx-fill: #cbd5e1;
+}
+
+.nav-btn-active {
+    -fx-background-color: rgba(16, 185, 129, 0.15);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+    -fx-border-color: transparent transparent transparent #10b981;
+    -fx-border-width: 0 0 0 3.5;
+    -fx-border-radius: 0 10 10 0;
+    -fx-background-radius: 0 10 10 0;
+}
+
+.nav-btn-active:hover {
+    -fx-background-color: rgba(16, 185, 129, 0.20);
+}
+
+.nav-btn-active .nav-icon {
+    -fx-fill: #34d399;
+}
+
+.sidebar-status-card {
+    -fx-background-color: rgba(255, 255, 255, 0.045);
+    -fx-border-color: rgba(148, 163, 184, 0.16);
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12 13;
+}
+
+.sidebar-status-title {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 9.5px;
+    -fx-font-weight: 800;
+}
+
+.badge-server-sidebar {
+    -fx-text-fill: #34d399;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 700;
+}
+
+.sidebar-meta-chip {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 10.5px;
+    -fx-background-color: rgba(15, 23, 42, 0.65);
+    -fx-padding: 4 9;
+    -fx-background-radius: 6;
+}
+
+/* ============================================================================
+   WORKSPACE TOPBAR (BARRA SUPERIOR BLANCA MINIMALISTA)
+   ============================================================================ */
+.workspace-topbar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 13 24 13 24;
+    -fx-border-color: transparent transparent #e5e9f0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.topbar-title {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 18.5px;
+    -fx-font-weight: 900;
+}
+
+.topbar-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+.pill-date {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-font-size: 12px;
+    -fx-font-weight: 700;
+    -fx-padding: 6 12;
+    -fx-background-radius: 20;
+}
+
+.pill-shift-open {
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: #a7f3d0;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-text-fill: #047857;
+    -fx-font-size: 12px;
+    -fx-font-weight: 800;
+    -fx-padding: 5 13;
+}
+
+/* Ocultar cabecera nativa del TabPane porque la navegación es la Sidebar */
+.tab-pane.hidden-tabs > .tab-header-area {
+    visibility: hidden;
+    -fx-min-height: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
+    -fx-padding: 0;
+}
+
+.tab-pane.hidden-tabs > .tab-content-area {
+    -fx-background-color: #f4f6fa;
+    -fx-padding: 0;
+}
+
+/* ============================================================================
+   TARJETAS, PANELES Y TIPOGRAFÍA
+   ============================================================================ */
+.card-panel {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e9f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 16, 0, 0, 4);
+}
+
+.card-panel-compact {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e9f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 13 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.045), 14, 0, 0, 3);
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+}
+
+.section-caption {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #64748b;
+}
+
+.field-label {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #475569;
+}
+
+.count-pill {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #334155;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-padding: 3 10;
+    -fx-background-radius: 12;
+}
+
+.separator *.line {
+    -fx-border-color: #e5e9f0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* ============================================================================
+   CHECKOUT HERO (TOTAL OSCURO ESMERALDA + CAMBIO)
+   ============================================================================ */
+.total-hero-card {
+    -fx-background-color: linear-gradient(to bottom right, #064e3b 0%, #065f46 55%, #047857 100%);
+    -fx-background-radius: 14;
+    -fx-padding: 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(4, 120, 87, 0.28), 14, 0, 0, 4);
+}
+
+.total-hero-caption {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #a7f3d0;
+}
+
+.total-hero-value {
+    -fx-font-size: 40px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #ffffff;
+}
+
+.change-bar {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #dbe3ee;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 11;
+    -fx-background-radius: 11;
+    -fx-padding: 10 14;
+}
+
+.change-bar-caption {
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #475569;
+}
+
+.change-bar-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #059669;
+}
+
+/* ============================================================================
+   TARJETAS DE PRODUCTOS RÁPIDOS (3x2 RICH POS CARDS)
+   ============================================================================ */
+.product-tile {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 10 12;
+    -fx-cursor: hand;
+    -fx-alignment: TOP_LEFT;
+    -fx-content-display: GRAPHIC_ONLY;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.03), 6, 0, 0, 2);
+}
+
+.product-tile:hover {
+    -fx-background-color: #f0fdf4;
+    -fx-border-color: #10b981;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.18), 10, 0, 0, 3);
+}
+
+.product-tile:pressed {
+    -fx-background-color: #dcfce7;
+    -fx-effect: none;
+}
+
+.tile-cat-pill {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-font-size: 9.5px;
+    -fx-font-weight: 800;
+    -fx-padding: 2 7;
+    -fx-background-radius: 6;
+}
+
+.tile-stock-ok {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
+}
+
+.tile-stock-low {
+    -fx-text-fill: #d97706;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+}
+
+.tile-stock-out {
+    -fx-text-fill: #dc2626;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+}
+
+.tile-name {
+    -fx-text-fill: #0f172a;
+    -fx-font-size: 12.8px;
+    -fx-font-weight: 800;
+}
+
+.tile-price {
+    -fx-text-fill: #059669;
+    -fx-font-size: 16px;
+    -fx-font-weight: 900;
+}
+
+.tile-add-cue {
+    -fx-text-fill: #047857;
+    -fx-background-color: #ecfdf5;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+}
+
+/* ============================================================================
+   BOTONES MODERNOS (OBSIDIAN + EMERALD + OUTLINE)
+   ============================================================================ */
+.btn-dark {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 9 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.18), 6, 0, 0, 2);
+}
+
+.btn-dark:hover {
+    -fx-background-color: #1e293b;
+}
+
+.btn-dark:pressed {
+    -fx-background-color: #020617;
+    -fx-effect: none;
+}
+
+.btn-success {
+    -fx-background-color: linear-gradient(to bottom, #10b981, #059669);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+    -fx-font-size: 14px;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+    -fx-padding: 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(5, 150, 105, 0.34), 12, 0, 0, 4);
+}
+
+.btn-success:hover {
+    -fx-background-color: linear-gradient(to bottom, #059669, #047857);
+}
+
+.btn-success:pressed {
+    -fx-background-color: #047857;
+    -fx-effect: none;
+}
+
+.btn-danger {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 9 16;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.22), 8, 0, 0, 2);
+}
+
+.btn-danger:hover {
+    -fx-background-color: #b91c1c;
+}
+
+.btn-danger:pressed {
+    -fx-background-color: #991b1b;
+    -fx-effect: none;
+}
+
+.btn-danger-soft {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #dc2626;
+    -fx-border-color: #fecaca;
+    -fx-border-width: 1;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 8 14;
+}
+
+.btn-danger-soft:hover {
+    -fx-background-color: #fee2e2;
+    -fx-border-color: #fca5a5;
+}
+
+.btn-secondary {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #334155;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.2;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 8 15;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #94a3b8;
+    -fx-text-fill: #0f172a;
+}
+
+.btn-quick-cash {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: 800;
+    -fx-font-size: 12px;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-cursor: hand;
+    -fx-padding: 7 4;
+}
+
+.btn-quick-cash:hover {
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: #10b981;
+    -fx-text-fill: #047857;
+}
+
+/* ============================================================================
+   CAMPOS DE TEXTO Y COMBOBOX
+   ============================================================================ */
+.text-field {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-border-color: #d8e0ea;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 8 11;
+}
+
+.text-field:hover {
+    -fx-border-color: #94a3b8;
+    -fx-background-color: #ffffff;
+}
+
+.text-field:focused {
+    -fx-border-color: #10b981;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.22), 6, 0, 0, 0);
+}
+
+.input-highlight {
+    -fx-background-color: #ffffff;
+    -fx-font-size: 19px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #0f172a;
+    -fx-padding: 8 12;
+}
+
+.combo-box {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #d8e0ea;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 2 6;
+    -fx-cursor: hand;
+}
+
+.combo-box:hover {
+    -fx-border-color: #94a3b8;
+    -fx-background-color: #ffffff;
+}
+
+.combo-box:focused, .combo-box:showing {
+    -fx-border-color: #10b981;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.20), 6, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #0f172a;
+    -fx-padding: 6 8;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.14), 14, 0, 0, 5);
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #ecfdf5;
+    -fx-text-fill: #047857;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #ffffff;
+}
+
+/* ============================================================================
+   TABLAS MODERNAS (ESTILO LINEAR / STRIPE)
+   ============================================================================ */
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e9f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12 12 0 0;
+    -fx-padding: 0 0 1 0;
+}
+
+.table-view .column-header-background .filler {
+    -fx-background-color: #f8fafc;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+    -fx-border-color: transparent transparent #e5e9f0 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #475569;
+    -fx-padding: 0 4;
+}
+
+.table-view .table-row-cell {
+    -fx-cell-size: 36px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #fbfcfe;
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #ecfdf5;
+    -fx-text-background-color: #065f46;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #065f46;
+    -fx-font-weight: 700;
+}
+
+.table-view .table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 6;
+    -fx-text-fill: #1e293b;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-cell.col-right {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+.table-view .table-cell.col-center {
+    -fx-alignment: CENTER;
+}
+
+/* Alertas de stock en Inventario */
+.table-view .table-row-cell.row-low-stock,
+.table-view .table-row-cell:odd.row-low-stock {
+    -fx-background-color: #fef3c7;
+}
+
+.table-view .table-row-cell.row-low-stock:hover,
+.table-view .table-row-cell:odd.row-low-stock:hover {
+    -fx-background-color: #fde68a;
+}
+
+.table-view .table-row-cell.row-out-stock,
+.table-view .table-row-cell:odd.row-out-stock {
+    -fx-background-color: #fee2e2;
+}
+
+.table-view .table-row-cell.row-out-stock:hover,
+.table-view .table-row-cell:odd.row-out-stock:hover {
+    -fx-background-color: #fecaca;
+}
+
+.table-view .table-row-cell.row-low-stock:selected,
+.table-view .table-row-cell.row-out-stock:selected {
+    -fx-background-color: #ecfdf5;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+}
+
+/* ============================================================================
+   ETIQUETA DE ANAQUEL QR (TAB 2)
+   ============================================================================ */
+.shelf-tag-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.07), 18, 0, 0, 5);
+}
+
+.shelf-tag-banner {
+    -fx-background-color: linear-gradient(to right, #0b1120, #0f172a);
+    -fx-background-radius: 14 14 0 0;
+    -fx-padding: 12 16;
+}
+
+.shelf-tag-name {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+}
+
+.shelf-tag-price {
+    -fx-font-size: 28px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #059669;
+}
+
+.qr-frame {
+    -fx-background-color: #ffffff;
+    -fx-padding: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 10, 0, 0, 2);
+}
+
+.product-photo-frame {
+    -fx-background-color: #ffffff;
+    -fx-padding: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.06), 10, 0, 0, 2);
+}
+
+.shelf-tag-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.shelf-tag-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.shelf-tag-scroll:focused {
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+}
+
+.url-pill {
+    -fx-background-color: #f1f5f9;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 7 10;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #0f172a;
+}
+
+.legend-pill-amber {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+}
+
+.legend-pill-red {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #b91c1c;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+}
+
+/* ============================================================================
+   TARJETAS KPI EJECUTIVAS (TAB 3)
+   ============================================================================ */
+.kpi-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e5e9f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 14, 0, 0, 3);
+}
+
+.kpi-icon-blue {
+    -fx-background-color: #eff6ff;
+    -fx-background-radius: 11;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+}
+
+.kpi-icon-green {
+    -fx-background-color: #ecfdf5;
+    -fx-background-radius: 11;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+}
+
+.kpi-icon-indigo {
+    -fx-background-color: #f5f3ff;
+    -fx-background-radius: 11;
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+}
+
+.kpi-label {
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #64748b;
+}
+
+.kpi-value-dark {
+    -fx-font-size: 27px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #0f172a;
+}
+
+.kpi-value-green {
+    -fx-font-size: 27px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #059669;
+}
+
+.kpi-value-indigo {
+    -fx-font-size: 27px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #6d28d9;
+}
+
+/* ============================================================================
+   SCROLLBARS DELGADAS
+   ============================================================================ */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
