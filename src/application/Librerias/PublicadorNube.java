@@ -56,8 +56,28 @@ public class PublicadorNube {
         tareaPendiente = EXECUTOR.schedule(() -> ejecutarPublicacion(webDir, jsonCatalogo, token, alCompletar), 450, TimeUnit.MILLISECONDS);
     }
 
+    /**
+     * Intenta sincronizar rápido en la nube con timeout corto para detectar si hay Wi-Fi/internet.
+     * Si no hay internet, marca el modo local sin lanzar errores.
+     */
+    public static boolean intentarPublicacionRapida(File webDir, String jsonCatalogo) {
+        SECUENCIA.incrementAndGet();
+        if (tareaPendiente != null) {
+            tareaPendiente.cancel(false);
+        }
+        if (webDir == null || !webDir.exists()) {
+            ServidorQR.marcarNubeDisponible(false);
+            return false;
+        }
+        return ejecutarPublicacionInterna(webDir, jsonCatalogo, null, 2500, 4500);
+    }
+
     private static void ejecutarPublicacion(File webDir, String jsonCatalogo, int token, Consumer<String> alCompletar) {
         if (token != SECUENCIA.get()) return;
+        ejecutarPublicacionInterna(webDir, jsonCatalogo, alCompletar, 8000, 20000);
+    }
+
+    private static boolean ejecutarPublicacionInterna(File webDir, String jsonCatalogo, Consumer<String> alCompletar, int connectMs, int readMs) {
         HttpURLConnection conn = null;
         try {
             ByteArrayOutputStream baos = new ByteArrayOutputStream(1024 * 1024);
@@ -75,14 +95,13 @@ public class PublicadorNube {
                 zos.closeEntry();
             }
 
-            if (token != SECUENCIA.get()) return;
             byte[] zipBytes = baos.toByteArray();
 
             conn = (HttpURLConnection) URI.create("https://ship.page/deploy").toURL().openConnection();
             conn.setRequestMethod("POST");
             conn.setDoOutput(true);
-            conn.setConnectTimeout(8000);
-            conn.setReadTimeout(20000);
+            conn.setConnectTimeout(connectMs);
+            conn.setReadTimeout(readMs);
             conn.setRequestProperty("Content-Type", "application/zip");
             conn.setFixedLengthStreamingMode(zipBytes.length);
 
@@ -98,6 +117,7 @@ public class PublicadorNube {
                 Matcher m = Pattern.compile("\"url\"\\s*:\\s*\"([^\"]+)\"").matcher(resp);
                 if (m.find()) {
                     String nuevaUrl = m.group(1).replaceAll("/+$", "");
+                    ServidorQR.marcarNubeDisponible(true);
                     ServidorQR.actualizarUrlPublicaNube(nuevaUrl);
                     try {
                         File urlTxt = new File(webDir.getParentFile(), "deployed_url.txt");
@@ -107,14 +127,18 @@ public class PublicadorNube {
                         alCompletar.accept(nuevaUrl);
                     }
                     System.out.println("☁️ Portal web actualizado EN LÍNEA: " + nuevaUrl);
+                    return true;
                 }
             } else {
-                System.err.println("⚠️ No se pudo republicar portal en línea (HTTP " + status + "): " + resp);
+                ServidorQR.marcarNubeDisponible(false);
+                System.err.println("⚠️ Portal en modo local (nube HTTP " + status + ")");
             }
         } catch (Exception e) {
-            System.err.println("⚠️ Error republicando en la nube: " + e.getMessage());
+            ServidorQR.marcarNubeDisponible(false);
+            System.out.println("ℹ️ Sin Wi-Fi/internet activo; operando en modo 100% local (" + e.getClass().getSimpleName() + ").");
         } finally {
             if (conn != null) conn.disconnect();
         }
+        return false;
     }
 }

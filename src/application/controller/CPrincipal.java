@@ -3536,15 +3536,39 @@ public class CPrincipal {
 
         btnCrear.setOnAction(ev -> {
             try {
+                Conexion_SQLServer.asegurarEntornoBDListo();
                 CuentaTienda nueva = ServicioCuentasBD.registrarCuenta(
                         rUser.getText(), rCorreo.getText(), rPass.getText(), rTienda.getText(), rSlogan.getText()
                 );
                 cambiarACuentaActiva(nueva);
+
+                // Sincronizar modo nube/local al guardar para que funcione 100% sin Wi-Fi
+                File webDir = new File("web");
+                if (!webDir.exists()) webDir = new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web");
+                String jsonVivo = ServidorQR.generarJsonCatalogoVivo();
+                if (webDir.exists()) {
+                    try {
+                        java.nio.file.Files.writeString(new File(webDir, "productos.json").toPath(), jsonVivo, StandardCharsets.UTF_8);
+                    } catch (Exception ignored) {}
+                    PublicadorNube.intentarPublicacionRapida(webDir, jsonVivo);
+                }
+
+                // Generar TODOS los QRs ligados a la pagina de la cuenta nueva del vendedor
+                String baseQr = ServidorQR.obtenerUrlBase();
+                int totalQrs = GeneradorQR.generarLoteQRParaCuenta(nueva, listaproducto.obtenerTodos(), baseQr);
+                Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
+                if (sel != null) {
+                    actualizarVistaQR(sel.getCodigoQr(), sel.getNombre(), sel.getContenidoNeto(), sel.getPrecioVenta());
+                }
+
                 dlg.close();
-                mostrarAlerta("Cuenta Creada",
-                        "✅ ¡Tienda '" + nueva.getNombreTienda() + "' creada en SQL Server!\n"
-                        + "Usuario: @" + nueva.getUsuario() + "\n"
-                        + "Los QR generados enviarán a tus clientes directo a tu tienda (" + nueva.getSlugTienda() + ").");
+                File dirQrs = new File(System.getProperty("user.home"), "Desktop/QR_Sistema_de_Tienda/" + nueva.getSlugTienda());
+                mostrarAlerta("Cuenta Creada y QRs Listos",
+                        "✅ ¡Tienda '" + nueva.getNombreTienda() + "' guardada en SQL Server (en 0's)!\n"
+                        + "Modo: " + (ServidorQR.isNubeDisponible() ? "En línea + Local" : "100% Local (sin Wi-Fi)") + "\n"
+                        + "Enlace de su tienda: " + ServidorQR.obtenerUrlTiendaActiva() + "\n"
+                        + "Códigos QR generados: " + totalQrs + " archivos PNG ligados a esta cuenta en:\n"
+                        + dirQrs.getAbsolutePath());
             } catch (Exception ex) {
                 lblMsgReg.setText("⚠️ " + ex.getMessage());
                 lblMsgReg.setStyle("-fx-text-fill: #dc2626; -fx-font-weight: bold;");

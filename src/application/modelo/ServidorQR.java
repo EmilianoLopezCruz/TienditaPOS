@@ -34,8 +34,9 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
-    public static final String URL_HOST_PUBLICO = "https://quill-lamb-dylpq.ship.place";
+    public static final String URL_HOST_PUBLICO = "https://dawn-haircut-wgon8.ship.place";
     private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
+    private static volatile boolean nubeDisponible = true;
     private static volatile Consumer<String> onUrlPublicaListener = null;
     private static volatile CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
     private static volatile boolean promocionesSincronizadas = false;
@@ -226,8 +227,23 @@ public class ServidorQR {
         return puerto;
     }
 
+    public static void marcarNubeDisponible(boolean disponible) {
+        nubeDisponible = disponible;
+    }
+
+    public static boolean isNubeDisponible() {
+        return nubeDisponible;
+    }
+
+    /**
+     * Devuelve la URL base más confiable para los QRs de la tienda:
+     * si no hay Wi-Fi / internet o la cuenta aún no subió a la nube, apunta al servidor local.
+     */
     public static String obtenerUrlBase() {
-        return urlPublicaNube;
+        if (nubeDisponible && urlPublicaNube != null && !urlPublicaNube.isEmpty()) {
+            return urlPublicaNube;
+        }
+        return obtenerUrlLocal();
     }
 
     public static String obtenerSlugActivo() {
@@ -238,11 +254,12 @@ public class ServidorQR {
 
     public static String obtenerUrlTiendaActiva() {
         String slug = URLEncoder.encode(obtenerSlugActivo(), StandardCharsets.UTF_8);
-        return urlPublicaNube + "/?tienda=" + slug;
+        return obtenerUrlBase() + "/?tienda=" + slug;
     }
 
     public static String obtenerUrlLocal() {
-        return "http://" + ipLocal + ":" + puerto;
+        String host = (ipLocal != null && !ipLocal.trim().isEmpty()) ? ipLocal.trim() : "localhost";
+        return "http://" + host + ":" + puerto;
     }
 
     public static String obtenerUrlLocalhost() {
@@ -252,7 +269,7 @@ public class ServidorQR {
     public static String obtenerUrlProducto(String codigoQr) {
         String cod = (codigoQr == null) ? "" : URLEncoder.encode(codigoQr.trim(), StandardCharsets.UTF_8);
         String slug = URLEncoder.encode(obtenerSlugActivo(), StandardCharsets.UTF_8);
-        return urlPublicaNube + "/?tienda=" + slug + "&codigo=" + cod;
+        return obtenerUrlBase() + "/?tienda=" + slug + "&codigo=" + cod;
     }
 
     public static String obtenerUrlPortalLocalProducto(String codigoQr) {
@@ -949,12 +966,14 @@ public class ServidorQR {
                     CuentaTienda nueva = ServicioCuentasBD.registrarCuenta(usuario, correo, password, nombreTienda, slogan);
                     versionCatalogo = System.currentTimeMillis();
                     File webDir = resolverDirectorioWeb();
+                    String jsonVivo = generarJsonCatalogoVivo();
                     if (webDir != null) {
-                        String jsonVivo = generarJsonCatalogoVivo();
                         Files.writeString(new File(webDir, "productos.json").toPath(), jsonVivo, StandardCharsets.UTF_8);
-                        PublicadorNube.publicarAsync(webDir, jsonVivo, null);
+                        PublicadorNube.intentarPublicacionRapida(webDir, jsonVivo);
                     }
-                    respJson = "{\"ok\":true,\"cuenta\":" + cuentaAJson(nueva) + "}";
+                    List<Producto> prodsNueva = ServicioCuentasBD.consultarProductosDeCuentaSnapshot(nueva.getIdCuenta());
+                    int qrsGen = application.Librerias.GeneradorQR.generarLoteQRParaCuenta(nueva, prodsNueva, obtenerUrlBase());
+                    respJson = "{\"ok\":true,\"qrsGenerados\":" + qrsGen + ",\"cuenta\":" + cuentaAJson(nueva) + "}";
                 } else {
                     status = 404;
                     respJson = "{\"ok\":false,\"error\":\"Ruta no encontrada\"}";

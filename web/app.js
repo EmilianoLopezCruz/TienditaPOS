@@ -391,7 +391,8 @@ async function manejarRegistroDueno(e) {
     }
     await cargarDatos();
     aplicarSesionDuenoExitosa(res.cuenta);
-    mostrarToast("✅ Cuenta y tienda creadas en BD");
+    const nQr = res.qrsGenerados ? ` + ${res.qrsGenerados} QRs generados` : "";
+    mostrarToast(`✅ Tienda creada en BD${nQr}`);
   } catch (err) {
     errEl.textContent = err.message || "Error al crear usuario.";
     errEl.classList.remove("hidden");
