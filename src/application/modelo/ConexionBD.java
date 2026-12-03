@@ -60,7 +60,7 @@ public abstract class ConexionBD implements AutoCloseable {
             String host = extraerHost();
             if (!puertoDisponible(host, 1433, 250)) {
                 servicioDesconectado = true;
-                System.out.println("ℹ️ SQL Server en " + host + ":1433 no acepta TCP/IP (ejecute activar_sql_tcpip.bat como Admin). Modo Local activo.");
+                System.out.println("ℹ️ SQL Server en " + host + ":1433 aún no responde TCP/IP; intentando verificación automática...");
                 return;
             }
         }

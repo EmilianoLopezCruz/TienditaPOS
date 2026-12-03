@@ -117,6 +117,9 @@ public class CPrincipal {
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
         this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
         actualizarBotonCuentaTopbar();
+        Thread hiloSyncIni = new Thread(this::sincronizarProductosJsonEnDisco, "Sync-Inicial-Portal");
+        hiloSyncIni.setDaemon(true);
+        hiloSyncIni.start();
         ServidorQR.setOnUrlPublicaActualizada(urlPublica -> javafx.application.Platform.runLater(() -> {
             if (this.vista.getLblServidorInfo() != null) {
                 this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
@@ -3286,9 +3289,10 @@ public class CPrincipal {
     private void generarVistaPreviaJasper() {
         ReporteBase rep = prepararReporteSeleccionado();
         if (rep == null) return;
+        Conexion_SQLServer.asegurarEntornoBDListo();
         try (Conexion_SQLServer con = Conexion_SQLServer.conectarDefault()) {
             if (con.getConexion() == null) {
-                mostrarAlerta("Se Requiere SQL Server", "Para generar reportes JasperReports directos de la BD, habilite TCP/IP ejecutando 'activar_sql_tcpip.bat' como Administrador.");
+                mostrarAlerta("SQL Server no disponible", "No se pudo enlazar automáticamente SQL Server en localhost:1433. Verifique que el servicio SQL Server esté instalado y encendido.");
                 return;
             }
             jasperPrintActual = rep.generarJasperPrint(con.getConexion());
@@ -3321,9 +3325,10 @@ public class CPrincipal {
     private void exportarPdfJasper() {
         ReporteBase rep = prepararReporteSeleccionado();
         if (rep == null) return;
+        Conexion_SQLServer.asegurarEntornoBDListo();
         try (Conexion_SQLServer con = Conexion_SQLServer.conectarDefault()) {
             if (con.getConexion() == null) {
-                mostrarAlerta("Se Requiere SQL Server", "Habilite SQL Server TCP/IP ('activar_sql_tcpip.bat') para exportar el reporte desde JDBC.");
+                mostrarAlerta("SQL Server no disponible", "No se pudo enlazar automáticamente SQL Server en localhost:1433 para exportar el reporte.");
                 return;
             }
             File destino = ServicioReportesJasper.obtenerArchivoSalidaPdf(rep);

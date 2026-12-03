@@ -41,6 +41,12 @@ public class CIndicadores extends Application {
 
         stage.setScene(new Scene(root));
         stage.setTitle("Sistema de Tienda - Tiendita de la Esquina (MVC + SQL Server + JasperReports)");
+        try {
+            java.io.InputStream iconIs = getClass().getResourceAsStream("/application/recursos/logo_tiendita.png");
+            if (iconIs != null) {
+                stage.getIcons().add(new javafx.scene.image.Image(iconIs));
+            }
+        } catch (Exception ignored) {}
         stage.setMaximized(true);
         stage.setOnCloseRequest(e -> {
             ServidorQR.detener();
@@ -50,6 +56,7 @@ public class CIndicadores extends Application {
     }
 
     public static void cargadedatos() {
+        Conexion_SQLServer.asegurarEntornoBDListo();
         ServidorQR.vincularCatalogo(listaproducto);
         ServidorQR.iniciar(8080);
 
