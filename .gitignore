@@ -1,0 +1,14 @@
+bin/
+backup_diseno_anterior/
+backup_diseno_v2/
+*.bak
+site.zip
+deployed_url.txt
+*.pyc
+__pycache__/
+*.log
+*.class
+target/
+update_*.py
+insert_*.py
+test_*
