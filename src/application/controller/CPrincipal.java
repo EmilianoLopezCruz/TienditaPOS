@@ -996,7 +996,10 @@ public class CPrincipal {
     private void actualizarVistaQR(String codigoQr, String nombre, String contenido, String precioVenta) {
         String urlQR = ServidorQR.obtenerUrlProducto(codigoQr);
         if (this.vista.getLblUrlCliente() != null) {
-            this.vista.getLblUrlCliente().setText("Clic o escanea QR para abrir como cliente");
+            boolean esHttps = urlQR.startsWith("https://");
+            this.vista.getLblUrlCliente().setText(esHttps
+                    ? "En línea (clic o escanea): " + urlQR
+                    : "Conectando enlace en línea...");
             this.vista.getLblUrlCliente().setTooltip(new javafx.scene.control.Tooltip(urlQR));
         }
         WritableImage qrImg = GeneradorQR.generarCodigoQR(urlQR, 180, 180);
@@ -1013,16 +1016,29 @@ public class CPrincipal {
     }
 
     private void abrirQrClienteActual() {
-        try {
-            Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
-            String cod = (sel != null) ? sel.getCodigoQr() : "";
-            String base = ServidorQR.esperarYobtenerUrlBase(4500);
-            String slug = java.net.URLEncoder.encode(ServidorQR.obtenerSlugActivo(), StandardCharsets.UTF_8);
-            String url = base + "/?tienda=" + slug + (cod.isEmpty() ? "" : "&codigo=" + java.net.URLEncoder.encode(cod, StandardCharsets.UTF_8));
-            Desktop.getDesktop().browse(new URI(url));
-        } catch (Exception ex) {
-            mostrarAlerta("Error", "No se pudo abrir el QR de cliente: " + ex.getMessage());
+        Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
+        final String cod = (sel != null && sel.getCodigoQr() != null) ? sel.getCodigoQr().trim() : "";
+        if (this.vista.getLblUrlCliente() != null) {
+            this.vista.getLblUrlCliente().setText("Abriendo enlace público en línea...");
         }
+        Thread t = new Thread(() -> {
+            try {
+                String base = ServidorQR.esperarYobtenerUrlBase(15000);
+                String slug = java.net.URLEncoder.encode(ServidorQR.obtenerSlugActivo(), StandardCharsets.UTF_8);
+                String url = base + "/?tienda=" + slug + (cod.isEmpty() ? "" : "&codigo=" + java.net.URLEncoder.encode(cod, StandardCharsets.UTF_8));
+                javafx.application.Platform.runLater(() -> {
+                    if (this.vista.getLblUrlCliente() != null) {
+                        this.vista.getLblUrlCliente().setText("En línea (clic o escanea): " + url);
+                    }
+                });
+                Desktop.getDesktop().browse(new URI(url));
+            } catch (Exception ex) {
+                javafx.application.Platform.runLater(() ->
+                        mostrarAlerta("Error", "No se pudo abrir el QR de cliente: " + ex.getMessage()));
+            }
+        }, "Abrir-QR-Cliente");
+        t.setDaemon(true);
+        t.start();
     }
 
     private void actualizarEtiquetasTiles() {
@@ -3774,13 +3790,18 @@ public class CPrincipal {
     }
 
     private void abrirMiPaginaConSesion() {
-        try {
-            sincronizarProductosJsonEnDisco();
-            String urlAdmin = ServidorQR.esperarYobtenerUrlTiendaActiva(3500) + "&admin=1";
-            Desktop.getDesktop().browse(new URI(urlAdmin));
-        } catch (Exception ex) {
-            mostrarAlerta("Error", "No se pudo abrir tu página como Admin: " + ex.getMessage());
-        }
+        Thread t = new Thread(() -> {
+            try {
+                sincronizarProductosJsonEnDisco();
+                String urlAdmin = ServidorQR.esperarYobtenerUrlTiendaActiva(15000) + "&admin=1";
+                Desktop.getDesktop().browse(new URI(urlAdmin));
+            } catch (Exception ex) {
+                javafx.application.Platform.runLater(() ->
+                        mostrarAlerta("Error", "No se pudo abrir tu página como Admin: " + ex.getMessage()));
+            }
+        }, "Abrir-Pagina-Admin");
+        t.setDaemon(true);
+        t.start();
     }
 
     private void cambiarACuentaActiva(CuentaTienda nueva) {

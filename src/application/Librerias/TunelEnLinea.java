@@ -228,7 +228,7 @@ public class TunelEnLinea {
         try {
             String host = URI.create(url).getHost();
             if (host == null || host.isEmpty()) return;
-            Thread.sleep(2200);
+            Thread.sleep(1100);
             long limite = System.currentTimeMillis() + maxEsperaMs;
             while (System.currentTimeMillis() < limite) {
                 try {
@@ -239,18 +239,18 @@ public class TunelEnLinea {
                     p.waitFor(2, TimeUnit.SECONDS);
                     int posHost = out.indexOf(host);
                     if (posHost >= 0 && out.indexOf("Address", posHost) > posHost && !out.contains("NXDOMAIN")) {
-                        Thread.sleep(450);
+                        Thread.sleep(350);
                         try {
                             InetAddress.getByName(host);
                             return;
                         } catch (Exception ignored) {
-                            Thread.sleep(600);
+                            Thread.sleep(400);
                         }
                     } else {
-                        Thread.sleep(600);
+                        Thread.sleep(400);
                     }
                 } catch (Exception ignored) {
-                    Thread.sleep(600);
+                    Thread.sleep(400);
                 }
             }
         } catch (Exception ignored) {}
