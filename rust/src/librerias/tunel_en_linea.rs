@@ -103,6 +103,8 @@ impl ControlTunel {
                         .ok();
                         if let (Some(err_pipe), Some(pat)) = (stderr, re) {
                             let reader = BufReader::new(err_pipe);
+                            let mut candidata = String::new();
+                            let mut inicio_cand: Option<Instant> = None;
                             for line in reader.lines().map_while(Result::ok) {
                                 if !obtuvo_url {
                                     let low = line.to_lowercase();
@@ -112,25 +114,39 @@ impl ControlTunel {
                                     {
                                         break;
                                     }
-                                    if line.contains(" ERR ") || low.contains("error") {
-                                        continue;
-                                    }
-                                    if let Some(mat) = pat.find(&line) {
-                                        let url_detectada = mat.as_str().trim().to_string();
-                                        if url_detectada.eq_ignore_ascii_case("https://api.trycloudflare.com") {
-                                            continue;
+                                    if candidata.is_empty() && !line.contains(" ERR ") && !low.contains("error") {
+                                        if let Some(mat) = pat.find(&line) {
+                                            let u = mat.as_str().trim().to_string();
+                                            if !u.eq_ignore_ascii_case("https://api.trycloudflare.com") {
+                                                candidata = u;
+                                                inicio_cand = Some(Instant::now());
+                                            }
                                         }
-                                        esperar_propagacion_dns(&url_detectada, Duration::from_secs(12));
+                                    } else if !candidata.is_empty()
+                                        && low.contains("registered tunnel connection")
+                                    {
+                                        esperar_propagacion_dns(&candidata, Duration::from_secs(10));
                                         obtuvo_url = true;
                                         if let Ok(mut st) = estado_ref.write() {
-                                            st.url_activa = url_detectada.clone();
+                                            st.url_activa = candidata.clone();
                                             st.conectado = true;
                                             st.modo_relay = false;
                                         }
-                                        println!("Enlace EN LINEA en tiempo real activo: {}", url_detectada);
-                                        al_conectar(url_detectada);
+                                        println!("Enlace EN LINEA en tiempo real activo: {}", candidata);
+                                        al_conectar(candidata.clone());
+                                    } else if let Some(t0) = inicio_cand {
+                                        if t0.elapsed() > Duration::from_secs(12) {
+                                            break;
+                                        }
                                     }
                                 }
+                            }
+                        }
+                    }
+                    if !obtuvo_url {
+                        if let Ok(mut g) = proc_ref.lock() {
+                            if let Some(mut ch) = g.take() {
+                                let _ = ch.kill();
                             }
                         }
                     }

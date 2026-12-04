@@ -99,28 +99,36 @@ public class TunelEnLinea {
 
                 try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
                     String linea;
+                    String candidata = "";
+                    long tsCand = 0L;
                     while ((linea = br.readLine()) != null) {
                         if (urlActiva.isEmpty()) {
                             String low = linea.toLowerCase();
                             if (low.contains("429") || low.contains("tunnelstore") || low.contains("failed to request quick tunnel")) {
                                 break;
                             }
-                            if (linea.contains(" ERR ") || low.contains("error")) {
-                                continue;
-                            }
-                            Matcher m = PATRON_TRYCLOUDFLARE.matcher(linea);
-                            if (m.find()) {
-                                String urlDetectada = m.group().trim();
-                                esperarPropagacionDns(urlDetectada, 12000);
-                                urlActiva = urlDetectada;
+                            if (candidata.isEmpty() && !linea.contains(" ERR ") && !low.contains("error")) {
+                                Matcher m = PATRON_TRYCLOUDFLARE.matcher(linea);
+                                if (m.find()) {
+                                    candidata = m.group().trim();
+                                    tsCand = System.currentTimeMillis();
+                                }
+                            } else if (!candidata.isEmpty() && low.contains("registered tunnel connection")) {
+                                esperarPropagacionDns(candidata, 10000);
+                                urlActiva = candidata;
                                 latchUrl.countDown();
                                 System.out.println("🌐 Enlace EN LÍNEA en tiempo real activo: " + urlActiva);
                                 if (alObtenerUrl != null) {
                                     alObtenerUrl.accept(urlActiva);
                                 }
+                            } else if (tsCand > 0 && System.currentTimeMillis() - tsCand > 12000) {
+                                break;
                             }
                         }
                     }
+                }
+                if (urlActiva.isEmpty()) {
+                    try { p.destroyForcibly(); } catch (Exception ignored) {}
                 }
             } catch (Exception e) {
                 System.err.println("⚠️ Túnel Cloudflare no disponible: " + e.getMessage());
