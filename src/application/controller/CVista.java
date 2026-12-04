@@ -193,6 +193,7 @@ public class CVista {
     @FXML private TextField txtPromoPrecio;
     @FXML private ComboBox<Producto> cbPromoProducto;
     @FXML private TextField txtPromoNota;
+    @FXML private DatePicker dpPromoFin;
     @FXML private Button btnCrearPromo;
     @FXML private Button btnEliminarPromo;
     @FXML private ComboBox<Producto> cbPromoProducto2;
@@ -208,6 +209,7 @@ public class CVista {
     @FXML private TableColumn<PromocionSugerida, String> tcPromoDetalle;
     @FXML private TableColumn<PromocionSugerida, String> tcPromoPrecio;
     @FXML private TableColumn<PromocionSugerida, String> tcPromoJustificacion;
+    @FXML private TableColumn<PromocionSugerida, String> tcPromoVigencia;
 
     // CORTES DE CAJA
     @FXML private Label lblCorteSaldoInicial;
@@ -428,6 +430,7 @@ public class CVista {
     public TextField getTxtPromoPrecio() { return txtPromoPrecio; }
     public ComboBox<Producto> getCbPromoProducto() { return cbPromoProducto; }
     public TextField getTxtPromoNota() { return txtPromoNota; }
+    public DatePicker getDpPromoFin() { return dpPromoFin; }
     public Button getBtnCrearPromo() { return btnCrearPromo; }
     public Button getBtnEliminarPromo() { return btnEliminarPromo; }
     public ComboBox<Producto> getCbPromoProducto2() { return cbPromoProducto2; }
@@ -443,6 +446,7 @@ public class CVista {
     public TableColumn<PromocionSugerida, String> getTcPromoDetalle() { return tcPromoDetalle; }
     public TableColumn<PromocionSugerida, String> getTcPromoPrecio() { return tcPromoPrecio; }
     public TableColumn<PromocionSugerida, String> getTcPromoJustificacion() { return tcPromoJustificacion; }
+    public TableColumn<PromocionSugerida, String> getTcPromoVigencia() { return tcPromoVigencia; }
 
     public Label getLblCorteSaldoInicial() { return lblCorteSaldoInicial; }
     public Label getLblCorteVentasSistema() { return lblCorteVentasSistema; }

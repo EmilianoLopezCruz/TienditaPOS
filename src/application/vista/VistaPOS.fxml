@@ -878,10 +878,16 @@
                                                <TextField fx:id="txtPromoTitulo" promptText="Ej. ¡Combo Coca Cola + Sabritas por solo $29! o ¡2x1 en Doritos!" />
                                             </children>
                                          </VBox>
-                                         <VBox spacing="3.0" prefWidth="200.0">
+                                         <VBox spacing="3.0" prefWidth="175.0">
                                             <children>
-                                               <Label text="NOTA / VIGENCIA" styleClass="field-label" />
+                                               <Label text="NOTA / CONDICIÓN" styleClass="field-label" />
                                                <TextField fx:id="txtPromoNota" promptText="Ej. Válido todo el mes" />
+                                            </children>
+                                         </VBox>
+                                         <VBox spacing="3.0" prefWidth="150.0">
+                                            <children>
+                                               <Label text="TERMINA EL (VIGENCIA)" styleClass="field-label" />
+                                               <DatePicker fx:id="dpPromoFin" maxWidth="1.7976931348623157E308" promptText="Fin de mes" />
                                             </children>
                                          </VBox>
                                       </children>
@@ -943,11 +949,12 @@
 
                              <TableView fx:id="tPromosSugeridas" VBox.vgrow="ALWAYS">
                               <columns>
-                                <TableColumn fx:id="tcPromoTipo" prefWidth="110.0" styleClass="col-center" text="Tipo Promo" />
-                                <TableColumn fx:id="tcPromoTitulo" prefWidth="230.0" text="Título de la Oferta" />
-                                <TableColumn fx:id="tcPromoDetalle" prefWidth="350.0" text="Detalle de la Promoción" />
-                                <TableColumn fx:id="tcPromoPrecio" prefWidth="120.0" styleClass="col-right" text="Precio Especial" />
-                                <TableColumn fx:id="tcPromoJustificacion" prefWidth="320.0" text="Condiciones / Nota" />
+                                <TableColumn fx:id="tcPromoTipo" prefWidth="105.0" styleClass="col-center" text="Tipo Promo" />
+                                <TableColumn fx:id="tcPromoTitulo" prefWidth="215.0" text="Título de la Oferta" />
+                                <TableColumn fx:id="tcPromoDetalle" prefWidth="310.0" text="Detalle de la Promoción" />
+                                <TableColumn fx:id="tcPromoPrecio" prefWidth="115.0" styleClass="col-right" text="Precio Especial" />
+                                <TableColumn fx:id="tcPromoVigencia" prefWidth="125.0" styleClass="col-center" text="Vigencia" />
+                                <TableColumn fx:id="tcPromoJustificacion" prefWidth="260.0" text="Análisis IA / Condiciones" />
                               </columns>
                             </TableView>
                          </children>

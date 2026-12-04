@@ -37,10 +37,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   inicializarEventos();
   renderizar();
 
-  // Polling en tiempo real (precios, existencias y promociones al instante)
+  // Polling en tiempo real (precios, existencias y promociones al instante cada 1s)
   setInterval(async () => {
     try {
-      const res = await fetch("productos.json?t=" + Date.now());
+      const res = await fetch("productos.json?t=" + Date.now(), { cache: "no-store" });
       if (res.ok) {
         const nuevosDatos = await res.json();
         const jsonAnt = JSON.stringify(estadoApp.datosTiendas);
@@ -52,10 +52,13 @@ document.addEventListener("DOMContentLoaded", async () => {
           if (modalNombreEl && modalNombreEl.dataset.codigo && !document.getElementById("modalOverlay").classList.contains("hidden")) {
             abrirFichaProducto(modalNombreEl.dataset.codigo);
           }
+          if (!document.getElementById("modalAdminGlobalOverlay")?.classList.contains("hidden")) {
+            renderizarContenidoAdminGlobal();
+          }
         }
       }
     } catch (e) {}
-  }, 1500);
+  }, 1000);
 });
 
 function cargarListaDesdeStorage() {
@@ -597,7 +600,7 @@ function renderizar() {
     }
   }
 
-  const numPromos = infoTienda.promociones?.length || 0;
+  const numPromos = obtenerPromosVigentesTienda(infoTienda).length;
   document.getElementById("badgeNumPromos").textContent = `(${numPromos})`;
 
   renderizarProductos();
@@ -648,11 +651,27 @@ function extraerPorcentajeTexto(texto) {
   return m ? parseFloat(m[1]) || 0 : 0;
 }
 
+function esPromoVigente(pr) {
+  if (!pr) return false;
+  if (!pr.fechaFin) return true;
+  const fin = String(pr.fechaFin).slice(0, 10);
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}` <= fin;
+}
+
+function obtenerPromosVigentesTienda(infoTienda) {
+  const info = infoTienda || obtenerInfoTienda();
+  return (info.promociones || []).filter(esPromoVigente);
+}
+
 // Motor de cálculo de la Lista Virtual (idéntico al motor de caja en Java)
 function calcularEstimadoListaVirtual() {
   const infoTienda = obtenerInfoTienda();
   const prodsCatalogo = infoTienda.productos || [];
-  const promos = infoTienda.promociones || [];
+  const promos = obtenerPromosVigentesTienda(infoTienda);
 
   const partidas = [];
   const mapaPartidas = {};
@@ -874,7 +893,7 @@ function cambiarCantidadLista(codigoQr, delta, e) {
 }
 
 function agregarPromoALista(index) {
-  const promos = obtenerInfoTienda().promociones || [];
+  const promos = obtenerPromosVigentesTienda();
   const pr = promos[index];
   if (!pr) return;
 
@@ -1226,7 +1245,7 @@ function renderizarPromociones() {
   if (!container) return;
 
   const infoTienda = obtenerInfoTienda();
-  const promos = infoTienda.promociones || [];
+  const promos = obtenerPromosVigentesTienda(infoTienda);
 
   if (promos.length === 0) {
     container.innerHTML = `
@@ -1248,12 +1267,13 @@ function renderizarPromociones() {
       const btnPromo = cods.length > 0
         ? `<button class="btn-promo-add-list" onclick="agregarPromoALista(${idx})">🛒 Agregar productos de esta promo a Mi Lista</button>`
         : "";
+      const vigenciaTxt = pr.vigencia || (pr.fechaFin ? `Hasta ${pr.fechaFin}` : "Válido este mes");
 
       return `
       <div class="promo-item-card">
         <div class="promo-header-row">
           <span class="promo-type-badge ${pr.badgeClass || "badge-combo"}">${pr.tipo}</span>
-          <span class="promo-ahorro-badge">${pr.ahorro || pr.justificacion || "Oferta"}</span>
+          <span class="promo-ahorro-badge">📅 ${vigenciaTxt}</span>
         </div>
         <h3 class="promo-card-title">${pr.titulo}</h3>
         <p class="promo-card-detail">${pr.detalle}</p>
@@ -1326,15 +1346,17 @@ function abrirFichaProducto(codigoQr) {
   }
 
   const promoBox = document.getElementById("modalPromoBox");
-  const promoEncontrada = infoTienda.promociones.find((pr) =>
+  const promosVigentes = obtenerPromosVigentesTienda(infoTienda);
+  const promoEncontrada = promosVigentes.find((pr) =>
     obtenerCodigosPromo(pr).some(
       (c) => c.toLowerCase() === prod.codigoQr.toLowerCase() || (prod.codigoBarras && c === prod.codigoBarras)
     )
-  ) || (prod.promo ? infoTienda.promociones.find((pr) => pr.tipo === prod.promo) : null);
+  ) || (prod.promo ? promosVigentes.find((pr) => pr.tipo === prod.promo) : null);
 
   if (promoEncontrada) {
     document.getElementById("modalPromoTitulo").textContent = promoEncontrada.titulo;
-    document.getElementById("modalPromoDetalle").textContent = promoEncontrada.detalle;
+    const vigTxt = promoEncontrada.vigencia || (promoEncontrada.fechaFin ? `Hasta ${promoEncontrada.fechaFin}` : "");
+    document.getElementById("modalPromoDetalle").textContent = vigTxt ? `${promoEncontrada.detalle} (${vigTxt})` : promoEncontrada.detalle;
     promoBox.classList.remove("hidden");
   } else {
     promoBox.classList.add("hidden");

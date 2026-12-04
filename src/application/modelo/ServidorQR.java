@@ -82,14 +82,16 @@ public class ServidorQR {
     }
 
     public static List<PromocionSugerida> obtenerPromocionesVigentes() {
-        if (promocionesSincronizadas || (promocionesIA != null && !promocionesIA.isEmpty())) {
-            return new ArrayList<>(promocionesIA);
+        List<PromocionSugerida> activas = new ArrayList<>();
+        java.time.LocalDate hoy = java.time.LocalDate.now();
+        if (promocionesIA != null) {
+            for (PromocionSugerida p : promocionesIA) {
+                if (p != null && !p.estaVencida(hoy)) {
+                    activas.add(p);
+                }
+            }
         }
-        List<PromocionSugerida> defaults = new ArrayList<>();
-        defaults.add(new PromocionSugerida("COMBO", "¡Combo Refresco + Botana!", "Por solo $10 pesos más llévate unas Sabritas Original 45g al comprar tu Coca Cola", "29.00", "Promoción destacada del mes", "PROD_COCA600,PROD_SABRITAS_SAL"));
-        defaults.add(new PromocionSugerida("2X1", "¡2x1 en Doritos Nacho!", "Lleva 2 paquetes de Doritos Nacho 58g por el precio de 1", "18.00", "Oferta especial de fin de semana", "PROD_DORITOS_NACHO"));
-        defaults.add(new PromocionSugerida("DESCUENTO", "15% OFF en Despensa", "15% de descuento directo en caja en Atún Dolores y abarrotes", "18.70", "Ahorro directo en canasta básica", "PROD_ATUN_DOLORES"));
-        return defaults;
+        return activas;
     }
 
     public static synchronized void vincularCatalogo(ListCrud<Producto> lista) {
@@ -282,23 +284,12 @@ public class ServidorQR {
         if (codigoQr == null || codigoQr.trim().isEmpty()) {
             return new String[]{"Sin promociones vigentes", "Precio regular", "NINGUNA"};
         }
-        // 1. Buscar en promociones generadas por la IA
         for (PromocionSugerida p : obtenerPromocionesVigentes()) {
-            if (p.getProductosAfectados() != null && !p.getProductosAfectados().trim().isEmpty()) {
-                for (String afectado : p.getProductosAfectados().split(",")) {
-                    if (codigoQr.equalsIgnoreCase(afectado.trim())) {
-                        return new String[]{p.getTitulo(), p.getDetalle(), p.getTipo()};
-                    }
+            for (String afectado : p.getCodigosArray()) {
+                if (codigoQr.equalsIgnoreCase(afectado.trim())) {
+                    return new String[]{p.getTitulo(), p.getDetalle(), p.getTipo()};
                 }
             }
-        }
-        // 2. Fallbacks específicos por código
-        if ("PROD_COCA600".equalsIgnoreCase(codigoQr) || "PROD_SABRITAS_SAL".equalsIgnoreCase(codigoQr)) {
-            return new String[]{"¡Combo Botana + Refresco!", "Llévalos en combo por solo $29.00 pesos", "COMBO"};
-        } else if ("PROD_DORITOS_NACHO".equalsIgnoreCase(codigoQr)) {
-            return new String[]{"¡2x1 en Doritos Nacho!", "Lleva 2 por el precio de 1", "2X1"};
-        } else if ("PROD_ATUN_DOLORES".equalsIgnoreCase(codigoQr)) {
-            return new String[]{"15% OFF en Despensa", "15% de descuento directo en caja", "DESCUENTO"};
         }
         return new String[]{"Sin promociones vigentes", "Precio regular", "NINGUNA"};
     }
@@ -362,7 +353,16 @@ public class ServidorQR {
             } catch (Exception ignored) {}
         }
 
-        // 1. Consulta parametrizada segura a BD si está activa (cierre garantizado)
+        // 1. Priorizar instantánea viva en memoria (refleja precios/promos/tienda activa al instante)
+        for (String[] p : catalogoSnapshot) {
+            if (limpio.equalsIgnoreCase(p[0]) || limpio.equalsIgnoreCase(p[1])
+                    || raw.equalsIgnoreCase(p[0]) || raw.equalsIgnoreCase(p[1])
+                    || (p[0] != null && !p[0].isEmpty() && raw.contains(p[0]))) {
+                return p;
+            }
+        }
+
+        // 2. Respaldo en consulta parametrizada segura a BD si no hubo snapshot en memoria
         try (Conexion_SQLServer conexion = Conexion_SQLServer.conectarDefault()) {
             if (conexion.getConexion() != null) {
                 BaseDatos bd = new BaseDatos(conexion.getConexion());
@@ -375,15 +375,6 @@ public class ServidorQR {
                 if (datos != null && !datos.isEmpty()) {
                     return datos.get(0);
                 }
-            }
-        }
-
-        // 2. Buscar en el catálogo sincronizado en memoria
-        for (String[] p : catalogoSnapshot) {
-            if (limpio.equalsIgnoreCase(p[0]) || limpio.equalsIgnoreCase(p[1])
-                    || raw.equalsIgnoreCase(p[0]) || raw.equalsIgnoreCase(p[1])
-                    || (p[0] != null && !p[0].isEmpty() && raw.contains(p[0]))) {
-                return p;
             }
         }
         return null;
@@ -557,11 +548,14 @@ public class ServidorQR {
                     json.append("{")
                         .append("\"version\":").append(versionCatalogo).append(",")
                         .append("\"encontrado\":true,")
-                        .append("\"codigo\":\"").append(escaparHtml(prod[0])).append("\",")
-                        .append("\"nombre\":\"").append(escaparHtml(prod[2])).append("\",")
-                        .append("\"precio\":\"").append(escaparHtml(prod[6])).append("\",")
+                        .append("\"codigo\":\"").append(escaparJson(prod[0])).append("\",")
+                        .append("\"nombre\":\"").append(escaparJson(prod[2])).append("\",")
+                        .append("\"precio\":\"").append(escaparJson(prod[6])).append("\",")
                         .append("\"stock\":").append(stock).append(",")
-                        .append("\"disponible\":").append(disp)
+                        .append("\"disponible\":").append(disp).append(",")
+                        .append("\"promo\":\"").append(escaparJson(prod[8])).append("\",")
+                        .append("\"promoDetalle\":\"").append(escaparJson(prod[9])).append("\",")
+                        .append("\"promoTipo\":\"").append(escaparJson(prod[10])).append("\"")
                         .append("}");
                 } else {
                     json.append("{\"version\":").append(versionCatalogo).append(",\"encontrado\":false}");
@@ -679,13 +673,12 @@ public class ServidorQR {
                 html.append("<div id='priceVal' class='price-val'>$").append(precio).append(" <span class='price-cur'>MXN</span></div>");
                 html.append("</div>");
 
-                if (!"NINGUNA".equalsIgnoreCase(prod[10]) && !"Sin promociones vigentes".equalsIgnoreCase(prod[8])) {
-                    html.append("<div class='promo-box'>");
-                    html.append("<span class='promo-badge'>OFERTA • ").append(promoTipo).append("</span>");
-                    html.append("<div class='promo-title'>").append(promoTitulo).append("</div>");
-                    html.append("<div class='promo-desc'>").append(promoDetalle).append("</div>");
-                    html.append("</div>");
-                }
+                boolean tienePromo = !"NINGUNA".equalsIgnoreCase(prod[10]) && !"Sin promociones vigentes".equalsIgnoreCase(prod[8]);
+                html.append("<div id='promoBoxLive' class='promo-box' style='").append(tienePromo ? "" : "display:none;").append("'>");
+                html.append("<span id='promoBadgeLive' class='promo-badge'>OFERTA • ").append(promoTipo).append("</span>");
+                html.append("<div id='promoTitleLive' class='promo-title'>").append(promoTitulo).append("</div>");
+                html.append("<div id='promoDescLive' class='promo-desc'>").append(promoDetalle).append("</div>");
+                html.append("</div>");
             } else {
                 html.append("<div style='text-align:center; padding: 20px 0;'>");
                 html.append("<h3 style='color: #dc2626; font-size: 19px;'>Producto no encontrado</h3>");
@@ -718,6 +711,17 @@ public class ServidorQR {
                     .append("          setTimeout(() => { pEl.style.transform = 'scale(1)'; pEl.style.color = '#15803d'; }, 650);\n")
                     .append("        }\n")
                     .append("      }\n")
+                    .append("      const pb = document.getElementById('promoBoxLive');\n")
+                    .append("      if (pb && d && d.promoTipo !== undefined) {\n")
+                    .append("        if (d.promoTipo && d.promoTipo !== 'NINGUNA' && d.promo !== 'Sin promociones vigentes') {\n")
+                    .append("          pb.style.display = 'block';\n")
+                    .append("          document.getElementById('promoBadgeLive').textContent = 'OFERTA • ' + d.promoTipo;\n")
+                    .append("          document.getElementById('promoTitleLive').textContent = d.promo || '';\n")
+                    .append("          document.getElementById('promoDescLive').textContent = d.promoDetalle || '';\n")
+                    .append("        } else {\n")
+                    .append("          pb.style.display = 'none';\n")
+                    .append("        }\n")
+                    .append("      }\n")
                     .append("      if (d && d.disponible !== undefined) {\n")
                     .append("        const bEl = document.getElementById('dispBadge');\n")
                     .append("        if (bEl) {\n")
@@ -746,11 +750,16 @@ public class ServidorQR {
         }
     }
 
+    public static File resolverDirectorioWebPublico() {
+        return resolverDirectorioWeb();
+    }
+
     private static File resolverDirectorioWeb() {
         File[] candidatos = new File[] {
                 new File("web"),
                 new File(System.getProperty("user.dir"), "web"),
-                new File(System.getProperty("user.dir"), "../web")
+                new File(System.getProperty("user.dir"), "../web"),
+                new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web")
         };
         for (File f : candidatos) {
             if (f.exists() && f.isDirectory() && new File(f, "index.html").exists()) {
@@ -834,6 +843,16 @@ public class ServidorQR {
         String slogan = (cta.getSlogan() != null && !cta.getSlogan().isEmpty()) ? cta.getSlogan() : "Portal Oficial de Verificación de Precios y Promociones";
         String color = (cta.getColorTema() != null && !cta.getColorTema().isEmpty()) ? cta.getColorTema() : "#10b981";
 
+        java.time.LocalDate hoy = java.time.LocalDate.now();
+        List<PromocionSugerida> promosVigentes = new ArrayList<>();
+        if (promos != null) {
+            for (PromocionSugerida pr : promos) {
+                if (pr != null && !pr.estaVencida(hoy)) {
+                    promosVigentes.add(pr);
+                }
+            }
+        }
+
         sb.append("    \"").append(escaparJson(slug)).append("\": {\n");
         sb.append("      \"idCuenta\": ").append(cta.getIdCuenta()).append(",\n");
         sb.append("      \"nombre\": \"").append(escaparJson(nomTienda)).append("\",\n");
@@ -854,7 +873,7 @@ public class ServidorQR {
                     : obtenerNombreImagen(p.getCodigoQr());
 
             String promoTipoProd = null;
-            for (PromocionSugerida pr : promos) {
+            for (PromocionSugerida pr : promosVigentes) {
                 for (String cod : pr.getCodigosArray()) {
                     if (cod.equalsIgnoreCase(p.getCodigoQr()) || cod.equalsIgnoreCase(p.getCodigoBarras())) {
                         promoTipoProd = pr.getTipo();
@@ -879,8 +898,8 @@ public class ServidorQR {
             sb.append("        }").append(i < prods.size() - 1 ? "," : "").append("\n");
         }
         sb.append("      ],\n      \"promociones\": [\n");
-        for (int j = 0; j < promos.size(); j++) {
-            PromocionSugerida pr = promos.get(j);
+        for (int j = 0; j < promosVigentes.size(); j++) {
+            PromocionSugerida pr = promosVigentes.get(j);
             String badge = "badge-combo";
             if ("2X1".equalsIgnoreCase(pr.getTipo()) || "3X2".equalsIgnoreCase(pr.getTipo())) badge = "badge-2x1";
             else if ("DESCUENTO".equalsIgnoreCase(pr.getTipo()) || "PRECIO ESPECIAL".equalsIgnoreCase(pr.getTipo())) badge = "badge-desc";
@@ -900,9 +919,12 @@ public class ServidorQR {
             sb.append("          \"precioCombo\": \"").append(escaparJson(pr.getPrecioCombo())).append("\",\n");
             sb.append("          \"ahorro\": \"").append(escaparJson(pr.getJustificacion())).append("\",\n");
             sb.append("          \"justificacion\": \"").append(escaparJson(pr.getJustificacion())).append("\",\n");
+            sb.append("          \"fechaInicio\": \"").append(escaparJson(pr.getFechaInicio())).append("\",\n");
+            sb.append("          \"fechaFin\": \"").append(escaparJson(pr.getFechaFin())).append("\",\n");
+            sb.append("          \"vigencia\": \"").append(escaparJson(pr.getVigenciaTexto())).append("\",\n");
             sb.append("          \"productosAfectados\": ").append(arrCod).append(",\n");
             sb.append("          \"badgeClass\": \"").append(badge).append("\"\n");
-            sb.append("        }").append(j < promos.size() - 1 ? "," : "").append("\n");
+            sb.append("        }").append(j < promosVigentes.size() - 1 ? "," : "").append("\n");
         }
         sb.append("      ]\n    }");
     }

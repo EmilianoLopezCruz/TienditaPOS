@@ -25,6 +25,9 @@ import java.io.FileInputStream;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import application.modelo.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -91,6 +94,8 @@ public class CPrincipal {
     private JasperPrint jasperPrintActual = null;
     private int paginaActualJasper = 0;
     private CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
+    private ScheduledExecutorService botPromosExecutor = null;
+    private volatile LocalDate ultimaFechaBotRevisada = null;
 
     public CPrincipal(CVista vista2, ListCrud<Producto> listaproducto, ListCrud<Categoria> listacategoria) {
         this(vista2, listaproducto, listacategoria, new ListCrud<>());
@@ -117,7 +122,9 @@ public class CPrincipal {
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
         this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
         actualizarBotonCuentaTopbar();
-        Thread hiloSyncIni = new Thread(this::sincronizarProductosJsonEnDisco, "Sync-Inicial-Portal");
+        revisarVigenciaYAutoGenerarPromos(false);
+        iniciarBotAutomaticoMensual();
+        Thread hiloSyncIni = new Thread(() -> sincronizarProductosJsonEnDisco(null), "Sync-Inicial-Portal");
         hiloSyncIni.setDaemon(true);
         hiloSyncIni.start();
         ServidorQR.setOnUrlPublicaActualizada(urlPublica -> javafx.application.Platform.runLater(() -> {
@@ -295,20 +302,17 @@ public class CPrincipal {
     private void cargarPromocionesCuentaActiva() {
         List<PromocionSugerida> promosBd = ServicioCuentasBD.cargarPromocionesPorCuenta(cuentaActiva.getIdCuenta());
         listapromociones.obtenerTodos().clear();
-        if (!promosBd.isEmpty()) {
-            for (PromocionSugerida ps : promosBd) {
+        LocalDate hoy = LocalDate.now();
+        for (PromocionSugerida ps : promosBd) {
+            if (ps != null && !ps.estaVencida(hoy)) {
                 listapromociones.agregar(ps);
             }
-            ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
-        } else {
-            for (PromocionSugerida ps : ServidorQR.obtenerPromocionesVigentes()) {
-                listapromociones.agregar(ps);
-            }
-            ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         }
+        ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         if (this.vista.getTPromosSugeridas() != null) {
             this.vista.getTPromosSugeridas().refresh();
         }
+        actualizarEtiquetaEstadoBotIA();
     }
 
     @SuppressWarnings("deprecation")
@@ -501,6 +505,9 @@ public class CPrincipal {
             this.vista.getTcPromoTitulo().setCellValueFactory(new PropertyValueFactory<>("titulo"));
             this.vista.getTcPromoDetalle().setCellValueFactory(new PropertyValueFactory<>("detalle"));
             this.vista.getTcPromoPrecio().setCellValueFactory(new PropertyValueFactory<>("precioCombo"));
+            if (this.vista.getTcPromoVigencia() != null) {
+                this.vista.getTcPromoVigencia().setCellValueFactory(new PropertyValueFactory<>("vigenciaTexto"));
+            }
             this.vista.getTcPromoJustificacion().setCellValueFactory(new PropertyValueFactory<>("justificacion"));
 
             this.vista.getTcPromoTipo().setCellFactory(col -> new TableCell<PromocionSugerida, String>() {
@@ -805,6 +812,9 @@ public class CPrincipal {
         if (this.vista.getBtnGenerarIA() != null) {
             this.vista.getBtnGenerarIA().setOnAction(e -> generarPromocionesConIA());
         }
+        if (this.vista.getDpPromoFin() != null) {
+            this.vista.getDpPromoFin().setValue(PromocionSugerida.finDeMesActual(LocalDate.now()));
+        }
 
         if (this.vista.getBtnCuentaTienda() != null) {
             this.vista.getBtnCuentaTienda().setOnAction(e -> mostrarDialogoCuentaTienda());
@@ -1062,9 +1072,11 @@ public class CPrincipal {
         double totalDescuentoPromos = 0.0;
         StringBuilder sbAvisos = new StringBuilder();
 
-        // 2. Aplicar cada promoción activa del sistema sobre el carrito
+        // 2. Aplicar cada promoción vigente (no vencida) del sistema sobre el carrito
+        LocalDate hoyCarrito = LocalDate.now();
         if (listapromociones != null && listapromociones.cantidad() > 0) {
             for (PromocionSugerida promo : listapromociones.obtenerTodos()) {
+                if (promo == null || promo.estaVencida(hoyCarrito)) continue;
                 String tipo = (promo.getTipo() != null) ? promo.getTipo().trim().toUpperCase() : "";
                 String[] prodsAfectados = promo.getCodigosArray();
                 if (prodsAfectados.length == 0) continue;
@@ -1382,6 +1394,7 @@ public class CPrincipal {
         }
         this.vista.getTProductos().refresh();
         ServidorQR.sincronizarCatalogoMemoria();
+        sincronizarProductosJsonEnDisco(null);
         actualizarBadgeAlertas();
         actualizarEtiquetasTiles();
 
@@ -1626,8 +1639,7 @@ public class CPrincipal {
         }
 
         this.vista.getTProductos().refresh();
-        ServidorQR.sincronizarCatalogoMemoria();
-        sincronizarProductosJsonEnDisco();
+        sincronizarTrasCambioPrecioStock(objetivo, pVentaFmt, false);
         actualizarBadgeAlertas();
         actualizarVistaQR(nuevoQr, nombre, cont, pVentaFmt);
         actualizarEtiquetasTiles();
@@ -1703,6 +1715,7 @@ public class CPrincipal {
         prod.setStockActual(String.valueOf(stockNvo));
         this.vista.getTProductos().refresh();
         ServidorQR.sincronizarCatalogoMemoria();
+        sincronizarProductosJsonEnDisco(null);
         actualizarEtiquetasTiles();
 
         MovimientoInventario mov = new MovimientoInventario(
@@ -2509,14 +2522,12 @@ public class CPrincipal {
         actualizarVistaQR(sel.getCodigoQr(), sel.getNombre(), sel.getContenidoNeto(), pVentaFmt);
         actualizarEtiquetasTiles();
 
-        // Sincronizar en memoria y en web/productos.json para reflejo inmediato
-        ServidorQR.sincronizarCatalogoMemoria();
-        sincronizarProductosJsonEnDisco();
-
+        // Sincronizar promociones vinculadas, carrito, memoria, disco y nube automáticamente
         if (this.vista.getLblStatusCambioRapido() != null) {
-            this.vista.getLblStatusCambioRapido().setText("⏳ Guardado en BD ($" + pVentaFmt + "). Publicando actualización EN LÍNEA...");
+            this.vista.getLblStatusCambioRapido().setText("✅ Guardado ($" + pVentaFmt + ") y actualizado en Página Local...");
             this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1; -fx-font-weight: bold;");
         }
+        sincronizarTrasCambioPrecioStock(sel, pVentaFmt, true);
     }
 
     private void imprimirTicketTermicoIndividual() {
@@ -2624,6 +2635,10 @@ public class CPrincipal {
         if (this.vista.getTxtPromoNota() != null) {
             this.vista.getTxtPromoNota().setText(sel.getJustificacion());
         }
+        if (this.vista.getDpPromoFin() != null) {
+            LocalDate f = PromocionSugerida.parseFechaSegura(sel.getFechaFin());
+            this.vista.getDpPromoFin().setValue(f != null ? f : PromocionSugerida.finDeMesActual(LocalDate.now()));
+        }
 
         String baseCod = sel.getProductoBase();
         String secCod = sel.getProductoSecundario();
@@ -2682,14 +2697,32 @@ public class CPrincipal {
             detalle = "Promoción especial activa en mostrador: " + titulo;
         }
 
+        LocalDate hoy = LocalDate.now();
+        LocalDate fechaFin = (this.vista.getDpPromoFin() != null && this.vista.getDpPromoFin().getValue() != null)
+                ? this.vista.getDpPromoFin().getValue()
+                : PromocionSugerida.finDeMesActual(hoy);
+        if (fechaFin.isBefore(hoy)) {
+            mostrarAlerta("Fecha Inválida", "La fecha de vigencia debe ser igual o posterior a hoy (" + hoy + ").");
+            return;
+        }
+
         PromocionSugerida nuevaPromo = new PromocionSugerida(
                 tipo,
                 titulo,
                 detalle,
                 precioFmt,
                 nota,
-                prodAfectado
+                prodAfectado,
+                hoy.toString(),
+                fechaFin.toString()
         );
+
+        for (PromocionSugerida existente : listapromociones.obtenerTodos()) {
+            if (!existente.estaVencida(hoy) && nuevaPromo.mismaFirma(existente)) {
+                mostrarAlerta("Promoción Duplicada", "Ya existe una promoción vigente igual o para el mismo producto (" + existente.getTitulo() + ").");
+                return;
+            }
+        }
 
         listapromociones.agregar(nuevaPromo);
         this.vista.getTPromosSugeridas().refresh();
@@ -2697,9 +2730,10 @@ public class CPrincipal {
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
+        actualizarEtiquetaEstadoBotIA();
 
         limpiarFormularioPromocion();
-        mostrarAlerta("Promoción Creada", "¡Éxito! La promoción \"" + titulo + "\" fue creada, guardada y activada en caja y en el portal web en tiempo real.");
+        mostrarAlerta("Promoción Creada", "¡Éxito! La promoción \"" + titulo + "\" fue creada (vigente hasta " + fechaFin + ") y activada en caja y en la página.");
     }
 
     private void modificarPromocionSeleccionada() {
@@ -2738,11 +2772,17 @@ public class CPrincipal {
                 ? String.format(Locale.US, "%.2f", precioVal)
                 : (!precioStr.isEmpty() ? precioStr : "0.00");
 
+        LocalDate hoy = LocalDate.now();
+        LocalDate fechaFin = (this.vista.getDpPromoFin() != null && this.vista.getDpPromoFin().getValue() != null)
+                ? this.vista.getDpPromoFin().getValue()
+                : PromocionSugerida.finDeMesActual(hoy);
+
         sel.setTipo(tipo);
         sel.setTitulo(titulo);
         sel.setDetalle(detalle);
         sel.setPrecioCombo(precioFmt);
         sel.setJustificacion(nota);
+        sel.setFechaFin(fechaFin.toString());
         if (!prodAfectado.isEmpty()) {
             sel.setProductosAfectados(prodAfectado);
         }
@@ -2752,8 +2792,9 @@ public class CPrincipal {
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
+        actualizarEtiquetaEstadoBotIA();
 
-        mostrarAlerta("Promoción Actualizada", "¡Éxito! La promoción \"" + titulo + "\" fue actualizada en el sistema, caja registradora y portal web.");
+        mostrarAlerta("Promoción Actualizada", "¡Éxito! La promoción \"" + titulo + "\" fue actualizada (vigente hasta " + sel.getFechaFin() + ") en caja y página web.");
     }
 
     private void eliminarPromocionSeleccionada() {
@@ -2768,8 +2809,9 @@ public class CPrincipal {
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
+        actualizarEtiquetaEstadoBotIA();
         limpiarFormularioPromocion();
-        mostrarAlerta("Promoción Eliminada", "La promoción \"" + sel.getTitulo() + "\" ha sido removida del sistema.");
+        mostrarAlerta("Promoción Eliminada", "La promoción \"" + sel.getTitulo() + "\" ha sido removida del sistema y de la página.");
     }
 
     private void limpiarFormularioPromocion() {
@@ -2781,25 +2823,136 @@ public class CPrincipal {
         if (this.vista.getTxtPromoPrecio() != null) this.vista.getTxtPromoPrecio().clear();
         if (this.vista.getTxtPromoPrecioExtra() != null) this.vista.getTxtPromoPrecioExtra().clear();
         if (this.vista.getTxtPromoNota() != null) this.vista.getTxtPromoNota().clear();
+        if (this.vista.getDpPromoFin() != null) {
+            this.vista.getDpPromoFin().setValue(PromocionSugerida.finDeMesActual(LocalDate.now()));
+        }
         if (this.vista.getCbPromoProducto() != null) this.vista.getCbPromoProducto().setValue(null);
         if (this.vista.getCbPromoProducto2() != null) this.vista.getCbPromoProducto2().setValue(null);
         if (this.vista.getCbPromoTipo() != null) this.vista.getCbPromoTipo().getSelectionModel().selectFirst();
     }
 
     private void sincronizarProductosJsonEnDisco() {
+        sincronizarProductosJsonEnDisco(null);
+    }
+
+    private void sincronizarProductosJsonEnDisco(String precioModificadoUi) {
         try {
-            File webDir = new File("web");
-            if (!webDir.exists()) webDir = new File(System.getProperty("user.dir"), "web");
-            if (!webDir.exists()) webDir = new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web");
+            File webDir = ServidorQR.resolverDirectorioWebPublico();
+            if (webDir == null) {
+                webDir = new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web");
+            }
             String jsonVivo = ServidorQR.generarJsonCatalogoVivo();
             File jsonFile = new File(webDir, "productos.json");
             java.nio.file.Files.writeString(jsonFile.toPath(), jsonVivo, StandardCharsets.UTF_8);
 
-            // Republicar en la nube (ship.page por HTTPS 443) de forma asíncrona
-            PublicadorNube.publicarAsync(webDir, jsonVivo, nuevaUrl -> {});
+            // Sincronizar también en bin/web si existe (al ejecutar desde carpeta bin)
+            File binWeb = new File("bin/web");
+            if (binWeb.exists() && binWeb.isDirectory()) {
+                try {
+                    java.nio.file.Files.writeString(new File(binWeb, "productos.json").toPath(), jsonVivo, StandardCharsets.UTF_8);
+                } catch (Exception ignored) {}
+            }
+
+            if (precioModificadoUi != null && this.vista.getLblStatusCambioRapido() != null) {
+                javafx.application.Platform.runLater(() -> {
+                    if (this.vista.getLblStatusCambioRapido() != null) {
+                        this.vista.getLblStatusCambioRapido().setText("✅ Página y QR actualizados ($" + precioModificadoUi + ")");
+                        this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
+                    }
+                });
+            }
+
+            // Republicar en la nube (ship.page por HTTPS 443) de forma asíncrona con aviso visual
+            PublicadorNube.publicarAsync(webDir, jsonVivo, nuevaUrl -> {
+                if (precioModificadoUi != null && this.vista.getLblStatusCambioRapido() != null) {
+                    javafx.application.Platform.runLater(() -> {
+                        if (this.vista.getLblStatusCambioRapido() != null) {
+                            this.vista.getLblStatusCambioRapido().setText("✅ Actualizado en Página Local y EN LÍNEA ($" + precioModificadoUi + ")");
+                            this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
+                        }
+                    });
+                }
+            });
         } catch (Exception e) {
             System.err.println("⚠️ Error sincronizando productos.json en disco: " + e.getMessage());
         }
+    }
+
+    private void sincronizarTrasCambioPrecioStock(Producto prod, String precioFmt, boolean actualizarLabelUi) {
+        if (prod != null) {
+            boolean promoActualizada = recalcularPromocionesVinculadasAProducto(prod);
+            if (promoActualizada) {
+                this.vista.getTPromosSugeridas().refresh();
+                ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
+                ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
+            }
+            Double pVal = parseDoubleSeguro(prod.getPrecioVenta());
+            if (pVal != null) {
+                for (DetalleVenta dv : listacarrito.obtenerTodos()) {
+                    if (dv.getCodigoBarras().equalsIgnoreCase(prod.getCodigoBarras())) {
+                        dv.setPrecioUnitario(pVal);
+                    }
+                }
+                if (this.vista.getTCarrito() != null) this.vista.getTCarrito().refresh();
+                recalcularTotalCarrito();
+            }
+        }
+        ServidorQR.sincronizarCatalogoMemoria();
+        sincronizarProductosJsonEnDisco(actualizarLabelUi ? precioFmt : null);
+    }
+
+    private boolean recalcularPromocionesVinculadasAProducto(Producto prod) {
+        if (prod == null || listapromociones == null) return false;
+        Double pNuevo = parseDoubleSeguro(prod.getPrecioVenta());
+        if (pNuevo == null || pNuevo <= 0) return false;
+        boolean huboCambio = false;
+
+        for (PromocionSugerida pr : listapromociones.obtenerTodos()) {
+            boolean afecta = false;
+            for (String cod : pr.getCodigosArray()) {
+                if (cod.equalsIgnoreCase(prod.getCodigoQr()) || cod.equalsIgnoreCase(prod.getCodigoBarras())) {
+                    afecta = true;
+                    break;
+                }
+            }
+            if (!afecta) continue;
+            String tipo = (pr.getTipo() != null) ? pr.getTipo().trim().toUpperCase(Locale.ROOT) : "";
+            if ("2X1".equals(tipo)) {
+                pr.setPrecioCombo(String.format(Locale.US, "%.2f", pNuevo));
+                huboCambio = true;
+            } else if ("3X2".equals(tipo)) {
+                pr.setPrecioCombo(String.format(Locale.US, "%.2f", pNuevo * 2.0));
+                huboCambio = true;
+            } else if ("DESCUENTO".equals(tipo)) {
+                Matcher mPct = Pattern.compile("(\\d+(?:\\.\\d+)?)\\s*%").matcher(pr.getTitulo() + " " + pr.getDetalle());
+                if (mPct.find()) {
+                    double pct = Double.parseDouble(mPct.group(1));
+                    double pDesc = Math.round(pNuevo * (1.0 - (pct / 100.0)) * 100.0) / 100.0;
+                    String descFmt = String.format(Locale.US, "%.2f", pDesc);
+                    String pvFmt = String.format(Locale.US, "%.2f", pNuevo);
+                    pr.setPrecioCombo(descFmt);
+                    pr.setDetalle("Precio especial de $" + descFmt + " (Antes $" + pvFmt + ").");
+                    huboCambio = true;
+                }
+            } else if ("COMBO".equals(tipo)) {
+                String[] cods = pr.getCodigosArray();
+                if (cods.length >= 2) {
+                    Producto p1 = buscarProductoEnCatalogo(cods[0]);
+                    Producto p2 = buscarProductoEnCatalogo(cods[1]);
+                    if (p1 != null && p2 != null) {
+                        Double v1 = parseDoubleSeguro(p1.getPrecioVenta());
+                        Double v2 = parseDoubleSeguro(p2.getPrecioVenta());
+                        if (v1 != null && v2 != null && pr.getPrecioNumerico() >= (v1 + v2)) {
+                            double nuevoCombo = Math.round((v1 + v2) * 0.85 * 100.0) / 100.0;
+                            pr.setPrecioCombo(String.format(Locale.US, "%.2f", nuevoCombo));
+                            pr.setDetalle("Llévate " + p1.getNombre() + " + " + p2.getNombre() + " en combo por $" + String.format(Locale.US, "%.2f", nuevoCombo) + ".");
+                            huboCambio = true;
+                        }
+                    }
+                }
+            }
+        }
+        return huboCambio;
     }
 
     // =========================================================================
@@ -3261,6 +3414,8 @@ public class CPrincipal {
         cargarDetalleVentaParaDevolucion(ventaSel.getFolio());
         cargarAuditoria();
         this.vista.getTProductos().refresh();
+        ServidorQR.sincronizarCatalogoMemoria();
+        sincronizarProductosJsonEnDisco();
         actualizarBadgeAlertas();
         mostrarAlerta("Devolución Procesada", "✅ Devolución #" + idDevGenerado + " registrada.\nExistencias reintegradas y comprobante PDF generado.");
     }
@@ -3386,29 +3541,147 @@ public class CPrincipal {
     }
 
     // =========================================================================
-    // GENERADOR DE SUGERENCIAS IA EN VIVO
+    // MOTOR IA DE PROMOCIONES, CONTROL DE VIGENCIA MENSUAL Y BOT AUTOMÁTICO
     // =========================================================================
 
+    private void actualizarEtiquetaEstadoBotIA() {
+        if (this.vista.getLblEstadoIA() == null) return;
+        LocalDate hoy = LocalDate.now();
+        int vigentes = 0;
+        LocalDate fechaMasCercana = null;
+        for (PromocionSugerida p : listapromociones.obtenerTodos()) {
+            if (p != null && !p.estaVencida(hoy)) {
+                vigentes++;
+                LocalDate fin = PromocionSugerida.parseFechaSegura(p.getFechaFin());
+                if (fin != null && (fechaMasCercana == null || fin.isBefore(fechaMasCercana))) {
+                    fechaMasCercana = fin;
+                }
+            }
+        }
+        if (vigentes > 0) {
+            String fTxt = (fechaMasCercana != null)
+                    ? fechaMasCercana.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+                    : "Fin de mes";
+            this.vista.getLblEstadoIA().setText("🤖 Bot IA: " + vigentes + " vigentes (hasta " + fTxt + ")");
+            this.vista.getLblEstadoIA().setStyle("-fx-background-color: #dcfce7; -fx-text-fill: #15803d; -fx-font-weight: 800; -fx-padding: 3 9; -fx-background-radius: 999;");
+        } else {
+            this.vista.getLblEstadoIA().setText("🤖 Bot IA: Listo para analizar mes");
+            this.vista.getLblEstadoIA().setStyle("-fx-background-color: #fef3c7; -fx-text-fill: #92400e; -fx-font-weight: 800; -fx-padding: 3 9; -fx-background-radius: 999;");
+        }
+    }
+
+    private void iniciarBotAutomaticoMensual() {
+        if (botPromosExecutor != null) return;
+        ultimaFechaBotRevisada = LocalDate.now();
+        botPromosExecutor = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "Bot-IA-Promos-Mensual");
+            t.setDaemon(true);
+            return t;
+        });
+        botPromosExecutor.scheduleAtFixedRate(() -> {
+            LocalDate hoy = LocalDate.now();
+            boolean cambioDiaOMes = (ultimaFechaBotRevisada == null || !hoy.equals(ultimaFechaBotRevisada));
+            boolean tieneVencidas = false;
+            for (PromocionSugerida p : listapromociones.obtenerTodos()) {
+                if (p != null && p.estaVencida(hoy)) {
+                    tieneVencidas = true;
+                    break;
+                }
+            }
+            if (cambioDiaOMes || tieneVencidas) {
+                boolean esCambioMes = (ultimaFechaBotRevisada != null && hoy.getMonthValue() != ultimaFechaBotRevisada.getMonthValue());
+                ultimaFechaBotRevisada = hoy;
+                javafx.application.Platform.runLater(() -> revisarVigenciaYAutoGenerarPromos(esCambioMes));
+            }
+        }, 15, 30, TimeUnit.MINUTES);
+    }
+
+    private void revisarVigenciaYAutoGenerarPromos(boolean porCambioDeMes) {
+        LocalDate hoy = LocalDate.now();
+        ultimaFechaBotRevisada = hoy;
+        boolean huboCambios = false;
+
+        // 1. Retirar automáticamente promociones vencidas después de su fecha_fin
+        List<PromocionSugerida> vencidas = new ArrayList<>();
+        for (PromocionSugerida p : listapromociones.obtenerTodos()) {
+            if (p != null && p.estaVencida(hoy)) {
+                vencidas.add(p);
+            }
+        }
+        if (!vencidas.isEmpty()) {
+            listapromociones.obtenerTodos().removeAll(vencidas);
+            ServicioCuentasBD.desactivarPromocionesVencidasBD(cuentaActiva.getIdCuenta(), hoy);
+            huboCambios = true;
+        }
+
+        // 2. Si NO quedan promociones vigentes (ej. terminó el mes anterior), el bot examina y genera nuevas
+        if (listapromociones.cantidad() == 0 && listaproducto.cantidad() > 0) {
+            MotorPromocionesIA.ResultadoAnalisisIA res = MotorPromocionesIA.analizarConChequeos(
+                    listaproducto.obtenerTodos(), listapromociones.obtenerTodos(), cuentaActiva.getIdCuenta(), hoy
+            );
+            for (PromocionSugerida ps : res.nuevasGeneradas) {
+                listapromociones.agregar(ps);
+                huboCambios = true;
+            }
+        }
+
+        if (huboCambios) {
+            if (this.vista.getTPromosSugeridas() != null) {
+                this.vista.getTPromosSugeridas().refresh();
+            }
+            ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
+            ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
+            sincronizarProductosJsonEnDisco();
+            recalcularTotalCarrito();
+            if (porCambioDeMes && listapromociones.cantidad() > 0) {
+                System.out.println("🤖 Bot IA Mensual: se renovaron " + listapromociones.cantidad() + " promociones para el nuevo mes.");
+            }
+        } else {
+            ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
+        }
+        actualizarEtiquetaEstadoBotIA();
+    }
+
     private void generarPromocionesConIA() {
-        List<PromocionSugerida> sugerencias = MotorPromocionesIA.analizarYGenerarPromociones(listaproducto.obtenerTodos());
-        if (sugerencias.isEmpty()) {
-            mostrarAlerta("Motor IA", "No se encontraron candidatos suficientes en el catálogo.");
+        LocalDate hoy = LocalDate.now();
+        revisarVigenciaYAutoGenerarPromos(false);
+
+        MotorPromocionesIA.ResultadoAnalisisIA res = MotorPromocionesIA.analizarConChequeos(
+                listaproducto.obtenerTodos(), listapromociones.obtenerTodos(), cuentaActiva.getIdCuenta(), hoy
+        );
+
+        if (res.nuevasGeneradas.isEmpty()) {
+            actualizarEtiquetaEstadoBotIA();
+            mostrarAlerta("Chequeo Bot IA — Sin Duplicados",
+                    "🤖 Chequeo de Vigencia, Stock y Ventas completado:\n\n" + res.resumen);
             return;
         }
+
         int agregadas = 0;
-        for (PromocionSugerida ps : sugerencias) {
-            if (listapromociones.agregar(ps)) {
+        for (PromocionSugerida ps : res.nuevasGeneradas) {
+            boolean yaExiste = false;
+            for (PromocionSugerida ex : listapromociones.obtenerTodos()) {
+                if (!ex.estaVencida(hoy) && ps.mismaFirma(ex)) {
+                    yaExiste = true;
+                    break;
+                }
+            }
+            if (!yaExiste) {
+                listapromociones.agregar(ps);
                 agregadas++;
             }
         }
+
         this.vista.getTPromosSugeridas().refresh();
         ServicioCuentasBD.sincronizarPromocionesCuentaBD(cuentaActiva.getIdCuenta(), listapromociones.obtenerTodos());
         ServidorQR.actualizarPromocionesIA(listapromociones.obtenerTodos());
         sincronizarProductosJsonEnDisco();
         recalcularTotalCarrito();
+        actualizarEtiquetaEstadoBotIA();
+
         mostrarAlerta("MotorPromocionesIA Ejecutado",
-                "🤖 Análisis de Canasta y Rotación completado.\nSe generaron " + sugerencias.size()
-                + " propuestas (" + agregadas + " nuevas agregadas a la tabla).");
+                "🤖 " + res.resumen + "\nPromociones nuevas agregadas: " + agregadas
+                + "\nVinculadas automáticamente a caja, códigos QR y página web.");
     }
 
     // =========================================================================
@@ -3447,6 +3720,7 @@ public class CPrincipal {
 
         ServicioCuentasBD.cargarProductosParaCuenta(nueva.getIdCuenta(), listaproducto);
         cargarPromocionesCuentaActiva();
+        revisarVigenciaYAutoGenerarPromos(false);
         aplicarFiltrosCatalogo();
         this.vista.getTProductos().refresh();
         if (listaproducto.cantidad() > 0) {

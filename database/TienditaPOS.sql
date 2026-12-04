@@ -918,12 +918,12 @@ INSERT INTO Tienda_Catalogo (id_cuenta, id_producto, precio_venta, stock_actual,
 SELECT 3, id_producto, precio_venta, stock_actual, estado FROM Productos;
 GO
 
--- 8. Promociones Activas
+-- 8. Promociones Activas del Mes
 INSERT INTO Promociones (id_cuenta, titulo, descripcion, tipo, descuento_porcentaje, precio_combo, fecha_inicio, fecha_fin, estado) VALUES
-(1, '¡Combo Botana + Refresco!', 'Por solo $10 pesos más llévate unas Sabritas Original 45g al comprar tu Coca Cola 600ml', 'COMBO', NULL, 29.00, '2026-01-01', '2027-12-31', 1),
-(1, '¡2x1 en Doritos Nacho!', 'Lleva 2 paquetes de Doritos Nacho 58g por el precio de 1', '2X1', 50.00, 18.00, '2026-01-01', '2027-12-31', 1),
-(1, '15% de Descuento en Despensa', '15% de descuento directo en Atún Dolores en Agua 140g', 'DESCUENTO', 15.00, 18.70, '2026-01-01', '2027-12-31', 1),
-(2, '¡2x1 en Pepsi 1L Guadalupe!', 'Llévate 2 refrescos Pepsi 1L al precio de 1 en Abarrotes La Guadalupe', '2X1', 50.00, 24.00, '2026-01-01', '2027-12-31', 1);
+(1, '¡Combo Botana + Refresco!', 'Por solo $10 pesos más llévate unas Sabritas Original 45g al comprar tu Coca Cola 600ml', 'COMBO', NULL, 29.00, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1), EOMONTH(GETDATE()), 1),
+(1, '¡2x1 en Doritos Nacho!', 'Lleva 2 paquetes de Doritos Nacho 58g por el precio de 1', '2X1', 50.00, 18.00, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1), EOMONTH(GETDATE()), 1),
+(1, '15% de Descuento en Despensa', '15% de descuento directo en Atún Dolores en Agua 140g', 'DESCUENTO', 15.00, 18.70, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1), EOMONTH(GETDATE()), 1),
+(2, '¡2x1 en Pepsi 1L Guadalupe!', 'Llévate 2 refrescos Pepsi 1L al precio de 1 en Abarrotes La Guadalupe', '2X1', 50.00, 24.00, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1), EOMONTH(GETDATE()), 1);
 GO
 
 INSERT INTO Promociones_Productos (id_promocion, id_producto)

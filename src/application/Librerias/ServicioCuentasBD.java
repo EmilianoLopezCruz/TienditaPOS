@@ -9,6 +9,7 @@ import application.modelo.PromocionSugerida;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.text.Normalizer;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -163,25 +164,60 @@ public class ServicioCuentasBD {
         }
     }
 
-    public static List<PromocionSugerida> cargarPromocionesPorCuenta(int idCuenta) {
-        List<PromocionSugerida> lista = new ArrayList<>();
+    public static int desactivarPromocionesVencidasBD(int idCuenta, LocalDate hoyRef) {
+        LocalDate hoy = (hoyRef != null) ? hoyRef : LocalDate.now();
         try (Conexion_SQLServer con = Conexion_SQLServer.conectarDefault()) {
             if (con.getConexion() != null) {
                 BaseDatos bd = new BaseDatos(con.getConexion());
+                ArrayList<String[]> cnt = bd.consultar(
+                        "Promociones", "COUNT(*)",
+                        "id_cuenta = ? AND estado = 1 AND fecha_fin < ?",
+                        idCuenta, hoy.toString()
+                );
+                int n = (!cnt.isEmpty()) ? Integer.parseInt(cnt.get(0)[0]) : 0;
+                if (n > 0) {
+                    bd.ejecutar(
+                            "UPDATE Promociones SET estado = 0 WHERE id_cuenta = ? AND estado = 1 AND fecha_fin < ?",
+                            idCuenta, hoy.toString()
+                    );
+                }
+                return n;
+            }
+        } catch (Exception ex) {
+            System.err.println("⚠️ Error desactivando promociones vencidas en cuenta " + idCuenta + ": " + ex.getMessage());
+        }
+        return 0;
+    }
+
+    public static List<PromocionSugerida> cargarPromocionesPorCuenta(int idCuenta) {
+        List<PromocionSugerida> lista = new ArrayList<>();
+        LocalDate hoy = LocalDate.now();
+        try (Conexion_SQLServer con = Conexion_SQLServer.conectarDefault()) {
+            if (con.getConexion() != null) {
+                BaseDatos bd = new BaseDatos(con.getConexion());
+                // Expirar automáticamente en BD cualquier promoción cuya fecha_fin ya venció
+                bd.ejecutar(
+                        "UPDATE Promociones SET estado = 0 WHERE id_cuenta = ? AND estado = 1 AND fecha_fin < ?",
+                        idCuenta, hoy.toString()
+                );
                 ArrayList<String[]> rows = bd.consultar(
                         "Promociones pr LEFT JOIN Promociones_Productos pp ON pr.id_promocion = pp.id_promocion "
                         + "LEFT JOIN Productos p ON pp.id_producto = p.id_producto",
                         "pr.id_promocion, pr.tipo, pr.titulo, pr.descripcion, "
                         + "ISNULL(CAST(pr.precio_combo AS VARCHAR(20)), '0.00'), "
-                        + "ISNULL(STRING_AGG(p.codigo_qr, ','), '')",
-                        "pr.id_cuenta = ? AND pr.estado = 1 "
-                        + "GROUP BY pr.id_promocion, pr.tipo, pr.titulo, pr.descripcion, pr.precio_combo "
+                        + "ISNULL(STRING_AGG(p.codigo_qr, ','), ''), "
+                        + "CONVERT(VARCHAR(10), pr.fecha_inicio, 23), "
+                        + "CONVERT(VARCHAR(10), pr.fecha_fin, 23)",
+                        "pr.id_cuenta = ? AND pr.estado = 1 AND pr.fecha_fin >= ? "
+                        + "GROUP BY pr.id_promocion, pr.tipo, pr.titulo, pr.descripcion, pr.precio_combo, pr.fecha_inicio, pr.fecha_fin "
                         + "ORDER BY pr.id_promocion",
-                        idCuenta
+                        idCuenta, hoy.toString()
                 );
                 for (String[] r : rows) {
                     String tipo = "PRECIO_ESPECIAL".equalsIgnoreCase(r[1]) ? "PRECIO ESPECIAL" : r[1];
-                    lista.add(new PromocionSugerida(tipo, r[2], r[3], r[4], "Vigente en tienda", r[5]));
+                    String fIni = (r.length > 6 && r[6] != null) ? r[6] : hoy.toString();
+                    String fFin = (r.length > 7 && r[7] != null) ? r[7] : PromocionSugerida.finDeMesActual(hoy).toString();
+                    lista.add(new PromocionSugerida(tipo, r[2], r[3], r[4], "Vigente en tienda", r[5], fIni, fFin));
                 }
             }
         } catch (Exception ex) {
@@ -192,25 +228,36 @@ public class ServicioCuentasBD {
 
     public static void sincronizarPromocionesCuentaBD(int idCuenta, List<PromocionSugerida> promos) {
         if (promos == null) return;
+        LocalDate hoy = LocalDate.now();
         try (Conexion_SQLServer con = Conexion_SQLServer.conectarDefault()) {
             if (con.getConexion() == null) return;
             BaseDatos bd = new BaseDatos(con.getConexion());
-            bd.ejecutar("DELETE FROM Promociones WHERE id_cuenta = ?", idCuenta);
+            // Preservar histórico vencido (estado = 0) y reemplazar solo las promociones activas actuales
+            bd.ejecutar("UPDATE Promociones SET estado = 0 WHERE id_cuenta = ? AND estado = 1 AND fecha_fin < ?", idCuenta, hoy.toString());
+            bd.ejecutar("DELETE FROM Promociones WHERE id_cuenta = ? AND estado = 1", idCuenta);
 
             for (PromocionSugerida pr : promos) {
+                if (pr == null || pr.estaVencida(hoy)) continue;
                 String tipoSql = normalizarTipoPromoSQL(pr.getTipo());
                 double precioNum = pr.getPrecioNumerico();
                 Double pct = ("DESCUENTO".equals(tipoSql) && precioNum <= 100 && pr.getTitulo().contains("%"))
                         ? precioNum : null;
+                LocalDate ini = PromocionSugerida.parseFechaSegura(pr.getFechaInicio());
+                LocalDate fin = PromocionSugerida.parseFechaSegura(pr.getFechaFin());
+                if (ini == null) ini = hoy;
+                if (fin == null || fin.isBefore(ini)) fin = PromocionSugerida.finDeMesActual(ini);
+
                 int idPromo = bd.insertarYObtenerId(
                         "INSERT INTO Promociones (id_cuenta, titulo, descripcion, tipo, descuento_porcentaje, precio_combo, fecha_inicio, fecha_fin, estado) "
-                        + "VALUES (?, ?, ?, ?, ?, ?, '2026-01-01', '2027-12-31', 1)",
+                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)",
                         idCuenta,
                         recortar(pr.getTitulo(), 120),
                         recortar(pr.getDetalle(), 255),
                         tipoSql,
                         pct,
-                        precioNum
+                        precioNum,
+                        ini.toString(),
+                        fin.toString()
                 );
                 if (idPromo > 0) {
                     for (String cod : pr.getCodigosArray()) {
