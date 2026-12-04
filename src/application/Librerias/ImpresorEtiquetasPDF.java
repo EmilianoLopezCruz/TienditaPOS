@@ -142,7 +142,7 @@ public class ImpresorEtiquetasPDF {
             document.open();
 
             for (Producto p : productos) {
-                Paragraph pTienda = new Paragraph("🏪 " + nombreTiendaMayusculas(), new Font(Font.HELVETICA, 9, Font.BOLD));
+                Paragraph pTienda = new Paragraph(nombreTiendaMayusculas(), new Font(Font.HELVETICA, 9, Font.BOLD));
                 pTienda.setAlignment(Element.ALIGN_CENTER);
                 document.add(pTienda);
 
@@ -212,7 +212,7 @@ public class ImpresorEtiquetasPDF {
             PdfWriter.getInstance(document, new FileOutputStream(tempPdf));
             document.open();
 
-            Paragraph pTienda = new Paragraph("🏪 " + nombreTiendaMayusculas(), new Font(Font.HELVETICA, 9, Font.BOLD));
+            Paragraph pTienda = new Paragraph(nombreTiendaMayusculas(), new Font(Font.HELVETICA, 9, Font.BOLD));
             pTienda.setAlignment(Element.ALIGN_CENTER);
             document.add(pTienda);
 

@@ -64,16 +64,16 @@
 .nav-btn {
     -fx-background-color: transparent;
     -fx-text-fill: #cbd5e1;
-    -fx-font-size: 13.5px;
+    -fx-font-size: 13px;
     -fx-font-weight: 600;
     -fx-alignment: CENTER_LEFT;
-    -fx-padding: 11 14 11 14;
+    -fx-padding: 10 12 10 12;
     -fx-background-radius: 10;
     -fx-border-radius: 10;
     -fx-border-color: transparent;
     -fx-border-width: 0 0 0 3.5;
     -fx-cursor: hand;
-    -fx-graphic-text-gap: 12;
+    -fx-graphic-text-gap: 10;
 }
 
 .nav-btn .nav-icon {

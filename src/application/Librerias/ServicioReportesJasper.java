@@ -75,9 +75,12 @@ public class ServicioReportesJasper {
 
             Label lblPag = new Label("Página 1 / " + total);
             lblPag.setStyle("-fx-font-weight: bold;");
-            Button btnAnt = new Button("◀ Anterior");
-            Button btnSig = new Button("Siguiente ▶");
-            Button btnPdf = new Button("📄 Guardar PDF");
+            Button btnAnt = new Button("< Anterior");
+            Button btnSig = new Button("Siguiente >");
+            Button btnPdf = new Button("Guardar PDF");
+            btnAnt.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+            btnSig.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
+            btnPdf.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
 
             Runnable refrescar = () -> {
                 try {

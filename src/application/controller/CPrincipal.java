@@ -120,7 +120,7 @@ public class CPrincipal {
         actualizarEtiquetasTiles();
 
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
-        this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
+        this.vista.getLblServidorInfo().setText(estadoBd + "\nQR de Clientes Activo");
         actualizarBotonCuentaTopbar();
         revisarVigenciaYAutoGenerarPromos(false);
         iniciarBotAutomaticoMensual();
@@ -129,7 +129,7 @@ public class CPrincipal {
         hiloSyncIni.start();
         ServidorQR.setOnUrlPublicaActualizada(urlPublica -> javafx.application.Platform.runLater(() -> {
             if (this.vista.getLblServidorInfo() != null) {
-                this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
+                this.vista.getLblServidorInfo().setText(estadoBd + "\nQR de Clientes Activo");
             }
             Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
             if (sel != null) {
@@ -137,7 +137,7 @@ public class CPrincipal {
             }
             if (this.vista.getLblStatusCambioRapido() != null
                     && this.vista.getLblStatusCambioRapido().getText().contains("Publicando")) {
-                this.vista.getLblStatusCambioRapido().setText("✅ ¡Cambio publicado EN LÍNEA!");
+                this.vista.getLblStatusCambioRapido().setText("Cambio publicado en línea.");
                 this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
             }
         }));
@@ -923,7 +923,7 @@ public class CPrincipal {
             this.vista.getTxtEditPrecioCompra().setText(fila.getPrecioCompra());
         }
         if (this.vista.getLblStatusCambioRapido() != null) {
-            this.vista.getLblStatusCambioRapido().setText("● Listo para modificar. Pulsa ENTER para confirmar el cambio");
+            this.vista.getLblStatusCambioRapido().setText("Listo para modificar. Pulsa ENTER para confirmar el cambio");
             this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1;");
         }
 
@@ -954,7 +954,7 @@ public class CPrincipal {
     private void actualizarVistaQR(String codigoQr, String nombre, String contenido, String precioVenta) {
         String urlQR = ServidorQR.obtenerUrlProducto(codigoQr);
         if (this.vista.getLblUrlCliente() != null) {
-            this.vista.getLblUrlCliente().setText("📲 Escanea el QR para entrar como cliente");
+            this.vista.getLblUrlCliente().setText("Escanea el QR para entrar como cliente");
         }
         WritableImage qrImg = GeneradorQR.generarCodigoQR(urlQR, 180, 180);
         this.vista.getImgCodigoQR().setImage(qrImg);
@@ -1200,7 +1200,7 @@ public class CPrincipal {
             if (totalDescuentoPromos > 0.001) {
                 this.vista.getBoxDescuentoPromo().setVisible(true);
                 this.vista.getBoxDescuentoPromo().setManaged(true);
-                this.vista.getLblAvisoPromo().setText("🎉 Promoción aplicada: -$" + df.format(totalDescuentoPromos) + " [" + sbAvisos.toString() + "]");
+                this.vista.getLblAvisoPromo().setText("Promoción aplicada: -$" + df.format(totalDescuentoPromos) + " (" + sbAvisos.toString() + ")");
             } else {
                 this.vista.getBoxDescuentoPromo().setVisible(false);
                 this.vista.getBoxDescuentoPromo().setManaged(false);
@@ -1414,14 +1414,14 @@ public class CPrincipal {
 
         mostrarAlerta(
                 "Cobro Exitoso",
-                "✅ Ticket #" + folioGenerado + " Cobrado con Éxito (" + metodo + ")\n\n"
+                "Ticket #" + folioGenerado + " cobrado con éxito (" + metodo + ")\n\n"
                         + "Subtotal: $" + df.format(subtotalBaseActual)
                         + "\nIVA (16%): $" + df.format(ivaActual)
                         + (descuentoPromoActual > 0.001 ? "\nDescuento Promos: -$" + df.format(descuentoPromoActual) : "")
                         + "\nTotal: $" + df.format(totalVentaActual)
                         + "\nRecibido: $" + df.format(montoRecibido)
                         + "\nCambio: $" + df.format(cambio)
-                        + (ticketPdf != null ? "\n\n🧾 Ticket PDF guardado en: " + ticketPdf.getName() : "")
+                        + (ticketPdf != null ? "\n\nTicket PDF guardado en: " + ticketPdf.getName() : "")
         );
 
         listacarrito.obtenerTodos().clear();
@@ -1524,7 +1524,7 @@ public class CPrincipal {
         this.vista.getTProductos().getSelectionModel().select(nuevo);
         actualizarEtiquetasTiles();
         actualizarVistaQR(qr, nombre, cont, pVentaFmt);
-        mostrarAlerta("Éxito", "✅ ¡Producto '" + nombre + "' registrado con éxito!\n\n"
+        mostrarAlerta("Éxito", "Producto '" + nombre + "' registrado con éxito.\n\n"
                 + "Código de barras: " + codigo + "\n"
                 + "Identificador QR: " + qr + "\n"
                 + "Stock ingresado: " + stockActual + " piezas\n"
@@ -1840,10 +1840,10 @@ public class CPrincipal {
         listacortes.agregar(corteHist);
 
         String resultado = (Math.abs(diferencia) < 0.005)
-                ? "¡Caja cuadrada a la perfección!"
+                ? "Caja cuadrada a la perfección."
                 : (diferencia < 0)
-                    ? "⚠️ Inconsistencia detectada: Faltan $" + df.format(Math.abs(diferencia))
-                    : "ℹ️ Inconsistencia detectada: Sobran $" + df.format(diferencia);
+                    ? "Inconsistencia detectada: Faltan $" + df.format(Math.abs(diferencia))
+                    : "Inconsistencia detectada: Sobran $" + df.format(diferencia);
 
         mostrarAlerta(
                 "Corte de Caja Cerrado",
@@ -2130,9 +2130,16 @@ public class CPrincipal {
     }
 
     private void mostrarAlerta(String titulo, String mensaje) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION, mensaje, ButtonType.OK);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(titulo);
         alert.setHeaderText(null);
+        Label lbl = new Label(mensaje != null ? mensaje : "");
+        lbl.setWrapText(true);
+        lbl.setMaxWidth(480);
+        lbl.setStyle("-fx-font-size: 13px; -fx-text-fill: #0f172a;");
+        alert.getDialogPane().setContent(lbl);
+        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        alert.getDialogPane().setMinWidth(420);
         alert.showAndWait();
     }
 
@@ -2524,7 +2531,7 @@ public class CPrincipal {
 
         // Sincronizar promociones vinculadas, carrito, memoria, disco y nube automáticamente
         if (this.vista.getLblStatusCambioRapido() != null) {
-            this.vista.getLblStatusCambioRapido().setText("✅ Guardado ($" + pVentaFmt + ") y actualizado en Página Local...");
+            this.vista.getLblStatusCambioRapido().setText("Guardado ($" + pVentaFmt + ") y actualizado en Página Local...");
             this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1; -fx-font-weight: bold;");
         }
         sincronizarTrasCambioPrecioStock(sel, pVentaFmt, true);
@@ -2856,7 +2863,7 @@ public class CPrincipal {
             if (precioModificadoUi != null && this.vista.getLblStatusCambioRapido() != null) {
                 javafx.application.Platform.runLater(() -> {
                     if (this.vista.getLblStatusCambioRapido() != null) {
-                        this.vista.getLblStatusCambioRapido().setText("✅ Página y QR actualizados ($" + precioModificadoUi + ")");
+                        this.vista.getLblStatusCambioRapido().setText("Página y QR actualizados ($" + precioModificadoUi + ")");
                         this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
                     }
                 });
@@ -2867,7 +2874,7 @@ public class CPrincipal {
                 if (precioModificadoUi != null && this.vista.getLblStatusCambioRapido() != null) {
                     javafx.application.Platform.runLater(() -> {
                         if (this.vista.getLblStatusCambioRapido() != null) {
-                            this.vista.getLblStatusCambioRapido().setText("✅ Actualizado en Página Local y EN LÍNEA ($" + precioModificadoUi + ")");
+                            this.vista.getLblStatusCambioRapido().setText("Actualizado en Página Local y EN LÍNEA ($" + precioModificadoUi + ")");
                             this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
                         }
                     });
@@ -3035,7 +3042,7 @@ public class CPrincipal {
                 alertas++;
             }
         }
-        this.vista.getBtnAlertaStockBajo().setText("⚠ " + alertas + " Alertas");
+        this.vista.getBtnAlertaStockBajo().setText(alertas + (alertas == 1 ? " Alerta" : " Alertas"));
     }
 
     private void alternarBajaLogicaProducto() {
@@ -3417,7 +3424,7 @@ public class CPrincipal {
         ServidorQR.sincronizarCatalogoMemoria();
         sincronizarProductosJsonEnDisco();
         actualizarBadgeAlertas();
-        mostrarAlerta("Devolución Procesada", "✅ Devolución #" + idDevGenerado + " registrada.\nExistencias reintegradas y comprobante PDF generado.");
+        mostrarAlerta("Devolución Procesada", "Devolución #" + idDevGenerado + " registrada.\nExistencias reintegradas y comprobante PDF generado.");
     }
 
     // =========================================================================
@@ -3491,7 +3498,7 @@ public class CPrincipal {
             File destino = ServicioReportesJasper.obtenerArchivoSalidaPdf(rep);
             if (rep.exportarPDF(con.getConexion(), destino)) {
                 if (Desktop.isDesktopSupported()) Desktop.getDesktop().open(destino);
-                mostrarAlerta("PDF Exportado", "✅ Reporte '" + rep.getTitulo() + "' exportado con éxito en:\n" + destino.getAbsolutePath());
+                mostrarAlerta("PDF Exportado", "Reporte '" + rep.getTitulo() + "' exportado con éxito en:\n" + destino.getAbsolutePath());
             }
         } catch (Exception e) {
             mostrarAlerta("Error PDF", e.getMessage());
@@ -3528,7 +3535,7 @@ public class CPrincipal {
             File carpeta = new File(System.getProperty("user.home"), "Desktop/Reportes_Sistema_de_Tienda");
             if (mostrarDialogos) {
                 if (Desktop.isDesktopSupported() && carpeta.exists()) Desktop.getDesktop().open(carpeta);
-                mostrarAlerta("Reportes Jasper Exportados", "✅ Se generaron " + generados + " de 13 PDFs en:\n" + carpeta.getAbsolutePath());
+                mostrarAlerta("Reportes Jasper Exportados", "Se generaron " + generados + " de 13 PDFs en:\n" + carpeta.getAbsolutePath());
             }
             return generados;
         } catch (Exception e) {
@@ -3562,10 +3569,10 @@ public class CPrincipal {
             String fTxt = (fechaMasCercana != null)
                     ? fechaMasCercana.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
                     : "Fin de mes";
-            this.vista.getLblEstadoIA().setText("🤖 Bot IA: " + vigentes + " vigentes (hasta " + fTxt + ")");
+            this.vista.getLblEstadoIA().setText("Bot IA: " + vigentes + " vigentes (hasta " + fTxt + ")");
             this.vista.getLblEstadoIA().setStyle("-fx-background-color: #dcfce7; -fx-text-fill: #15803d; -fx-font-weight: 800; -fx-padding: 3 9; -fx-background-radius: 999;");
         } else {
-            this.vista.getLblEstadoIA().setText("🤖 Bot IA: Listo para analizar mes");
+            this.vista.getLblEstadoIA().setText("Bot IA: Listo para analizar mes");
             this.vista.getLblEstadoIA().setStyle("-fx-background-color: #fef3c7; -fx-text-fill: #92400e; -fx-font-weight: 800; -fx-padding: 3 9; -fx-background-radius: 999;");
         }
     }
@@ -3653,7 +3660,7 @@ public class CPrincipal {
         if (res.nuevasGeneradas.isEmpty()) {
             actualizarEtiquetaEstadoBotIA();
             mostrarAlerta("Chequeo Bot IA — Sin Duplicados",
-                    "🤖 Chequeo de Vigencia, Stock y Ventas completado:\n\n" + res.resumen);
+                    "Chequeo de vigencia, stock y ventas completado:\n\n" + res.resumen);
             return;
         }
 
@@ -3680,7 +3687,7 @@ public class CPrincipal {
         actualizarEtiquetaEstadoBotIA();
 
         mostrarAlerta("MotorPromocionesIA Ejecutado",
-                "🤖 " + res.resumen + "\nPromociones nuevas agregadas: " + agregadas
+                res.resumen + "\nPromociones nuevas agregadas: " + agregadas
                 + "\nVinculadas automáticamente a caja, códigos QR y página web.");
     }
 
@@ -3737,7 +3744,7 @@ public class CPrincipal {
 
         String estadoBd = ConexionBD.isServicioDesconectado() ? "Modo Local" : "SQL Server BD";
         if (this.vista.getLblServidorInfo() != null) {
-            this.vista.getLblServidorInfo().setText("● " + estadoBd + "\n✓ QR de Clientes Activo");
+            this.vista.getLblServidorInfo().setText(estadoBd + "\nQR de Clientes Activo");
         }
         sincronizarProductosJsonEnDisco();
     }
@@ -3761,7 +3768,9 @@ public class CPrincipal {
         javafx.scene.control.PasswordField txtPass = new javafx.scene.control.PasswordField();
         txtPass.setPromptText("Contraseña (dueños: 123456 | admin: admin123)");
         Label lblMsgLogin = new Label("");
+        lblMsgLogin.setWrapText(true);
         Button btnEntrar = new Button("Iniciar Sesión en SQL Server");
+        btnEntrar.setMinWidth(Region.USE_PREF_SIZE);
         btnEntrar.getStyleClass().add("btn-primary");
 
         gpLogin.addRow(0, new Label("Usuario / Correo:"), txtUser);
@@ -3776,7 +3785,7 @@ public class CPrincipal {
                 dlg.close();
                 mostrarAlerta("Sesión Iniciada", "Bienvenido @" + cta.getUsuario() + " (" + cta.getNombreTienda() + ").\nTodos los QR generados apuntan ahora a su tienda.");
             } else {
-                lblMsgLogin.setText("❌ Credenciales incorrectas en SQL Server.");
+                lblMsgLogin.setText("Credenciales incorrectas en SQL Server.");
                 lblMsgLogin.setStyle("-fx-text-fill: #dc2626; -fx-font-weight: bold;");
             }
         });
@@ -3797,7 +3806,9 @@ public class CPrincipal {
         TextField rSlogan = new TextField();
         rSlogan.setPromptText("Precios y Promos de Tu Colonia");
         Label lblMsgReg = new Label("");
+        lblMsgReg.setWrapText(true);
         Button btnCrear = new Button("Crear Usuario y Tienda en BD");
+        btnCrear.setMinWidth(Region.USE_PREF_SIZE);
         btnCrear.getStyleClass().add("btn-success");
 
         gpReg.addRow(0, new Label("Usuario:"), rUser);
@@ -3838,13 +3849,13 @@ public class CPrincipal {
                 dlg.close();
                 File dirQrs = new File(System.getProperty("user.home"), "Desktop/QR_Sistema_de_Tienda/" + nueva.getSlugTienda());
                 mostrarAlerta("Cuenta Creada y QRs Listos",
-                        "✅ ¡Tienda '" + nueva.getNombreTienda() + "' guardada en SQL Server (en 0's)!\n"
+                        "Tienda '" + nueva.getNombreTienda() + "' guardada en SQL Server (en 0's).\n"
                         + "Modo: " + (ServidorQR.isNubeDisponible() ? "En línea + Local" : "100% Local (sin Wi-Fi)") + "\n"
                         + "Enlace de su tienda: " + ServidorQR.obtenerUrlTiendaActiva() + "\n"
                         + "Códigos QR generados: " + totalQrs + " archivos PNG ligados a esta cuenta en:\n"
                         + dirQrs.getAbsolutePath());
             } catch (Exception ex) {
-                lblMsgReg.setText("⚠️ " + ex.getMessage());
+                lblMsgReg.setText("Error: " + ex.getMessage());
                 lblMsgReg.setStyle("-fx-text-fill: #dc2626; -fx-font-weight: bold;");
             }
         });
@@ -3857,7 +3868,8 @@ public class CPrincipal {
         if (cuentaActiva.esAdmin()) {
             VBox boxAdmin = new VBox(8);
             boxAdmin.setPadding(new Insets(12));
-            Label lblTitAdmin = new Label("🛡️ Todas las cuentas y tiendas registradas en SQL Server:");
+            Label lblTitAdmin = new Label("Todas las cuentas y tiendas registradas en SQL Server:");
+            lblTitAdmin.setWrapText(true);
             lblTitAdmin.setStyle("-fx-font-weight: bold; -fx-text-fill: #4c1d95;");
             boxAdmin.getChildren().add(lblTitAdmin);
 
@@ -3865,12 +3877,13 @@ public class CPrincipal {
                 HBox fila = new HBox(10);
                 fila.setAlignment(Pos.CENTER_LEFT);
                 fila.setStyle("-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 8 10;");
-                Label info = new Label((cItem.esAdmin() ? "🛡️ " : "🏪 ") + cItem.getNombreTienda()
-                        + " (@" + cItem.getUsuario() + " · " + cItem.getRol() + ")");
-                info.setStyle("-fx-font-size: 11.5px;");
+                Label info = new Label(cItem.getNombreTienda() + " (" + cItem.getRol() + ")");
+                info.setWrapText(true);
+                info.setStyle("-fx-font-size: 12px;");
                 Region sp = new Region();
                 HBox.setHgrow(sp, Priority.ALWAYS);
                 Button btnIr = new Button("Administrar");
+                btnIr.setMinWidth(Region.USE_PREF_SIZE);
                 btnIr.getStyleClass().add("btn-secondary");
                 btnIr.setOnAction(ev -> {
                     cambiarACuentaActiva(cItem);
@@ -3882,11 +3895,11 @@ public class CPrincipal {
             javafx.scene.control.ScrollPane scAdmin = new javafx.scene.control.ScrollPane(boxAdmin);
             scAdmin.setFitToWidth(true);
             scAdmin.setPrefHeight(260);
-            tabs.getTabs().add(new javafx.scene.control.Tab("🛡️ Panel Admin (Ver Todo)", scAdmin));
+            tabs.getTabs().add(new javafx.scene.control.Tab("Panel Admin (Ver Todo)", scAdmin));
         }
 
         dlg.getDialogPane().setContent(tabs);
-        dlg.getDialogPane().setPrefWidth(560);
+        dlg.getDialogPane().setPrefWidth(600);
         dlg.showAndWait();
     }
 }

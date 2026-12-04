@@ -6,12 +6,12 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.SVGPath?>
 
-<BorderPane prefHeight="820.0" prefWidth="1300.0" stylesheets="@../application.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.controller.CVista">
+<BorderPane prefHeight="840.0" prefWidth="1360.0" stylesheets="@../application.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.controller.CVista">
    <!-- ===================================================================== -->
    <!-- SIDEBAR LATERAL OSCURA (ESTILO MODULAR POR HABITACIONES/MENÚS)        -->
    <!-- ===================================================================== -->
    <left>
-      <VBox minWidth="220.0" prefWidth="220.0" spacing="12.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+      <VBox minWidth="246.0" prefWidth="246.0" spacing="12.0" styleClass="sidebar" BorderPane.alignment="CENTER">
          <children>
             <!-- Marca -->
             <HBox alignment="CENTER_LEFT" spacing="11.0">
@@ -41,32 +41,32 @@
                         <SVGPath content="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14.6l.1-.1.9-1.7h7.4c.8 0 1.4-.4 1.7-1l3.6-6.5-1.7-1-3.6 6.5H8.5L5.3 4H2v2h2l3.6 7.6-1.4 2.5C5.9 16.5 6.4 17 7 17h12v-2H7.4c-.2 0-.3-.2-.2-.4z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnNavCatalogo" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Catálogo e Impresión QR">
+                  <Button fx:id="btnNavCatalogo" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Catálogo y QR">
                      <graphic>
                         <SVGPath content="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnNavNuevoProd" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Registrar Producto Nuevo">
+                  <Button fx:id="btnNavNuevoProd" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Producto Nuevo">
                      <graphic>
                         <SVGPath content="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnNavCategorias" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Categorías y Subcat.">
+                  <Button fx:id="btnNavCategorias" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Categorías y Subcat.">
                      <graphic>
                         <SVGPath content="M3 5h8v6H3V5zm10 0h8v6h-8V5zM3 13h8v6H3v-6zm10 0h8v6h-8v-6z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnNavDevoluciones" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Devoluciones">
+                  <Button fx:id="btnNavDevoluciones" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Devoluciones">
                      <graphic>
                         <SVGPath content="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnNavReportes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Reportes Jasper">
+                  <Button fx:id="btnNavReportes" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Reportes Jasper">
                      <graphic>
                         <SVGPath content="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnNavPromociones" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Promociones e IA">
+                  <Button fx:id="btnNavPromociones" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Promociones e IA">
                      <graphic>
                         <SVGPath content="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
@@ -77,12 +77,12 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Label>
-                  <Button fx:id="btnNavCortes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Cortes de Caja">
+                  <Button fx:id="btnNavCortes" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Cortes de Caja">
                      <graphic>
                         <SVGPath content="M3 6h18v12H3V6zm2 2v8h14V8H5zm7 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnNavMermas" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Mermas y Ajustes">
+                  <Button fx:id="btnNavMermas" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Mermas y Ajustes">
                      <graphic>
                         <SVGPath content="M12 3L2 20h20L12 3zm0 4.2L18.6 18H5.4L12 7.2zM11 10v4h2v-4h-2zm0 5.5v2h2v-2h-2z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
@@ -92,12 +92,12 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Label>
-                  <Button fx:id="btnIrAMiPagina" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Ir a Mi Página (Admin)">
+                  <Button fx:id="btnIrAMiPagina" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Ir a Mi Página (Admin)">
                      <graphic>
                         <SVGPath content="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
                   </Button>
-                  <Button fx:id="btnCuentaTienda" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-btn" text="Cuentas / Crear Tienda">
+                  <Button fx:id="btnCuentaTienda" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" styleClass="nav-btn" text="Cuentas y Tienda">
                      <graphic>
                         <SVGPath content="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" scaleX="0.78" scaleY="0.78" styleClass="nav-icon" />
                      </graphic>
@@ -111,8 +111,8 @@
             <VBox spacing="7.0" styleClass="sidebar-status-card">
                <children>
                   <Label styleClass="sidebar-status-title" text="SISTEMA DE TIENDA" />
-                  <Label fx:id="lblServidorInfo" styleClass="badge-server-sidebar" text="● Conectando..." wrapText="true" />
-                  <Label maxWidth="1.7976931348623157E308" styleClass="sidebar-meta-chip" text="FIT-UAT  •  SQL Server · MVC" />
+                  <Label fx:id="lblServidorInfo" styleClass="badge-server-sidebar" text="Conectando..." wrapText="true" />
+                  <Label maxWidth="1.7976931348623157E308" styleClass="sidebar-meta-chip" text="FIT-UAT · SQL Server · MVC" />
                </children>
             </VBox>
          </children>
@@ -131,7 +131,7 @@
                   <VBox spacing="1.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label fx:id="lblTituloVista" styleClass="topbar-title" text="Punto de Venta" />
-                        <Label fx:id="lblSubtituloVista" styleClass="topbar-subtitle" text="Venta rápida y segura por fases: 1. Escaneo ➔ 2. Dinero ➔ 3. Cambio [ENTER]" />
+                        <Label fx:id="lblSubtituloVista" styleClass="topbar-subtitle" text="Venta rápida por fases: 1. Escaneo -> 2. Dinero -> 3. Cambio [ENTER]" wrapText="true" />
                      </children>
                   </VBox>
                   <Label fx:id="lblFechaHoy" styleClass="pill-date" text="Hoy" />
@@ -173,9 +173,9 @@
                                                     <TextField fx:id="txtCantidadVenta" alignment="CENTER" style="-fx-font-size: 14px; -fx-font-weight: 800; -fx-padding: 9 6;" text="1" />
                                                  </children>
                                               </VBox>
-                                              <Button fx:id="btnAgregarCarrito" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-dark" text="+ Agregar [Enter]" />
-                                              <Button fx:id="btnQuitarCarrito" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-danger-soft" text="Quitar" />
-                                              <Button fx:id="btnLimpiarCarrito" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-secondary" text="Limpiar Ticket" />
+                                              <Button fx:id="btnAgregarCarrito" minWidth="-Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-dark" text="+ Agregar [Enter]" />
+                                              <Button fx:id="btnQuitarCarrito" minWidth="-Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-danger-soft" text="Quitar" />
+                                              <Button fx:id="btnLimpiarCarrito" minWidth="-Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-secondary" text="Limpiar Ticket" />
                                            </children>
                                         </HBox>
                                      </children>
@@ -216,7 +216,7 @@
                                               </HBox>
                                                <HBox fx:id="boxDescuentoPromo" alignment="CENTER" spacing="6.0" style="-fx-background-color: #dcfce7; -fx-border-color: #86efac; -fx-border-radius: 999; -fx-background-radius: 999; -fx-padding: 3 10; -fx-margin-top: 4;" visible="false" managed="false">
                                                   <children>
-                                                     <Label fx:id="lblAvisoPromo" text="🎉 Descuento de promociones: -$0.00" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #15803d;" />
+                                                     <Label fx:id="lblAvisoPromo" text="Descuento de promociones: -$0.00" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-text-fill: #15803d;" wrapText="true" />
                                                   </children>
                                                </HBox>
                                            </children>
@@ -229,7 +229,7 @@
                                                  <children>
                                                     <Label styleClass="field-label" text="2. DINERO RECIBIDO (MXN)" />
                                                     <Region HBox.hgrow="ALWAYS" />
-                                                    <Label style="-fx-font-size: 11px; -fx-text-fill: #10b981; -fx-font-weight: 700;" text="Presione ENTER ➔" />
+                                                    <Label style="-fx-font-size: 11px; -fx-text-fill: #10b981; -fx-font-weight: 700;" text="Presione ENTER" />
                                                  </children>
                                               </HBox>
                                               <TextField fx:id="txtMontoRecibido" promptText="Ingrese con cuánto paga..." style="-fx-font-size: 18px; -fx-font-weight: 800; -fx-alignment: center;" styleClass="input-highlight" />
@@ -276,7 +276,7 @@
                                         <Region VBox.vgrow="ALWAYS" />
 
                                         <!-- Botón de Cobro Final -->
-                                        <Button fx:id="btnCobrar" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="54.0" styleClass="btn-success" text="[ENTER] FINALIZAR COBRO Y DESPACHAR" />
+                                        <Button fx:id="btnCobrar" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="54.0" styleClass="btn-success" text="[ENTER] FINALIZAR COBRO" />
                                      </children>
                                   </VBox>
                                </children>
@@ -299,64 +299,81 @@
                             <!-- Izquierda: Inventario Completo y Buscador -->
                             <VBox spacing="12.0" HBox.hgrow="ALWAYS">
                                <children>
-                                  <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="card-panel-compact">
+                                  <VBox spacing="8.0" styleClass="card-panel-compact">
                                      <children>
-                                        <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
                                            <children>
-                                              <Label styleClass="section-title" text="Catálogo (400+ Productos) e Impresión QR" />
-                                              <Label styleClass="section-caption" text="• Filtre por categoría, subcategoría, estado o alertas de bajo stock" />
+                                              <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                                 <children>
+                                                    <Label styleClass="section-title" text="Catálogo (400+ Productos) e Impresión QR" />
+                                                    <Label styleClass="section-caption" text="Filtre por categoría, subcategoría, estado o alertas de bajo stock" />
+                                                 </children>
+                                              </VBox>
+                                              <Button fx:id="btnAlertaStockBajo" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-danger-soft" text="0 Alertas" />
                                            </children>
-                                        </VBox>
-                                        <ComboBox fx:id="cbFiltroCat" prefWidth="150.0" promptText="Categoría..." />
-                                        <ComboBox fx:id="cbFiltroSubcat" prefWidth="150.0" promptText="Subcategoría..." />
-                                        <ComboBox fx:id="cbFiltroEstado" prefWidth="105.0" promptText="Activos" />
-                                        <TextField fx:id="txtBuscarCatalogo" prefWidth="190.0" promptText="🔍 Buscar nombre o código..." style="-fx-font-size: 12.5px;" />
-                                        <Button fx:id="btnAlertaStockBajo" mnemonicParsing="false" styleClass="btn-danger-soft" text="⚠ 0 Alertas" />
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                           <children>
+                                              <ComboBox fx:id="cbFiltroCat" prefWidth="150.0" promptText="Categoría..." />
+                                              <ComboBox fx:id="cbFiltroSubcat" prefWidth="150.0" promptText="Subcategoría..." />
+                                              <ComboBox fx:id="cbFiltroEstado" prefWidth="105.0" promptText="Activos" />
+                                              <TextField fx:id="txtBuscarCatalogo" promptText="Buscar nombre o código..." style="-fx-font-size: 12.5px;" HBox.hgrow="ALWAYS" />
+                                           </children>
+                                        </HBox>
                                      </children>
-                                  </HBox>
+                                  </VBox>
 
                                    <!-- Barra de Modificacion Rapida de Precio, Existencias, Imagen y Baja Logica -->
-                                   <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="card-panel-compact" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 10px; -fx-padding: 8 12;">
+                                   <VBox spacing="8.0" styleClass="card-panel-compact" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 10px; -fx-padding: 9 12;">
                                       <children>
-                                         <StackPane style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 3;">
+                                         <HBox alignment="CENTER_LEFT" spacing="10.0">
                                             <children>
-                                               <ImageView fx:id="imgProductoCatalogo" fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true" />
-                                            </children>
-                                         </StackPane>
-                                         <VBox spacing="1.0" HBox.hgrow="ALWAYS">
-                                            <children>
-                                               <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                               <StackPane style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 8; -fx-padding: 3;">
                                                   <children>
-                                                     <Label text="⚡ EDICIÓN RÁPIDA:" style="-fx-font-weight: 900; -fx-font-size: 11px; -fx-text-fill: #0369a1;" />
-                                                     <Label fx:id="lblEditProductoNom" text="Seleccione un producto" style="-fx-font-weight: 800; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" />
+                                                     <ImageView fx:id="imgProductoCatalogo" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true" />
                                                   </children>
-                                               </HBox>
-                                               <Label fx:id="lblStatusCambioRapido" text="Edite precio/stock [ENTER], asigne imagen o aplique baja lógica" style="-fx-font-size: 10.5px; -fx-text-fill: #64748b;" />
+                                               </StackPane>
+                                               <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+                                                  <children>
+                                                     <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                                        <children>
+                                                           <Label text="EDICIÓN RÁPIDA:" style="-fx-font-weight: 900; -fx-font-size: 11px; -fx-text-fill: #0369a1;" />
+                                                           <Label fx:id="lblEditProductoNom" text="Seleccione un producto" style="-fx-font-weight: 800; -fx-font-size: 12.5px; -fx-text-fill: #0f172a;" wrapText="true" />
+                                                        </children>
+                                                     </HBox>
+                                                     <Label fx:id="lblStatusCambioRapido" text="Edite precio o stock y presione ENTER, asigne imagen o aplique baja lógica" style="-fx-font-size: 10.5px; -fx-text-fill: #64748b;" wrapText="true" />
+                                                  </children>
+                                               </VBox>
                                             </children>
-                                         </VBox>
-                                         <VBox spacing="2.0">
+                                         </HBox>
+                                         <HBox alignment="BOTTOM_LEFT" spacing="8.0">
                                             <children>
-                                               <Label text="VENTA ($)" styleClass="field-label" style="-fx-font-size: 9.5px;" />
-                                               <TextField fx:id="txtEditPrecioVenta" prefWidth="82.0" promptText="0.00" style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #15803d;" />
+                                               <VBox spacing="2.0">
+                                                  <children>
+                                                     <Label text="VENTA ($)" styleClass="field-label" style="-fx-font-size: 9.5px;" />
+                                                     <TextField fx:id="txtEditPrecioVenta" prefWidth="88.0" promptText="0.00" style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #15803d;" />
+                                                  </children>
+                                               </VBox>
+                                               <VBox spacing="2.0">
+                                                  <children>
+                                                     <Label text="STOCK" styleClass="field-label" style="-fx-font-size: 9.5px;" />
+                                                     <TextField fx:id="txtEditStock" prefWidth="72.0" promptText="0" style="-fx-font-size: 12.5px; -fx-font-weight: bold;" />
+                                                  </children>
+                                               </VBox>
+                                               <VBox spacing="2.0">
+                                                  <children>
+                                                     <Label text="COMPRA ($)" styleClass="field-label" style="-fx-font-size: 9.5px;" />
+                                                     <TextField fx:id="txtEditPrecioCompra" prefWidth="84.0" promptText="0.00" style="-fx-font-size: 12.5px;" />
+                                                  </children>
+                                               </VBox>
+                                               <Region HBox.hgrow="ALWAYS" />
+                                               <Button fx:id="btnConfirmarCambioRapido" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-primary" text="Guardar [ENTER]" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
+                                               <Button fx:id="btnCambiarImagenCat" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="Imagen" />
+                                               <Button fx:id="btnBajaLogicaProd" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-danger-soft" text="Baja / Alta" />
                                             </children>
-                                         </VBox>
-                                         <VBox spacing="2.0">
-                                            <children>
-                                               <Label text="STOCK" styleClass="field-label" style="-fx-font-size: 9.5px;" />
-                                               <TextField fx:id="txtEditStock" prefWidth="70.0" promptText="0" style="-fx-font-size: 12.5px; -fx-font-weight: bold;" />
-                                            </children>
-                                         </VBox>
-                                         <VBox spacing="2.0">
-                                            <children>
-                                               <Label text="COMPRA ($)" styleClass="field-label" style="-fx-font-size: 9.5px;" />
-                                               <TextField fx:id="txtEditPrecioCompra" prefWidth="78.0" promptText="0.00" style="-fx-font-size: 12.5px;" />
-                                            </children>
-                                         </VBox>
-                                         <Button fx:id="btnConfirmarCambioRapido" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-primary" text="💾 Guardar Cambios [ENTER]" style="-fx-font-weight: 800; -fx-font-size: 12px;" />
-                                         <Button fx:id="btnCambiarImagenCat" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-secondary" text="🖼️ Imagen" />
-                                         <Button fx:id="btnBajaLogicaProd" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-danger-soft" text="⛔ Baja / Alta" />
+                                         </HBox>
                                       </children>
-                                   </HBox>
+                                   </VBox>
 
                                    <TableView fx:id="tProductos" VBox.vgrow="ALWAYS">
                                     <columns>
@@ -377,7 +394,7 @@
                             </VBox>
 
                             <!-- Derecha: Vista Previa e Impresión Inmediata de Etiquetas QR -->
-                            <VBox minWidth="315.0" prefWidth="325.0">
+                            <VBox minWidth="320.0" prefWidth="330.0">
                                <children>
                                   <VBox spacing="12.0" styleClass="shelf-tag-card" VBox.vgrow="ALWAYS">
                                      <children>
@@ -402,14 +419,14 @@
                                                  </children>
                                               </StackPane>
 
-                                              <Label fx:id="lblUrlCliente" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="url-pill" text="📲 Escanea este QR para entrar como cliente" textAlignment="CENTER" wrapText="true" />
+                                              <Label fx:id="lblUrlCliente" alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="url-pill" text="Escanea este QR para entrar como cliente" textAlignment="CENTER" wrapText="true" />
 
                                               <Separator />
                                               <Label styleClass="field-label" text="OPCIONES DE IMPRESIÓN" />
-                                              <Button fx:id="btnImprimirEtiqueta" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="🏷️ Imprimir Etiqueta Actual" />
-                                              <Button fx:id="btnImprimirPlanilla" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-dark" text="📄 Imprimir Planilla Completa (PDF)" />
-                                              <Button fx:id="btnImprimirTicketSeleccionado" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-primary" text="🧾 Imprimir Ticket Térmico de Este Producto" />
-                                               <Button fx:id="btnImprimirTicket" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="🧾 Rollo Térmico Completo (Todos los QR)" />
+                                              <Button fx:id="btnImprimirEtiqueta" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="Imprimir Etiqueta Actual" />
+                                              <Button fx:id="btnImprimirPlanilla" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-dark" text="Planilla Completa (PDF)" />
+                                              <Button fx:id="btnImprimirTicketSeleccionado" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-primary" text="Ticket Térmico (Producto)" />
+                                               <Button fx:id="btnImprimirTicket" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="Rollo Térmico (Todos los QR)" />
                                            </children>
                                         </VBox>
                                      </children>
@@ -530,7 +547,7 @@
                                         <HBox alignment="CENTER_LEFT" spacing="8.0" GridPane.columnIndex="4">
                                            <children>
                                               <ImageView fx:id="imgProductoForm" fitHeight="52.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true" />
-                                              <Button fx:id="btnSeleccionarImagenProd" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-secondary" text="🖼️ Imagen..." HBox.hgrow="ALWAYS" />
+                                              <Button fx:id="btnSeleccionarImagenProd" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="36.0" styleClass="btn-secondary" text="Elegir Imagen..." HBox.hgrow="ALWAYS" />
                                            </children>
                                         </HBox>
                                      </children>
@@ -543,7 +560,7 @@
                                      <children>
                                         <HBox alignment="CENTER_LEFT" spacing="8.0">
                                            <children>
-                                              <Label style="-fx-font-size: 13px; -fx-font-weight: 900; -fx-text-fill: #166534;" text="2. CANTIDAD DE PIEZAS RECIBIDAS (ENFOQUE DIRECTO — PRESIONE ENTER PARA GUARDAR)" />
+                                              <Label style="-fx-font-size: 13px; -fx-font-weight: 900; -fx-text-fill: #166534;" text="2. CANTIDAD DE PIEZAS RECIBIDAS (PRESIONE ENTER PARA GUARDAR)" wrapText="true" />
                                               <Region HBox.hgrow="ALWAYS" />
                                               <Label styleClass="count-pill" text="Paso Final [Enter]" />
                                            </children>
@@ -551,10 +568,10 @@
                                         <HBox alignment="CENTER_LEFT" spacing="12.0">
                                            <children>
                                               <TextField fx:id="txtProdStockAct" alignment="CENTER_LEFT" promptText="Ingrese cantidad recibida en tienda (ej. 24) y presione ENTER para guardar..." style="-fx-font-size: 15px; -fx-font-weight: 900; -fx-padding: 10 14;" styleClass="input-highlight" HBox.hgrow="ALWAYS" />
-                                              <Button fx:id="btnGuardarProd" mnemonicParsing="false" prefHeight="44.0" prefWidth="250.0" styleClass="btn-dark" text="✅ Guardar Producto [ENTER]" />
+                                              <Button fx:id="btnGuardarProd" minWidth="-Infinity" mnemonicParsing="false" prefHeight="44.0" prefWidth="230.0" styleClass="btn-dark" text="Guardar Producto [ENTER]" />
                                            </children>
                                         </HBox>
-                                        <Label style="-fx-font-size: 11.5px; -fx-text-fill: #15803d; -fx-font-weight: 600;" text="💡 Al dar ENTER, el producto se agrega al inventario, genera su QR, se publica al portal web y el cursor vuelve al código de barras listo para el siguiente producto." />
+                                        <Label style="-fx-font-size: 11.5px; -fx-text-fill: #15803d; -fx-font-weight: 600;" text="Al dar ENTER, el producto se agrega al inventario, genera su QR, se publica en el portal web y el cursor vuelve al código de barras listo para el siguiente producto." wrapText="true" />
                                      </children>
                                   </VBox>
 
@@ -563,8 +580,8 @@
                                   <!-- Botones auxiliares -->
                                   <HBox alignment="CENTER_LEFT" spacing="10.0">
                                      <children>
-                                        <Button fx:id="btnActualizarProd" mnemonicParsing="false" prefHeight="38.0" prefWidth="180.0" styleClass="btn-secondary" text="Modificar Existente" />
-                                        <Button fx:id="btnLimpiarFormProd" mnemonicParsing="false" prefHeight="38.0" prefWidth="160.0" styleClass="btn-secondary" text="Limpiar Formulario" />
+                                        <Button fx:id="btnActualizarProd" minWidth="-Infinity" mnemonicParsing="false" prefHeight="38.0" prefWidth="185.0" styleClass="btn-secondary" text="Modificar Existente" />
+                                        <Button fx:id="btnLimpiarFormProd" minWidth="-Infinity" mnemonicParsing="false" prefHeight="38.0" prefWidth="170.0" styleClass="btn-secondary" text="Limpiar Formulario" />
                                      </children>
                                   </HBox>
                                </children>
@@ -596,9 +613,9 @@
                                   </HBox>
                                   <HBox spacing="8.0">
                                      <children>
-                                        <Button fx:id="btnGuardarCat" mnemonicParsing="false" styleClass="btn-primary" text="➕ Agregar Categoría" />
-                                        <Button fx:id="btnModificarCat" mnemonicParsing="false" styleClass="btn-secondary" text="💾 Modificar" />
-                                        <Button fx:id="btnBajaCat" mnemonicParsing="false" styleClass="btn-danger-soft" text="⛔ Baja / Alta" />
+                                        <Button fx:id="btnGuardarCat" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-primary" text="+ Agregar Categoría" />
+                                        <Button fx:id="btnModificarCat" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-secondary" text="Modificar" />
+                                        <Button fx:id="btnBajaCat" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-danger-soft" text="Baja / Alta" />
                                      </children>
                                   </HBox>
                                   <TableView fx:id="tCategorias" VBox.vgrow="ALWAYS">
@@ -625,9 +642,9 @@
                                   </HBox>
                                   <HBox spacing="8.0">
                                      <children>
-                                        <Button fx:id="btnGuardarSubcat" mnemonicParsing="false" styleClass="btn-primary" text="➕ Agregar Subcategoría" />
-                                        <Button fx:id="btnModificarSubcat" mnemonicParsing="false" styleClass="btn-secondary" text="💾 Modificar" />
-                                        <Button fx:id="btnBajaSubcat" mnemonicParsing="false" styleClass="btn-danger-soft" text="⛔ Baja / Alta" />
+                                        <Button fx:id="btnGuardarSubcat" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-primary" text="+ Agregar Subcategoría" />
+                                        <Button fx:id="btnModificarSubcat" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-secondary" text="Modificar" />
+                                        <Button fx:id="btnBajaSubcat" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-danger-soft" text="Baja / Alta" />
                                      </children>
                                   </HBox>
                                   <TableView fx:id="tSubcategorias" VBox.vgrow="ALWAYS">
@@ -662,7 +679,7 @@
                                      <children>
                                         <Label styleClass="section-title" text="1. Consultar Venta / Ticket" HBox.hgrow="ALWAYS" />
                                         <TextField fx:id="txtBuscarFolioDev" prefWidth="170.0" promptText="Buscar por folio #..." />
-                                        <Button fx:id="btnBuscarVentaDev" mnemonicParsing="false" styleClass="btn-dark" text="🔍 Buscar BD" />
+                                        <Button fx:id="btnBuscarVentaDev" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-dark" text="Buscar BD" />
                                      </children>
                                   </HBox>
                                   <TableView fx:id="tVentasDev" prefHeight="210.0">
@@ -674,7 +691,7 @@
                                         <TableColumn fx:id="tcVenEstado" prefWidth="120.0" styleClass="col-center" text="Estado" />
                                      </columns>
                                   </TableView>
-                                  <Label styleClass="field-label" text="2. ARTÍCULOS DEL TICKET SELECCIONADO (SELECCIONE PARA DEVOLUCIÓN PARCIAL O TOTAL)" />
+                                  <Label styleClass="field-label" text="2. ARTÍCULOS DEL TICKET SELECCIONADO (DEVOLUCIÓN PARCIAL O TOTAL)" wrapText="true" />
                                   <TableView fx:id="tDetalleVentaDev" VBox.vgrow="ALWAYS">
                                      <columns>
                                         <TableColumn fx:id="tcDetCod" prefWidth="105.0" text="Código" />
@@ -711,8 +728,8 @@
                                         </HBox>
                                         <HBox spacing="10.0">
                                            <children>
-                                              <Button fx:id="btnDevolucionParcial" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-primary" text="↩ Devolución Parcial (Artículo)" HBox.hgrow="ALWAYS" />
-                                              <Button fx:id="btnDevolucionTotal" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-danger" text="↩ Devolución Total Ticket" HBox.hgrow="ALWAYS" />
+                                              <Button fx:id="btnDevolucionParcial" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-primary" text="Devolución Parcial" HBox.hgrow="ALWAYS" />
+                                              <Button fx:id="btnDevolucionTotal" maxWidth="1.7976931348623157E308" minWidth="-Infinity" mnemonicParsing="false" prefHeight="38.0" styleClass="btn-danger" text="Devolución Total" HBox.hgrow="ALWAYS" />
                                            </children>
                                         </HBox>
                                      </children>
@@ -759,7 +776,7 @@
                                   </HBox>
                                   <HBox alignment="BOTTOM_LEFT" spacing="10.0">
                                      <children>
-                                        <VBox prefWidth="280.0" spacing="3.0">
+                                        <VBox minWidth="240.0" spacing="3.0" HBox.hgrow="ALWAYS">
                                            <children>
                                               <Label styleClass="field-label" text="REPORTE A GENERAR" />
                                               <ComboBox fx:id="cbReporteJasper" maxWidth="1.7976931348623157E308" />
@@ -789,10 +806,14 @@
                                               <ComboBox fx:id="cbSubcatReporte" maxWidth="1.7976931348623157E308" promptText="Todas" />
                                            </children>
                                         </VBox>
-                                        <Button fx:id="btnGenerarPreviewRep" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="🔍 Vista Previa" />
-                                        <Button fx:id="btnExportarPdfRep" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-dark" text="📄 Exportar PDF" />
-                                        <Button fx:id="btnAbrirVisorJasper" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-secondary" text="🖨️ Visor" />
-                                        <Button fx:id="btnExportarTodosPdfRep" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-dark" text="📚 Exportar 13 PDFs" />
+                                     </children>
+                                  </HBox>
+                                  <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                     <children>
+                                        <Button fx:id="btnGenerarPreviewRep" minWidth="-Infinity" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-primary" text="Vista Previa" />
+                                        <Button fx:id="btnExportarPdfRep" minWidth="-Infinity" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-dark" text="Exportar PDF" />
+                                        <Button fx:id="btnAbrirVisorJasper" minWidth="-Infinity" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-secondary" text="Abrir Visor" />
+                                        <Button fx:id="btnExportarTodosPdfRep" minWidth="-Infinity" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-dark" text="Exportar 13 PDFs" />
                                      </children>
                                   </HBox>
                                </children>
@@ -804,9 +825,9 @@
                                   <HBox alignment="CENTER_LEFT" spacing="10.0">
                                      <children>
                                         <Label styleClass="section-title" text="Vista Previa del Documento" HBox.hgrow="ALWAYS" />
-                                        <Button fx:id="btnPagAntRep" mnemonicParsing="false" styleClass="btn-secondary" text="◀ Anterior" />
-                                        <Label fx:id="lblPagRep" style="-fx-font-weight: 800; -fx-text-fill: #334155;" text="Página 0 / 0" />
-                                        <Button fx:id="btnPagSigRep" mnemonicParsing="false" styleClass="btn-secondary" text="Siguiente ▶" />
+                                        <Button fx:id="btnPagAntRep" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-secondary" text="Anterior" />
+                                        <Label fx:id="lblPagRep" minWidth="-Infinity" style="-fx-font-weight: 800; -fx-text-fill: #334155;" text="Página 0 / 0" />
+                                        <Button fx:id="btnPagSigRep" minWidth="-Infinity" mnemonicParsing="false" styleClass="btn-secondary" text="Siguiente" />
                                      </children>
                                   </HBox>
                                   <ScrollPane fitToWidth="true" style="-fx-background: #e2e8f0;" VBox.vgrow="ALWAYS">
@@ -842,14 +863,14 @@
                                         <HBox alignment="CENTER_LEFT" spacing="8.0">
                                            <children>
                                               <Label styleClass="section-title" text="Promociones Vigentes del Mes e IA" />
-                                              <Label fx:id="lblEstadoIA" styleClass="badge-disp" text="● Ofertas Activas" />
+                                              <Label fx:id="lblEstadoIA" minWidth="-Infinity" styleClass="badge-disp" text="Bot IA: Ofertas Activas" />
                                            </children>
                                         </HBox>
-                                        <Label styleClass="section-caption" text="Combos, 2x1, descuentos y sugerencias automáticas del motor MotorPromocionesIA." />
+                                        <Label styleClass="section-caption" text="Combos, 2x1, descuentos y sugerencias automáticas del motor MotorPromocionesIA." wrapText="true" />
                                      </children>
                                   </VBox>
-                                  <Button fx:id="btnGenerarIA" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-primary" text="🤖 Generar Sugerencias IA" />
-                                  <Button fx:id="btnAplicarPromosIA" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-success" text="✅ Publicar al Portal Móvil y QR" />
+                                  <Button fx:id="btnGenerarIA" minWidth="-Infinity" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-primary" text="Generar Sugerencias IA" />
+                                  <Button fx:id="btnAplicarPromosIA" minWidth="-Infinity" mnemonicParsing="false" prefHeight="40.0" styleClass="btn-success" text="Publicar en Portal y QR" />
                                </children>
                             </HBox>
 
@@ -858,8 +879,8 @@
                                 <children>
                                    <HBox alignment="CENTER_LEFT" spacing="8.0">
                                       <children>
-                                         <Label text="✨ CREAR O MODIFICAR PROMOCIÓN A TU GUSTO" style="-fx-font-weight: 900; -fx-font-size: 12.5px; -fx-text-fill: #ea580c;" />
-                                         <Label text="• Combos por +$X pesos, 2x1, 3x2 o descuentos directos. Selecciona una promo de la tabla para editarla." styleClass="section-caption" />
+                                         <Label text="CREAR O MODIFICAR PROMOCIÓN A TU GUSTO" style="-fx-font-weight: 900; -fx-font-size: 12.5px; -fx-text-fill: #ea580c;" />
+                                         <Label text="Combos por +$X pesos, 2x1, 3x2 o descuentos directos. Selecciona una promo de la tabla para editarla." styleClass="section-caption" wrapText="true" />
                                       </children>
                                    </HBox>
 
@@ -938,10 +959,10 @@
                                    <!-- Fila 4: Botones de Gestión de Promoción -->
                                    <HBox alignment="CENTER_RIGHT" spacing="10.0">
                                       <children>
-                                         <Button fx:id="btnLimpiarPromo" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="🧹 Nueva Promoción" />
-                                         <Button fx:id="btnEliminarPromo" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-danger" text="🗑️ Eliminar Seleccionada" />
-                                         <Button fx:id="btnModificarPromo" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="💾 Actualizar Promoción" />
-                                         <Button fx:id="btnCrearPromo" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-primary" text="➕ Guardar Nueva Promoción" />
+                                         <Button fx:id="btnLimpiarPromo" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="Nueva Promoción" />
+                                         <Button fx:id="btnEliminarPromo" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-danger" text="Eliminar Seleccionada" />
+                                         <Button fx:id="btnModificarPromo" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-secondary" text="Actualizar Promoción" />
+                                         <Button fx:id="btnCrearPromo" minWidth="-Infinity" mnemonicParsing="false" prefHeight="35.0" styleClass="btn-primary" text="+ Guardar Promoción" />
                                       </children>
                                    </HBox>
                                 </children>
@@ -1044,7 +1065,7 @@
                                      </children>
                                   </VBox>
                                   <Region HBox.hgrow="ALWAYS" />
-                                  <Button fx:id="btnCerrarTurno" mnemonicParsing="false" prefHeight="46.0" styleClass="btn-danger" text="Cerrar Caja y Guardar Corte" />
+                                  <Button fx:id="btnCerrarTurno" minWidth="-Infinity" mnemonicParsing="false" prefHeight="46.0" styleClass="btn-danger" text="Cerrar Caja y Guardar Corte" />
                                 </children>
                             </HBox>
 
@@ -1121,7 +1142,7 @@
                                               <TextField fx:id="txtAuditoriaMotivo" promptText="Ej. Producto caducado, empaque roto, resurtido..." />
                                            </children>
                                         </VBox>
-                                        <Button fx:id="btnRegistrarMovimiento" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-danger" text="Aplicar Ajuste" />
+                                        <Button fx:id="btnRegistrarMovimiento" minWidth="-Infinity" mnemonicParsing="false" prefHeight="37.0" styleClass="btn-danger" text="Aplicar Ajuste" />
                                      </children>
                                   </HBox>
                                </children>
