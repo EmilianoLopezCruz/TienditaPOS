@@ -1,5 +1,5 @@
 {
-  "version": 1796401733843,
+  "version": 1796403499430,
   "cuentas": [
     {
       "id": 1,
@@ -110,7 +110,7 @@
           "categoria": "REFRESCOS Y GASEOSAS",
           "contenido": "600 ml",
           "precio": 19.00,
-          "stock": 28,
+          "stock": 27,
           "disponible": true,
           "promo": "COMBO",
           "imagen": "img/coca_600ml.jpg"
@@ -1238,7 +1238,7 @@
           "categoria": "GALLETAS",
           "contenido": "76 g",
           "precio": 20.00,
-          "stock": 16,
+          "stock": 14,
           "disponible": true,
           "promo": null,
           "imagen": "img/chokis.jpg"

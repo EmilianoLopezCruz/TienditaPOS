@@ -88,6 +88,8 @@ public class TunelEnLinea {
                         exe.getAbsolutePath(),
                         "tunnel",
                         "--no-autoupdate",
+                        "--protocol",
+                        "http2",
                         "--url",
                         "http://127.0.0.1:" + puertoLocal
                 );

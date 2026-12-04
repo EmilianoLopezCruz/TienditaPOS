@@ -243,25 +243,29 @@ pub fn generar_o_leer_json_cacheado(shared: &SharedWeb) -> String {
                 let promo_opt = promos_vig.iter().find(|pr| {
                     pr.codigos_lista().iter().any(|c| c.eq_ignore_ascii_case(&p.codigo_qr))
                 });
-                let (ptitulo, pdet, ptipo) = match promo_opt {
-                    Some(pr) => (pr.titulo.as_str(), pr.descripcion.as_str(), pr.tipo.as_str()),
-                    None => ("Sin promociones vigentes", "Precio regular", "NINGUNA"),
+                let promo_val = promo_opt
+                    .map(|pr| serde_json::Value::String(pr.tipo.clone()))
+                    .unwrap_or(serde_json::Value::Null);
+                let img_ruta = if p.imagen.trim().is_empty() {
+                    "img/placeholder.svg".to_string()
+                } else if p.imagen.contains('/') {
+                    p.imagen.clone()
+                } else {
+                    format!("img/{}", p.imagen.trim())
                 };
                 serde_json::json!({
-                    "codigo": p.codigo_qr,
-                    "barras": p.codigo_barras,
+                    "codigoQr": p.codigo_qr,
+                    "codigoBarras": p.codigo_barras,
                     "nombre": p.nombre,
-                    "categoria": p.categoria,
+                    "categoria": p.categoria.to_uppercase(),
                     "subcategoria": p.subcategoria,
                     "contenido": p.contenido_neto,
                     "descripcion": p.descripcion,
-                    "precio": format!("{:.2}", p.precio_venta),
+                    "precio": (p.precio_venta * 100.0).round() / 100.0,
                     "stock": p.stock_actual,
                     "disponible": p.disponible(),
-                    "imagen": p.imagen,
-                    "promo": ptitulo,
-                    "promoDetalle": pdet,
-                    "promoTipo": ptipo
+                    "imagen": img_ruta,
+                    "promo": promo_val
                 })
             })
             .collect();
@@ -269,14 +273,25 @@ pub fn generar_o_leer_json_cacheado(shared: &SharedWeb) -> String {
         let promos_arr: Vec<serde_json::Value> = promos_vig
             .iter()
             .map(|pr| {
+                let badge = if pr.tipo.eq_ignore_ascii_case("2X1") || pr.tipo.eq_ignore_ascii_case("3X2") {
+                    "badge-2x1"
+                } else if pr.tipo.eq_ignore_ascii_case("DESCUENTO") || pr.tipo.eq_ignore_ascii_case("PRECIO ESPECIAL") {
+                    "badge-desc"
+                } else {
+                    "badge-combo"
+                };
                 serde_json::json!({
                     "tipo": pr.tipo,
                     "titulo": pr.titulo,
-                    "descripcion": pr.descripcion,
-                    "productos": pr.productos_qr,
+                    "detalle": pr.descripcion,
                     "precioCombo": pr.precio_combo,
-                    "inicio": pr.fecha_inicio,
-                    "fin": pr.fecha_fin
+                    "ahorro": pr.descripcion,
+                    "justificacion": pr.descripcion,
+                    "fechaInicio": pr.fecha_inicio,
+                    "fechaFin": pr.fecha_fin,
+                    "vigencia": format!("{} al {}", pr.fecha_inicio, pr.fecha_fin),
+                    "productosAfectados": pr.codigos_lista(),
+                    "badgeClass": badge
                 })
             })
             .collect();
@@ -284,10 +299,12 @@ pub fn generar_o_leer_json_cacheado(shared: &SharedWeb) -> String {
         tiendas_map.insert(
             cta.slug_tienda.clone(),
             serde_json::json!({
+                "idCuenta": cta.id_cuenta,
                 "nombre": cta.nombre_tienda,
                 "slug": cta.slug_tienda,
                 "slogan": cta.slogan,
-                "colorTema": cta.color_tema,
+                "direccion": "Tu tiendita de confianza",
+                "color": cta.color_tema,
                 "productos": prods_arr,
                 "promociones": promos_arr
             }),

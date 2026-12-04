@@ -45,7 +45,7 @@ def generar_casos_uso():
         (7, 3.6, "UC-05 Generar 13 Reportes JasperReports PDF"),
         (7, 2.7, "UC-06 Ejecutar Motor de Promociones IA"),
         (7, 1.8, "UC-07 Realizar Corte y Arqueo de Caja"),
-        (7, 0.95, "UC-08 Consultar Precios QR y Lista Virtual"),
+        (7, 0.95, "UC-08 Consultar Precios QR En Línea (4G/5G y Wi-Fi)"),
     ]
     for cx, cy, lbl in casos:
         el = mpatches.Ellipse((cx, cy), 5.6, 0.62, facecolor="#ffffff", edgecolor="#0284c7", linewidth=1.4)
@@ -133,11 +133,10 @@ def generar_clases():
         "# construirURL()"
     ], header_bg="#9a3412")
 
-    draw_box(ax, 5.2, 4.3, 5.0, 2.2, "Entidades del Modelo (SQL Server)", [
-        "• Categoria (id, nombre, estado)",
-        "• Subcategoria (id, idCategoria, nombre, estado)",
-        "• Producto (id, cb, qr, precioCompra/Venta, stock, imagen)",
-        "• Venta / DetalleVenta (folio, subtotal, iva, descuento, total)",
+    draw_box(ax, 5.2, 4.3, 5.0, 2.2, "Entidades del Modelo (13 Tablas + 13 Vistas)", [
+        "• Categoria / Subcategoria / Producto / CuentaTienda",
+        "• PromocionSugerida (vigencia mensual + vínculo web)",
+        "• Venta / DetalleVenta (folio, subtotal, iva, total)",
         "• Devolucion / CorteCaja / MovimientoInventario"
     ], header_bg="#0369a1")
 
@@ -158,11 +157,11 @@ def generar_clases():
         w_b = 2.6 if "Ejecutivo" in rnom else 1.55
         draw_box(ax, rx, ry, w_b, 0.8, rnom, None, header_bg="#5b21b6", fs=7.5)
 
-    draw_box(ax, 5.2, 1.4, 4.6, 1.7, "MotorPromocionesIA & Generadores PDF", [
-        "+ MotorPromocionesIA.analizarYGenerarPromociones()",
-        "+ GeneradorTicketsPDF.generarTicketVenta(...)",
-        "+ GeneradorTicketsPDF.generarComprobanteDevolucion(...)",
-        "+ GeneradorQR / ImpresorEtiquetasPDF / ServidorQR"
+    draw_box(ax, 5.2, 1.4, 4.6, 1.7, "IA Mensual, Túnel En Línea y PDF", [
+        "+ MotorPromocionesIA.analizarConChequeos()",
+        "+ TunelEnLinea (Cloudflare + Respaldo SSE)",
+        "+ ServicioCuentasBD (Vistas SQL sin JOINs)",
+        "+ GeneradorQR / TicketsPDF / ServidorQR"
     ], header_bg="#047857")
 
     draw_arrow(ax, 3.6, 8.3, 4.3, 8.3, label="carga")

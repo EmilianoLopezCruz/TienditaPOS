@@ -143,6 +143,10 @@ pub struct AppEstado {
     pub reg_pass: String,
     pub reg_tienda: String,
     pub reg_slogan: String,
+
+    // Control de cambios para canal en tiempo real ntfy.sh
+    pub prev_relay_productos: HashMap<String, (i64, i32, bool, String)>,
+    pub prev_relay_promos_firma: String,
 }
 
 impl AppEstado {
@@ -221,8 +225,10 @@ impl AppEstado {
 
         if !solo_exportar {
             let puerto = crate::librerias::servidor_web::iniciar_servidor_axum(rt.handle(), Arc::clone(&shared_web));
+            let json_ini = generar_o_leer_json_cacheado(&shared_web);
+            let dir_web = resolver_dir_web();
             let web_clone = Arc::clone(&shared_web);
-            tunel.iniciar_async(puerto, move |url| {
+            tunel.iniciar_async(puerto, dir_web, json_ini, move |url| {
                 if let Ok(mut st) = web_clone.write() {
                     st.url_publica = url;
                 }
@@ -312,6 +318,8 @@ impl AppEstado {
             reg_pass: String::new(),
             reg_tienda: String::new(),
             reg_slogan: String::new(),
+            prev_relay_productos: HashMap::new(),
+            prev_relay_promos_firma: String::new(),
         };
 
         if !app.productos.is_empty() {
@@ -349,14 +357,124 @@ impl AppEstado {
         )
     }
 
-    pub fn sincronizar_web_y_json(&self) {
+    pub fn abrir_enlace_en_linea_async(&self, codigo_qr: Option<String>, modo_admin: bool) {
+        let tunel_ref = Arc::clone(&self.tunel);
+        let slug = self.cuenta_activa.slug_tienda.clone();
+        let puerto = self.shared_web.read().map(|g| g.puerto).unwrap_or(8080);
+        std::thread::spawn(move || {
+            let url_pub = tunel_ref.esperar_url(std::time::Duration::from_secs(15));
+            let base = if !url_pub.is_empty() {
+                url_pub
+            } else {
+                format!("http://127.0.0.1:{}", puerto)
+            };
+            let mut full = format!("{}/?tienda={}", base.trim_end_matches('/'), urlencoding::encode(&slug));
+            if let Some(cod) = codigo_qr.as_deref().map(str::trim).filter(|s| !s.is_empty()) {
+                full.push_str("&codigo=");
+                full.push_str(&urlencoding::encode(cod));
+            }
+            if modo_admin {
+                full.push_str("&admin=1");
+            }
+            abrir_url(&full);
+        });
+    }
+
+    pub fn sincronizar_web_y_json(&mut self) {
+        let ver = ahora_ms();
         if let Ok(mut st) = self.shared_web.write() {
             st.cuenta = self.cuenta_activa.clone();
             st.productos = self.productos.clone();
             st.promociones = self.promociones.clone();
-            st.version = ahora_ms();
+            st.version = ver;
         }
         let _ = generar_o_leer_json_cacheado(&self.shared_web);
+
+        let hoy = Local::now().date_naive();
+        let promos_vig: Vec<&PromocionSugerida> = self
+            .promociones
+            .iter()
+            .filter(|pr| !pr.esta_vencida(hoy))
+            .collect();
+
+        let mut cambios_p = Vec::new();
+        let mut nuevo_mapa = HashMap::with_capacity(self.productos.len());
+        let es_inicial = self.prev_relay_productos.is_empty();
+
+        for p in &self.productos {
+            let p_cent = (p.precio_venta * 100.0).round() as i64;
+            let disp = p.disponible();
+            let promo_t = promos_vig
+                .iter()
+                .find(|pr| pr.codigos_lista().iter().any(|c| c.eq_ignore_ascii_case(&p.codigo_qr)))
+                .map(|pr| pr.tipo.clone())
+                .unwrap_or_default();
+            let cur = (p_cent, p.stock_actual, disp, promo_t.clone());
+
+            if !es_inicial {
+                if let Some(old) = self.prev_relay_productos.get(&p.codigo_qr) {
+                    if *old != cur {
+                        let pm_val = if promo_t.is_empty() {
+                            serde_json::Value::Null
+                        } else {
+                            serde_json::Value::String(promo_t)
+                        };
+                        cambios_p.push(serde_json::json!({
+                            "c": p.codigo_qr,
+                            "pr": (p.precio_venta * 100.0).round() / 100.0,
+                            "s": p.stock_actual,
+                            "d": disp,
+                            "pm": pm_val
+                        }));
+                    }
+                }
+            }
+            nuevo_mapa.insert(p.codigo_qr.clone(), cur);
+        }
+        self.prev_relay_productos = nuevo_mapa;
+
+        let promos_arr: Vec<serde_json::Value> = promos_vig
+            .iter()
+            .map(|pr| {
+                let badge = if pr.tipo.eq_ignore_ascii_case("2X1") || pr.tipo.eq_ignore_ascii_case("3X2") {
+                    "badge-2x1"
+                } else if pr.tipo.eq_ignore_ascii_case("DESCUENTO") || pr.tipo.eq_ignore_ascii_case("PRECIO ESPECIAL") {
+                    "badge-desc"
+                } else {
+                    "badge-combo"
+                };
+                serde_json::json!({
+                    "tipo": pr.tipo,
+                    "titulo": pr.titulo,
+                    "detalle": pr.descripcion,
+                    "precioCombo": pr.precio_combo,
+                    "ahorro": pr.descripcion,
+                    "justificacion": pr.descripcion,
+                    "fechaInicio": pr.fecha_inicio,
+                    "fechaFin": pr.fecha_fin,
+                    "vigencia": format!("{} al {}", pr.fecha_inicio, pr.fecha_fin),
+                    "productosAfectados": pr.codigos_lista(),
+                    "badgeClass": badge
+                })
+            })
+            .collect();
+        let promos_firma = serde_json::to_string(&promos_arr).unwrap_or_default();
+        let cambio_promos = !es_inicial && promos_firma != self.prev_relay_promos_firma;
+        self.prev_relay_promos_firma = promos_firma;
+
+        if self.tunel.es_modo_relay_activo() && (!cambios_p.is_empty() || cambio_promos) {
+            let mut body = serde_json::json!({
+                "v": ver,
+                "slug": self.cuenta_activa.slug_tienda
+            });
+            if !cambios_p.is_empty() {
+                body["p"] = serde_json::Value::Array(cambios_p);
+            }
+            if cambio_promos {
+                body["promos"] = serde_json::Value::Array(promos_arr);
+            }
+            self.tunel.publicar_delta_relay_async(body.to_string());
+        }
     }
 
     pub fn seleccionar_producto(&mut self, idx: usize) {

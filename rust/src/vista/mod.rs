@@ -1,6 +1,6 @@
 use eframe::egui::{self, Color32, Rounding, RichText, Stroke, Vec2};
 
-use crate::controlador::{abrir_archivo, abrir_url, AppEstado, VistaTab};
+use crate::controlador::{abrir_archivo, AppEstado, VistaTab};
 use crate::librerias::qr_pdf;
 use crate::modelo::{bd, fecha_hoy_corta};
 
@@ -122,7 +122,7 @@ impl TienditaAppRust {
             .clicked()
         {
             self.estado.sincronizar_web_y_json();
-            abrir_url(&self.estado.url_admin_tienda());
+            self.estado.abrir_enlace_en_linea_async(None, true);
         }
         ui.add_space(4.0);
         if ui
@@ -414,7 +414,17 @@ impl TienditaAppRust {
 
                     ui.horizontal(|ui| {
                         if let Some(tex) = &self.estado.qr_textura {
-                            ui.image((tex.id(), Vec2::splat(160.0)));
+                            let img_resp = ui.add(
+                                egui::Image::new((tex.id(), Vec2::splat(160.0)))
+                                    .sense(egui::Sense::click()),
+                            );
+                            if img_resp.hovered() {
+                                ctx.set_cursor_icon(egui::CursorIcon::PointingHand);
+                            }
+                            if img_resp.clicked() {
+                                self.estado
+                                    .abrir_enlace_en_linea_async(Some(prod.codigo_qr.clone()), false);
+                            }
                         }
                         ui.vertical(|ui| {
                             ui.label(RichText::new(format!("${:.2}", prod.precio_venta)).size(28.0).strong().color(EMERALD_DARK));
@@ -437,7 +447,19 @@ impl TienditaAppRust {
                     });
 
                     ui.add_space(6.0);
-                    ui.label(RichText::new(&url_qr).size(11.0).color(MUTED_TEXT));
+                    let es_https = url_qr.starts_with("https://");
+                    let url_texto = if es_https {
+                        format!("En linea (clic o escanea): {}", url_qr)
+                    } else {
+                        "Conectando enlace publico en linea...".to_string()
+                    };
+                    if ui
+                        .add(egui::Link::new(RichText::new(url_texto).size(11.5).color(if es_https { EMERALD_DARK } else { MUTED_TEXT })))
+                        .clicked()
+                    {
+                        self.estado
+                            .abrir_enlace_en_linea_async(Some(prod.codigo_qr.clone()), false);
+                    }
                     ui.add_space(6.0);
                     ui.horizontal(|ui| {
                         if ui.button("Etiqueta PDF").clicked() {
@@ -455,7 +477,8 @@ impl TienditaAppRust {
                             }
                         }
                         if ui.button("Abrir Web Cliente").clicked() {
-                            abrir_url(&url_qr);
+                            self.estado
+                                .abrir_enlace_en_linea_async(Some(prod.codigo_qr.clone()), false);
                         }
                         if ui.button("Generar Lote PNG").clicked() {
                             let n = qr_pdf::generar_lote_qr_cuenta(
