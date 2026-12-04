@@ -87,12 +87,111 @@ public class ServidorQR {
             catalogoSnapshot = Collections.emptyList();
             return;
         }
+        List<String[]> previoSnapshot = catalogoSnapshot;
         List<String[]> nuevoSnapshot = new ArrayList<>();
+        java.util.Map<String, String> stocksActuales = new java.util.HashMap<>();
         for (Producto p : ref.obtenerTodos()) {
             nuevoSnapshot.add(convertirProductoAFilaQR(p));
+            stocksActuales.put(p.getCodigoQr(), p.getStockActual());
         }
         catalogoSnapshot = Collections.unmodifiableList(nuevoSnapshot);
         versionCatalogo = System.currentTimeMillis();
+
+        if (!previoSnapshot.isEmpty() && TunelEnLinea.esModoRelayActivo()) {
+            publicarCambiosRelaySiAplica(previoSnapshot, nuevoSnapshot, stocksActuales);
+        }
+    }
+
+    private static java.util.Map<String, String> prevStocksRelay = new java.util.HashMap<>();
+    private static String prevPromosFirmaRelay = "";
+
+    private static void publicarCambiosRelaySiAplica(
+            List<String[]> previo, List<String[]> nuevo, java.util.Map<String, String> stocks) {
+        java.util.Map<String, String[]> mapaPrev = new java.util.HashMap<>();
+        for (String[] f : previo) {
+            mapaPrev.put(f[0], f);
+        }
+
+        StringBuilder pJson = new StringBuilder("[");
+        int cambios = 0;
+        for (String[] f : nuevo) {
+            String[] old = mapaPrev.get(f[0]);
+            String stk = stocks.getOrDefault(f[0], "0");
+            String oldStk = prevStocksRelay.getOrDefault(f[0], stk);
+            boolean dif = (old == null)
+                    || !f[6].equals(old[6])
+                    || !f[7].equals(old[7])
+                    || !f[8].equals(old[8])
+                    || !f[9].equals(old[9])
+                    || !stk.equals(oldStk);
+            if (dif) {
+                if (cambios > 0) pJson.append(",");
+                boolean disp = "DISPONIBLE".equalsIgnoreCase(f[7]) && !"0".equals(stk.trim());
+                double pVal = 0.0;
+                try { pVal = Double.parseDouble(f[6]); } catch (Exception ignored) {}
+                String promoTipoJson = ("NINGUNA".equalsIgnoreCase(f[10]) || f[10].isEmpty())
+                        ? "null"
+                        : "\"" + escaparJson(f[10]) + "\"";
+                pJson.append("{\"c\":\"").append(escaparJson(f[0])).append("\",")
+                        .append("\"pr\":").append(String.format(Locale.US, "%.2f", pVal)).append(",")
+                        .append("\"s\":").append(parseIntSeguro(stk)).append(",")
+                        .append("\"d\":").append(disp).append(",")
+                        .append("\"pm\":").append(promoTipoJson).append("}");
+                cambios++;
+            }
+        }
+        pJson.append("]");
+        prevStocksRelay = new java.util.HashMap<>(stocks);
+
+        List<PromocionSugerida> promosVig = obtenerPromocionesVigentes();
+        StringBuilder prJson = new StringBuilder("[");
+        for (int i = 0; i < promosVig.size(); i++) {
+            PromocionSugerida pr = promosVig.get(i);
+            if (i > 0) prJson.append(",");
+            String badge = "badge-combo";
+            if ("2X1".equalsIgnoreCase(pr.getTipo()) || "3X2".equalsIgnoreCase(pr.getTipo())) badge = "badge-2x1";
+            else if ("DESCUENTO".equalsIgnoreCase(pr.getTipo()) || "PRECIO ESPECIAL".equalsIgnoreCase(pr.getTipo())) badge = "badge-desc";
+            String[] codigos = pr.getCodigosArray();
+            StringBuilder arrCod = new StringBuilder("[");
+            for (int k = 0; k < codigos.length; k++) {
+                arrCod.append("\"").append(escaparJson(codigos[k])).append("\"");
+                if (k < codigos.length - 1) arrCod.append(",");
+            }
+            arrCod.append("]");
+            prJson.append("{\"tipo\":\"").append(escaparJson(pr.getTipo())).append("\",")
+                    .append("\"titulo\":\"").append(escaparJson(pr.getTitulo())).append("\",")
+                    .append("\"detalle\":\"").append(escaparJson(pr.getDetalle())).append("\",")
+                    .append("\"precioCombo\":\"").append(escaparJson(pr.getPrecioCombo())).append("\",")
+                    .append("\"ahorro\":\"").append(escaparJson(pr.getJustificacion())).append("\",")
+                    .append("\"justificacion\":\"").append(escaparJson(pr.getJustificacion())).append("\",")
+                    .append("\"fechaInicio\":\"").append(escaparJson(pr.getFechaInicio())).append("\",")
+                    .append("\"fechaFin\":\"").append(escaparJson(pr.getFechaFin())).append("\",")
+                    .append("\"vigencia\":\"").append(escaparJson(pr.getVigenciaTexto())).append("\",")
+                    .append("\"productosAfectados\":").append(arrCod).append(",")
+                    .append("\"badgeClass\":\"").append(badge).append("\"}");
+        }
+        prJson.append("]");
+        String firmaPromos = prJson.toString();
+        boolean cambioPromos = !firmaPromos.equals(prevPromosFirmaRelay);
+        prevPromosFirmaRelay = firmaPromos;
+
+        if (cambios > 0 || cambioPromos) {
+            StringBuilder delta = new StringBuilder("{");
+            delta.append("\"v\":").append(versionCatalogo).append(",");
+            delta.append("\"slug\":\"").append(escaparJson(obtenerSlugActivo())).append("\"");
+            if (cambios > 0) delta.append(",\"p\":").append(pJson);
+            if (cambioPromos) delta.append(",\"promos\":").append(firmaPromos);
+            delta.append("}");
+            TunelEnLinea.publicarDeltaRelayAsync(delta.toString());
+        }
+    }
+
+    private static int parseIntSeguro(String s) {
+        try {
+            return Integer.parseInt(s.trim());
+        } catch (Exception e) {
+            return 0;
+        }
     }
 
     public static synchronized void iniciar(int puertoEscucha) {

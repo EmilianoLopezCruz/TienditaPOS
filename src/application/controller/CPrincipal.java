@@ -855,6 +855,14 @@ public class CPrincipal {
         if (this.vista.getBtnIrAMiPagina() != null) {
             this.vista.getBtnIrAMiPagina().setOnAction(e -> abrirMiPaginaConSesion());
         }
+        if (this.vista.getImgCodigoQR() != null) {
+            this.vista.getImgCodigoQR().setCursor(javafx.scene.Cursor.HAND);
+            this.vista.getImgCodigoQR().setOnMouseClicked(e -> abrirQrClienteActual());
+        }
+        if (this.vista.getLblUrlCliente() != null) {
+            this.vista.getLblUrlCliente().setCursor(javafx.scene.Cursor.HAND);
+            this.vista.getLblUrlCliente().setOnMouseClicked(e -> abrirQrClienteActual());
+        }
 
         // Categorías y Subcategorías CRUD
         if (this.vista.getTCategorias() != null) {
@@ -988,7 +996,8 @@ public class CPrincipal {
     private void actualizarVistaQR(String codigoQr, String nombre, String contenido, String precioVenta) {
         String urlQR = ServidorQR.obtenerUrlProducto(codigoQr);
         if (this.vista.getLblUrlCliente() != null) {
-            this.vista.getLblUrlCliente().setText("Escanea el QR para entrar como cliente");
+            this.vista.getLblUrlCliente().setText("Clic o escanea QR para abrir como cliente");
+            this.vista.getLblUrlCliente().setTooltip(new javafx.scene.control.Tooltip(urlQR));
         }
         WritableImage qrImg = GeneradorQR.generarCodigoQR(urlQR, 180, 180);
         this.vista.getImgCodigoQR().setImage(qrImg);
@@ -1000,6 +1009,19 @@ public class CPrincipal {
         }
         if (this.vista.getLblQrPrecioPreview() != null) {
             this.vista.getLblQrPrecioPreview().setText(formatearMonedaTexto(precioVenta));
+        }
+    }
+
+    private void abrirQrClienteActual() {
+        try {
+            Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
+            String cod = (sel != null) ? sel.getCodigoQr() : "";
+            String base = ServidorQR.esperarYobtenerUrlBase(4500);
+            String slug = java.net.URLEncoder.encode(ServidorQR.obtenerSlugActivo(), StandardCharsets.UTF_8);
+            String url = base + "/?tienda=" + slug + (cod.isEmpty() ? "" : "&codigo=" + java.net.URLEncoder.encode(cod, StandardCharsets.UTF_8));
+            Desktop.getDesktop().browse(new URI(url));
+        } catch (Exception ex) {
+            mostrarAlerta("Error", "No se pudo abrir el QR de cliente: " + ex.getMessage());
         }
     }
 

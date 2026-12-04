@@ -39,18 +39,12 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   let ultimaVersionVivo = estadoApp.datosTiendas?.version || 0;
   let enSyncVivo = false;
-  const soportaApiEnVivo = window.location.protocol.startsWith("http");
+  const esHostEstatico = window.location.hostname.endsWith(".ship.place");
+  const soportaApiEnVivo = window.location.protocol.startsWith("http") && !esHostEstatico;
 
-  const aplicarNuevosDatosEnVivo = (nuevosDatos) => {
-    const jsonAnt = JSON.stringify(estadoApp.datosTiendas);
-    const jsonNue = JSON.stringify(nuevosDatos);
-    if (jsonAnt === jsonNue) return;
-
+  const reRenderEnVivo = () => {
     const scrollPrevio = window.scrollY;
     const focusBusqueda = document.activeElement?.id === "inputBusqueda";
-    estadoApp.datosTiendas = nuevosDatos;
-    if (nuevosDatos?.version) ultimaVersionVivo = nuevosDatos.version;
-
     renderizar();
     const modalNombreEl = document.getElementById("modalProdNombre");
     if (modalNombreEl && modalNombreEl.dataset.codigo && !document.getElementById("modalOverlay").classList.contains("hidden")) {
@@ -70,33 +64,131 @@ document.addEventListener("DOMContentLoaded", async () => {
     mostrarToast("Precios y promociones actualizados en vivo");
   };
 
-  // Polling en tiempo real (verificación ligera /api/live cada 500ms + recarga instantánea de cambios)
-  setInterval(async () => {
-    if (enSyncVivo) return;
-    enSyncVivo = true;
-    try {
-      if (soportaApiEnVivo) {
-        const rLive = await fetch("/api/live?t=" + Date.now(), { cache: "no-store" });
-        if (rLive.ok) {
-          const info = await rLive.json();
-          if (info && info.version && info.version === ultimaVersionVivo) {
-            return;
-          }
-          if (info && info.version) {
-            ultimaVersionVivo = info.version;
-          }
+  const aplicarNuevosDatosEnVivo = (nuevosDatos) => {
+    const jsonAnt = JSON.stringify(estadoApp.datosTiendas);
+    const jsonNue = JSON.stringify(nuevosDatos);
+    if (jsonAnt === jsonNue) return;
+    estadoApp.datosTiendas = nuevosDatos;
+    if (nuevosDatos?.version) ultimaVersionVivo = nuevosDatos.version;
+    reRenderEnVivo();
+  };
+
+  const aplicarDeltaRelay = (delta, conToast) => {
+    if (!delta || typeof delta !== "object" || !estadoApp.datosTiendas?.tiendas) return false;
+    if (delta.v && delta.v <= ultimaVersionVivo) return false;
+    if (delta.v) ultimaVersionVivo = delta.v;
+
+    const slugObj = delta.slug || estadoApp.tiendaActual || "tiendita";
+    const tiendaObj = estadoApp.datosTiendas.tiendas[slugObj] || Object.values(estadoApp.datosTiendas.tiendas)[0];
+    if (!tiendaObj) return false;
+
+    let huboCambio = false;
+    if (Array.isArray(delta.p) && Array.isArray(tiendaObj.productos)) {
+      for (const item of delta.p) {
+        const prod = tiendaObj.productos.find((x) => x.codigoQr === item.c || x.codigoBarras === item.c || x.codigo === item.c);
+        if (prod) {
+          if (item.pr !== undefined) prod.precio = Number(item.pr);
+          if (item.s !== undefined) prod.stock = item.s;
+          if (item.d !== undefined) prod.disponible = item.d;
+          if (item.pm !== undefined) prod.promo = item.pm;
+          huboCambio = true;
         }
       }
-      const res = await fetch("productos.json?t=" + Date.now(), { cache: "no-store" });
-      if (res.ok) {
-        const nuevosDatos = await res.json();
-        aplicarNuevosDatosEnVivo(nuevosDatos);
-      }
-    } catch (e) {
-    } finally {
-      enSyncVivo = false;
     }
-  }, soportaApiEnVivo ? 500 : 2500);
+    if (Array.isArray(delta.promos)) {
+      tiendaObj.promociones = delta.promos;
+      huboCambio = true;
+    }
+    if (huboCambio && conToast) {
+      reRenderEnVivo();
+    }
+    return huboCambio;
+  };
+
+  if (esHostEstatico) {
+    let canal = new URLSearchParams(window.location.search).get("canal") || "";
+    if (!canal) {
+      try {
+        const cfgRes = await fetch("live_config.json?t=" + Date.now(), { cache: "no-store" });
+        if (cfgRes.ok) {
+          const cfg = await cfgRes.json();
+          canal = cfg?.canal || "";
+        }
+      } catch (e) {}
+    }
+
+    if (canal) {
+      const procesarNdjson = (txt, conToast) => {
+        if (!txt) return;
+        for (const linea of txt.split("\n")) {
+          const trim = linea.trim();
+          if (!trim) continue;
+          try {
+            const ev = JSON.parse(trim);
+            if (ev && ev.event === "message" && ev.message) {
+              const delta = JSON.parse(ev.message);
+              aplicarDeltaRelay(delta, conToast);
+            }
+          } catch (e) {}
+        }
+      };
+
+      try {
+        const initRes = await fetch("https://ntfy.sh/" + encodeURIComponent(canal) + "/json?poll=1&since=all", { cache: "no-store" });
+        if (initRes.ok) {
+          procesarNdjson(await initRes.text(), true);
+        }
+      } catch (e) {}
+
+      try {
+        const es = new EventSource("https://ntfy.sh/" + encodeURIComponent(canal) + "/sse");
+        es.onmessage = (e) => {
+          try {
+            const ev = JSON.parse(e.data);
+            if (ev && ev.event === "message" && ev.message) {
+              const delta = JSON.parse(ev.message);
+              aplicarDeltaRelay(delta, true);
+            }
+          } catch (err) {}
+        };
+      } catch (e) {}
+
+      setInterval(async () => {
+        try {
+          const r = await fetch("https://ntfy.sh/" + encodeURIComponent(canal) + "/json?poll=1&since=1m", { cache: "no-store" });
+          if (r.ok) procesarNdjson(await r.text(), true);
+        } catch (e) {}
+      }, 4000);
+    }
+  } else {
+    // Polling en tiempo real (verificación ligera /api/live cada 500ms + recarga instantánea de cambios)
+    setInterval(async () => {
+      if (enSyncVivo) return;
+      enSyncVivo = true;
+      try {
+        if (soportaApiEnVivo) {
+          const rLive = await fetch("/api/live?t=" + Date.now(), { cache: "no-store" });
+          if (rLive.ok) {
+            const info = await rLive.json();
+            if (info && info.version && info.version === ultimaVersionVivo) {
+              return;
+            }
+            if (info && info.version) {
+              ultimaVersionVivo = info.version;
+            }
+          }
+        }
+        const res = await fetch("productos.json?t=" + Date.now(), { cache: "no-store" });
+        if (res.ok) {
+          const nuevosDatos = await res.json();
+          aplicarNuevosDatosEnVivo(nuevosDatos);
+        }
+      } catch (e) {
+      } finally {
+        enSyncVivo = false;
+      }
+    }, soportaApiEnVivo ? 500 : 2500);
+  }
 });
 
 function cargarListaDesdeStorage() {

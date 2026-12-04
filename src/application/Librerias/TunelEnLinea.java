@@ -1,18 +1,28 @@
 package application.Librerias;
 
+import application.modelo.ServidorQR;
+
 import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
 import java.net.InetAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 
 /**
  * Administra un túnel HTTPS seguro en tiempo real hacia el servidor web QR de la tienda
@@ -32,17 +42,32 @@ public class TunelEnLinea {
 
     private static volatile Process procesoTunel = null;
     private static volatile String urlActiva = "";
+    private static volatile String canalRelayActivo = "";
+    private static volatile boolean modoRelay = false;
     private static volatile CountDownLatch latchUrl = new CountDownLatch(1);
     private static volatile boolean shutdownRegistrado = false;
 
+    private static final ExecutorService RELAY_EXEC = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "Tunel-Relay-EnVivo");
+        t.setDaemon(true);
+        return t;
+    });
+
+    private static final String[] ARCHIVOS_WEB_BASE = {
+            "index.html", "producto.html", "styles.css", "app.js",
+            "img_bundle.json", "img/placeholder.svg", "img/logo_tiendita.png"
+    };
+
     public static synchronized void iniciarAsync(int puertoLocal, Consumer<String> alObtenerUrl) {
-        if (procesoTunel != null && procesoTunel.isAlive() && !urlActiva.isEmpty()) {
+        if ((procesoTunel != null && procesoTunel.isAlive() || modoRelay) && !urlActiva.isEmpty()) {
             if (alObtenerUrl != null) alObtenerUrl.accept(urlActiva);
             return;
         }
         detener();
         latchUrl = new CountDownLatch(1);
         urlActiva = "";
+        canalRelayActivo = "";
+        modoRelay = false;
 
         if (!shutdownRegistrado) {
             shutdownRegistrado = true;
@@ -56,48 +81,141 @@ public class TunelEnLinea {
 
     private static void ejecutarTunel(int puertoLocal, Consumer<String> alObtenerUrl) {
         File exe = resolverOInstalarCloudflared();
-        if (exe == null) {
-            System.out.println("ℹ️ cloudflared no disponible; intentando conexión estándar.");
-            latchUrl.countDown();
-            return;
-        }
+        if (exe != null) {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(
+                        exe.getAbsolutePath(),
+                        "tunnel",
+                        "--no-autoupdate",
+                        "--url",
+                        "http://127.0.0.1:" + puertoLocal
+                );
+                pb.redirectErrorStream(true);
+                Process p = pb.start();
+                procesoTunel = p;
 
-        try {
-            ProcessBuilder pb = new ProcessBuilder(
-                    exe.getAbsolutePath(),
-                    "tunnel",
-                    "--no-autoupdate",
-                    "--url",
-                    "http://127.0.0.1:" + puertoLocal
-            );
-            pb.redirectErrorStream(true);
-            Process p = pb.start();
-            procesoTunel = p;
-
-            try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
-                String linea;
-                while ((linea = br.readLine()) != null) {
-                    if (urlActiva.isEmpty()) {
-                        Matcher m = PATRON_TRYCLOUDFLARE.matcher(linea);
-                        if (m.find()) {
-                            String urlDetectada = m.group().trim();
-                            // Evitar consultar DNS del SO antes de que propague Cloudflare (previene caché NXDOMAIN de Windows)
-                            esperarPropagacionDns(urlDetectada, 12000);
-                            urlActiva = urlDetectada;
-                            latchUrl.countDown();
-                            System.out.println("🌐 Enlace EN LÍNEA en tiempo real activo: " + urlActiva);
-                            if (alObtenerUrl != null) {
-                                alObtenerUrl.accept(urlActiva);
+                try (BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.UTF_8))) {
+                    String linea;
+                    while ((linea = br.readLine()) != null) {
+                        if (urlActiva.isEmpty()) {
+                            Matcher m = PATRON_TRYCLOUDFLARE.matcher(linea);
+                            if (m.find()) {
+                                String urlDetectada = m.group().trim();
+                                esperarPropagacionDns(urlDetectada, 12000);
+                                urlActiva = urlDetectada;
+                                latchUrl.countDown();
+                                System.out.println("🌐 Enlace EN LÍNEA en tiempo real activo: " + urlActiva);
+                                if (alObtenerUrl != null) {
+                                    alObtenerUrl.accept(urlActiva);
+                                }
+                            } else if (linea.contains("429") || linea.contains("Tunnelstore request failed")) {
+                                break;
                             }
                         }
                     }
                 }
+            } catch (Exception e) {
+                System.err.println("⚠️ Túnel Cloudflare no disponible: " + e.getMessage());
+            }
+        }
+
+        // Si Cloudflare devolvió 429 (común en redes universitarias/CGNAT) o falló, activar portal + canal en tiempo real ntfy.sh
+        if (urlActiva.isEmpty()) {
+            iniciarModoRelayRespaldo(alObtenerUrl);
+        }
+        latchUrl.countDown();
+    }
+
+    private static void iniciarModoRelayRespaldo(Consumer<String> alObtenerUrl) {
+        try {
+            File webDir = ServidorQR.resolverDirectorioWebPublico();
+            if (webDir == null || !webDir.exists()) return;
+
+            String canal = "tienditapos_" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+            canalRelayActivo = canal;
+
+            String jsonVivo = ServidorQR.generarJsonCatalogoVivo();
+            String liveConfigJson = "{\"canal\":\"" + canal + "\"}";
+
+            ByteArrayOutputStream baos = new ByteArrayOutputStream(1024 * 1024);
+            try (ZipOutputStream zos = new ZipOutputStream(baos)) {
+                for (String rel : ARCHIVOS_WEB_BASE) {
+                    File f = new File(webDir, rel.replace("/", File.separator));
+                    if (f.exists() && f.isFile()) {
+                        zos.putNextEntry(new ZipEntry(rel));
+                        zos.write(Files.readAllBytes(f.toPath()));
+                        zos.closeEntry();
+                    }
+                }
+                zos.putNextEntry(new ZipEntry("live_config.json"));
+                zos.write(liveConfigJson.getBytes(StandardCharsets.UTF_8));
+                zos.closeEntry();
+
+                zos.putNextEntry(new ZipEntry("productos.json"));
+                zos.write(jsonVivo.getBytes(StandardCharsets.UTF_8));
+                zos.closeEntry();
+            }
+
+            byte[] zipBytes = baos.toByteArray();
+            HttpURLConnection conn = (HttpURLConnection) URI.create("https://ship.page/deploy").toURL().openConnection();
+            conn.setRequestMethod("POST");
+            conn.setDoOutput(true);
+            conn.setConnectTimeout(6000);
+            conn.setReadTimeout(15000);
+            conn.setRequestProperty("Content-Type", "application/zip");
+            conn.setFixedLengthStreamingMode(zipBytes.length);
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(zipBytes);
+            }
+
+            int status = conn.getResponseCode();
+            if (status >= 200 && status < 300) {
+                String resp = new String(conn.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+                Matcher m = Pattern.compile("\"url\"\\s*:\\s*\"([^\"]+)\"").matcher(resp);
+                if (m.find()) {
+                    urlActiva = m.group(1).replaceAll("/+$", "");
+                    modoRelay = true;
+                    latchUrl.countDown();
+                    System.out.println("🌐 Enlace EN LÍNEA (Portal Público + Canal Tiempo Real " + canal + "): " + urlActiva);
+                    if (alObtenerUrl != null) {
+                        alObtenerUrl.accept(urlActiva);
+                    }
+                }
             }
         } catch (Exception e) {
-            System.err.println("⚠️ No se pudo iniciar túnel en línea: " + e.getMessage());
-        } finally {
-            latchUrl.countDown();
+            System.err.println("⚠️ No se pudo iniciar enlace de respaldo en línea: " + e.getMessage());
         }
+    }
+
+    public static boolean esModoRelayActivo() {
+        return modoRelay && canalRelayActivo != null && !canalRelayActivo.isEmpty();
+    }
+
+    public static String getCanalRelayActivo() {
+        return canalRelayActivo;
+    }
+
+    public static void publicarDeltaRelayAsync(String jsonDelta) {
+        final String canal = canalRelayActivo;
+        if (!modoRelay || canal == null || canal.isEmpty() || jsonDelta == null || jsonDelta.isEmpty()) {
+            return;
+        }
+        RELAY_EXEC.submit(() -> {
+            try {
+                byte[] bytes = jsonDelta.getBytes(StandardCharsets.UTF_8);
+                HttpURLConnection conn = (HttpURLConnection) URI.create("https://ntfy.sh/" + canal).toURL().openConnection();
+                conn.setRequestMethod("POST");
+                conn.setDoOutput(true);
+                conn.setConnectTimeout(4000);
+                conn.setReadTimeout(6000);
+                conn.setRequestProperty("Content-Type", "text/plain; charset=UTF-8");
+                conn.setFixedLengthStreamingMode(bytes.length);
+                try (OutputStream os = conn.getOutputStream()) {
+                    os.write(bytes);
+                }
+                conn.getResponseCode();
+            } catch (Exception ignored) {}
+        });
     }
 
     private static void esperarPropagacionDns(String url, long maxEsperaMs) {
@@ -150,6 +268,8 @@ public class TunelEnLinea {
         Process p = procesoTunel;
         procesoTunel = null;
         urlActiva = "";
+        canalRelayActivo = "";
+        modoRelay = false;
         if (p != null) {
             try {
                 p.descendants().forEach(ProcessHandle::destroyForcibly);
