@@ -55,6 +55,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const modalNombreEl = document.getElementById("modalProdNombre");
     if (modalNombreEl && modalNombreEl.dataset.codigo && !document.getElementById("modalOverlay").classList.contains("hidden")) {
       abrirFichaProducto(modalNombreEl.dataset.codigo);
+      const modalPriceEl = document.getElementById("modalProdPrecio");
+      if (modalPriceEl) {
+        modalPriceEl.style.transition = "transform 0.3s ease, color 0.3s ease";
+        modalPriceEl.style.transform = "scale(1.16)";
+        setTimeout(() => { modalPriceEl.style.transform = "scale(1)"; }, 550);
+      }
     }
     if (!document.getElementById("modalAdminGlobalOverlay")?.classList.contains("hidden")) {
       renderizarContenidoAdminGlobal();

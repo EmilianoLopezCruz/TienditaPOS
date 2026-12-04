@@ -238,13 +238,11 @@ public class ServidorQR {
     }
 
     /**
-     * Devuelve la URL base más confiable para los QRs de la tienda:
-     * si no hay Wi-Fi / internet o la cuenta aún no subió a la nube, apunta al servidor local.
+     * Devuelve la URL base en vivo para los QRs de clientes (servidor local/Wi-Fi):
+     * garantiza que al cambiar un precio o promoción en la app se refleje en tiempo real
+     * sin quedar congelado en snapshots estáticos externos.
      */
     public static String obtenerUrlBase() {
-        if (nubeDisponible && urlPublicaNube != null && !urlPublicaNube.isEmpty()) {
-            return urlPublicaNube;
-        }
         return obtenerUrlLocal();
     }
 
@@ -736,7 +734,7 @@ public class ServidorQR {
                     .append("      }\n")
                     .append("    }\n")
                     .append("  } catch(e) {}\n")
-                    .append("}, 750);\n")
+                    .append("}, 500);\n")
                     .append("</script>");
             }
             html.append("</div></div></body></html>");
