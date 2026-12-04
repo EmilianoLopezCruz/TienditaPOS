@@ -25,9 +25,12 @@ import java.io.FileInputStream;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 import application.modelo.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -96,6 +99,13 @@ public class CPrincipal {
     private CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
     private ScheduledExecutorService botPromosExecutor = null;
     private volatile LocalDate ultimaFechaBotRevisada = null;
+    private boolean cargandoFormularioEnCurso = false;
+    private final PauseTransition debounceCambioRapido = new PauseTransition(Duration.millis(650));
+    private final ExecutorService syncDiscoExecutor = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "Sync-Portal-Disco");
+        t.setDaemon(true);
+        return t;
+    });
 
     public CPrincipal(CVista vista2, ListCrud<Producto> listaproducto, ListCrud<Categoria> listacategoria) {
         this(vista2, listaproducto, listacategoria, new ListCrud<>());
@@ -755,17 +765,36 @@ public class CPrincipal {
         }
 
         // Acciones para Modificación Rápida de Precio y Stock en Tiempo Real
+        debounceCambioRapido.setOnFinished(e -> confirmarCambioRapido(false));
         if (this.vista.getBtnConfirmarCambioRapido() != null) {
-            this.vista.getBtnConfirmarCambioRapido().setOnAction(e -> confirmarCambioRapido());
+            this.vista.getBtnConfirmarCambioRapido().setOnAction(e -> confirmarCambioRapido(true));
         }
-        if (this.vista.getTxtEditPrecioVenta() != null) {
-            this.vista.getTxtEditPrecioVenta().setOnAction(e -> confirmarCambioRapido());
-        }
-        if (this.vista.getTxtEditStock() != null) {
-            this.vista.getTxtEditStock().setOnAction(e -> confirmarCambioRapido());
-        }
-        if (this.vista.getTxtEditPrecioCompra() != null) {
-            this.vista.getTxtEditPrecioCompra().setOnAction(e -> confirmarCambioRapido());
+        javafx.scene.control.TextField[] camposRapidos = new javafx.scene.control.TextField[]{
+                this.vista.getTxtEditPrecioVenta(),
+                this.vista.getTxtEditStock(),
+                this.vista.getTxtEditPrecioCompra()
+        };
+        for (javafx.scene.control.TextField tf : camposRapidos) {
+            if (tf == null) continue;
+            tf.setOnAction(e -> {
+                debounceCambioRapido.stop();
+                confirmarCambioRapido(true);
+            });
+            tf.textProperty().addListener((obs, ant, nvo) -> {
+                if (!cargandoFormularioEnCurso && nvo != null && !nvo.equals(ant)) {
+                    if (this.vista.getLblStatusCambioRapido() != null) {
+                        this.vista.getLblStatusCambioRapido().setText("Sincronizando cambio en tiempo real...");
+                        this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1; -fx-font-weight: bold;");
+                    }
+                    debounceCambioRapido.playFromStart();
+                }
+            });
+            tf.focusedProperty().addListener((obs, teniaFoco, tieneFoco) -> {
+                if (!tieneFoco && !cargandoFormularioEnCurso) {
+                    debounceCambioRapido.stop();
+                    confirmarCambioRapido(false);
+                }
+            });
         }
 
         // Impresión térmica del QR seleccionado individualmente
@@ -900,55 +929,61 @@ public class CPrincipal {
     }
 
     private void cargarProductoEnFormulario(Producto fila) {
-        this.vista.getTxtProdCodigo().setText(fila.getCodigoBarras());
-        this.vista.getTxtProdQrId().setText(fila.getCodigoQr());
-        this.vista.getTxtProdNom().setText(fila.getNombre());
-        this.vista.getTxtProdCont().setText(fila.getContenidoNeto());
-        this.vista.getTxtProdCompra().setText(fila.getPrecioCompra());
-        this.vista.getTxtProdVenta().setText(fila.getPrecioVenta());
-        this.vista.getTxtProdStockAct().setText(fila.getStockActual());
-        this.vista.getTxtProdStockMin().setText(fila.getStockMinimo());
+        cargandoFormularioEnCurso = true;
+        debounceCambioRapido.stop();
+        try {
+            this.vista.getTxtProdCodigo().setText(fila.getCodigoBarras());
+            this.vista.getTxtProdQrId().setText(fila.getCodigoQr());
+            this.vista.getTxtProdNom().setText(fila.getNombre());
+            this.vista.getTxtProdCont().setText(fila.getContenidoNeto());
+            this.vista.getTxtProdCompra().setText(fila.getPrecioCompra());
+            this.vista.getTxtProdVenta().setText(fila.getPrecioVenta());
+            this.vista.getTxtProdStockAct().setText(fila.getStockActual());
+            this.vista.getTxtProdStockMin().setText(fila.getStockMinimo());
 
-        // Actualizar barra de edición rápida de precio y existencias en tiempo real
-        if (this.vista.getLblEditProductoNom() != null) {
-            this.vista.getLblEditProductoNom().setText(fila.getNombre());
-        }
-        if (this.vista.getTxtEditPrecioVenta() != null) {
-            this.vista.getTxtEditPrecioVenta().setText(fila.getPrecioVenta());
-        }
-        if (this.vista.getTxtEditStock() != null) {
-            this.vista.getTxtEditStock().setText(fila.getStockActual());
-        }
-        if (this.vista.getTxtEditPrecioCompra() != null) {
-            this.vista.getTxtEditPrecioCompra().setText(fila.getPrecioCompra());
-        }
-        if (this.vista.getLblStatusCambioRapido() != null) {
-            this.vista.getLblStatusCambioRapido().setText("Listo para modificar. Pulsa ENTER para confirmar el cambio");
-            this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1;");
-        }
-
-        // Seleccionar categoría y subcategoría correspondiente en el ComboBox
-        for (Categoria c : listacategoria.obtenerTodos()) {
-            if (c.getNombre() != null && c.getNombre().equalsIgnoreCase(fila.getCategoria())) {
-                this.vista.getCbProdCat().setValue(c);
-                filtrarSubcategoriasEnFormulario(c);
-                break;
+            // Actualizar barra de edición rápida de precio y existencias en tiempo real
+            if (this.vista.getLblEditProductoNom() != null) {
+                this.vista.getLblEditProductoNom().setText(fila.getNombre());
             }
-        }
-        if (this.vista.getCbProdSubcat() != null && fila.getSubcategoria() != null) {
-            for (Subcategoria s : this.vista.getCbProdSubcat().getItems()) {
-                if (s.getNombre() != null && s.getNombre().equalsIgnoreCase(fila.getSubcategoria())) {
-                    this.vista.getCbProdSubcat().setValue(s);
+            if (this.vista.getTxtEditPrecioVenta() != null) {
+                this.vista.getTxtEditPrecioVenta().setText(fila.getPrecioVenta());
+            }
+            if (this.vista.getTxtEditStock() != null) {
+                this.vista.getTxtEditStock().setText(fila.getStockActual());
+            }
+            if (this.vista.getTxtEditPrecioCompra() != null) {
+                this.vista.getTxtEditPrecioCompra().setText(fila.getPrecioCompra());
+            }
+            if (this.vista.getLblStatusCambioRapido() != null) {
+                this.vista.getLblStatusCambioRapido().setText("Listo para modificar. Al editar se actualiza en tiempo real");
+                this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1;");
+            }
+
+            // Seleccionar categoría y subcategoría correspondiente en el ComboBox
+            for (Categoria c : listacategoria.obtenerTodos()) {
+                if (c.getNombre() != null && c.getNombre().equalsIgnoreCase(fila.getCategoria())) {
+                    this.vista.getCbProdCat().setValue(c);
+                    filtrarSubcategoriasEnFormulario(c);
                     break;
                 }
             }
+            if (this.vista.getCbProdSubcat() != null && fila.getSubcategoria() != null) {
+                for (Subcategoria s : this.vista.getCbProdSubcat().getItems()) {
+                    if (s.getNombre() != null && s.getNombre().equalsIgnoreCase(fila.getSubcategoria())) {
+                        this.vista.getCbProdSubcat().setValue(s);
+                        break;
+                    }
+                }
+            }
+
+            imagenTemporalForm = (fila.getImagen() != null) ? fila.getImagen() : "";
+            mostrarImagenProducto(this.vista.getImgProductoCatalogo(), fila.getImagen());
+            mostrarImagenProducto(this.vista.getImgProductoForm(), fila.getImagen());
+
+            actualizarVistaQR(fila.getCodigoQr(), fila.getNombre(), fila.getContenidoNeto(), fila.getPrecioVenta());
+        } finally {
+            cargandoFormularioEnCurso = false;
         }
-
-        imagenTemporalForm = (fila.getImagen() != null) ? fila.getImagen() : "";
-        mostrarImagenProducto(this.vista.getImgProductoCatalogo(), fila.getImagen());
-        mostrarImagenProducto(this.vista.getImgProductoForm(), fila.getImagen());
-
-        actualizarVistaQR(fila.getCodigoQr(), fila.getNombre(), fila.getContenidoNeto(), fila.getPrecioVenta());
     }
 
     private void actualizarVistaQR(String codigoQr, String nombre, String contenido, String precioVenta) {
@@ -2473,6 +2508,10 @@ public class CPrincipal {
     // =========================================================================
 
     private void confirmarCambioRapido() {
+        confirmarCambioRapido(true);
+    }
+
+    private void confirmarCambioRapido(boolean mostrarAlertas) {
         Producto sel = this.vista.getTProductos().getSelectionModel().getSelectedItem();
         if (sel == null) {
             String cod = this.vista.getTxtProdCodigo().getText().trim();
@@ -2482,7 +2521,7 @@ public class CPrincipal {
             sel = listaproducto.obtenerTodos().get(0);
         }
         if (sel == null) {
-            mostrarAlerta("Seleccionar Producto", "Por favor seleccione un producto de la tabla para modificar.");
+            if (mostrarAlertas) mostrarAlerta("Seleccionar Producto", "Por favor seleccione un producto de la tabla para modificar.");
             return;
         }
 
@@ -2495,19 +2534,31 @@ public class CPrincipal {
         Double precioC = compraStr.isEmpty() ? parseDoubleSeguro(sel.getPrecioCompra()) : parseDoubleSeguro(compraStr);
 
         if (precioV == null || precioV < 0) {
-            mostrarAlerta("Precio Inválido", "Por favor ingrese un precio de venta numérico válido (ej. 23.50).");
-            if (this.vista.getTxtEditPrecioVenta() != null) this.vista.getTxtEditPrecioVenta().requestFocus();
+            if (mostrarAlertas) {
+                mostrarAlerta("Precio Inválido", "Por favor ingrese un precio de venta numérico válido (ej. 23.50).");
+                if (this.vista.getTxtEditPrecioVenta() != null) this.vista.getTxtEditPrecioVenta().requestFocus();
+            }
             return;
         }
         if (stock == null || stock < 0) {
-            mostrarAlerta("Stock Inválido", "Por favor ingrese una existencia entera mayor o igual a 0.");
-            if (this.vista.getTxtEditStock() != null) this.vista.getTxtEditStock().requestFocus();
+            if (mostrarAlertas) {
+                mostrarAlerta("Stock Inválido", "Por favor ingrese una existencia entera mayor o igual a 0.");
+                if (this.vista.getTxtEditStock() != null) this.vista.getTxtEditStock().requestFocus();
+            }
             return;
         }
 
         String pVentaFmt = String.format(Locale.US, "%.2f", precioV);
         String pCompraFmt = (precioC != null) ? String.format(Locale.US, "%.2f", precioC) : sel.getPrecioCompra();
         String stockFmt = String.valueOf(stock);
+
+        // Si se disparó en automático (sin ENTER) y no hubo cambios reales, evitar trabajo redundante
+        if (!mostrarAlertas
+                && pVentaFmt.equals(sel.getPrecioVenta())
+                && stockFmt.equals(sel.getStockActual())
+                && pCompraFmt.equals(sel.getPrecioCompra())) {
+            return;
+        }
 
         sel.setPrecioVenta(pVentaFmt);
         sel.setStockActual(stockFmt);
@@ -2531,7 +2582,7 @@ public class CPrincipal {
 
         // Sincronizar promociones vinculadas, carrito, memoria, disco y nube automáticamente
         if (this.vista.getLblStatusCambioRapido() != null) {
-            this.vista.getLblStatusCambioRapido().setText("Guardado ($" + pVentaFmt + ") y actualizado en Página Local...");
+            this.vista.getLblStatusCambioRapido().setText("Guardado ($" + pVentaFmt + ") y sincronizando en vivo...");
             this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #0369a1; -fx-font-weight: bold;");
         }
         sincronizarTrasCambioPrecioStock(sel, pVentaFmt, true);
@@ -2843,46 +2894,46 @@ public class CPrincipal {
     }
 
     private void sincronizarProductosJsonEnDisco(String precioModificadoUi) {
-        try {
-            File webDir = ServidorQR.resolverDirectorioWebPublico();
-            if (webDir == null) {
-                webDir = new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web");
-            }
-            String jsonVivo = ServidorQR.generarJsonCatalogoVivo();
-            File jsonFile = new File(webDir, "productos.json");
-            java.nio.file.Files.writeString(jsonFile.toPath(), jsonVivo, StandardCharsets.UTF_8);
+        syncDiscoExecutor.submit(() -> {
+            try {
+                File webDir = ServidorQR.resolverDirectorioWebPublico();
+                if (webDir == null) {
+                    webDir = new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\web");
+                }
+                String jsonVivo = ServidorQR.generarJsonCatalogoVivo();
+                File jsonFile = new File(webDir, "productos.json");
+                java.nio.file.Files.writeString(jsonFile.toPath(), jsonVivo, StandardCharsets.UTF_8);
 
-            // Sincronizar también en bin/web si existe (al ejecutar desde carpeta bin)
-            File binWeb = new File("bin/web");
-            if (binWeb.exists() && binWeb.isDirectory()) {
-                try {
-                    java.nio.file.Files.writeString(new File(binWeb, "productos.json").toPath(), jsonVivo, StandardCharsets.UTF_8);
-                } catch (Exception ignored) {}
-            }
+                File binWeb = new File("bin/web");
+                if (binWeb.exists() && binWeb.isDirectory()) {
+                    try {
+                        java.nio.file.Files.writeString(new File(binWeb, "productos.json").toPath(), jsonVivo, StandardCharsets.UTF_8);
+                    } catch (Exception ignored) {}
+                }
 
-            if (precioModificadoUi != null && this.vista.getLblStatusCambioRapido() != null) {
-                javafx.application.Platform.runLater(() -> {
-                    if (this.vista.getLblStatusCambioRapido() != null) {
-                        this.vista.getLblStatusCambioRapido().setText("Página y QR actualizados ($" + precioModificadoUi + ")");
-                        this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
-                    }
-                });
-            }
-
-            // Republicar en la nube (ship.page por HTTPS 443) de forma asíncrona con aviso visual
-            PublicadorNube.publicarAsync(webDir, jsonVivo, nuevaUrl -> {
                 if (precioModificadoUi != null && this.vista.getLblStatusCambioRapido() != null) {
                     javafx.application.Platform.runLater(() -> {
                         if (this.vista.getLblStatusCambioRapido() != null) {
-                            this.vista.getLblStatusCambioRapido().setText("Actualizado en Página Local y EN LÍNEA ($" + precioModificadoUi + ")");
+                            this.vista.getLblStatusCambioRapido().setText("Página y QR actualizados ($" + precioModificadoUi + ")");
                             this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
                         }
                     });
                 }
-            });
-        } catch (Exception e) {
-            System.err.println("⚠️ Error sincronizando productos.json en disco: " + e.getMessage());
-        }
+
+                PublicadorNube.publicarAsync(webDir, jsonVivo, nuevaUrl -> {
+                    if (precioModificadoUi != null && this.vista.getLblStatusCambioRapido() != null) {
+                        javafx.application.Platform.runLater(() -> {
+                            if (this.vista.getLblStatusCambioRapido() != null) {
+                                this.vista.getLblStatusCambioRapido().setText("Actualizado en Página Local y EN LÍNEA ($" + precioModificadoUi + ")");
+                                this.vista.getLblStatusCambioRapido().setStyle("-fx-text-fill: #15803d; -fx-font-weight: bold;");
+                            }
+                        });
+                    }
+                });
+            } catch (Exception e) {
+                System.err.println("⚠️ Error sincronizando productos.json en disco: " + e.getMessage());
+            }
+        });
     }
 
     private void sincronizarTrasCambioPrecioStock(Producto prod, String precioFmt, boolean actualizarLabelUi) {
@@ -3003,7 +3054,7 @@ public class CPrincipal {
         String idCat = (cat != null && cat.getIdCategoria() != null) ? cat.getIdCategoria() : "0";
         String idSub = (sub != null && sub.getIdSubcategoria() != null) ? sub.getIdSubcategoria() : "0";
 
-        if (!ConexionBD.isServicioDesconectado()) {
+        if (!ConexionBD.isServicioDesconectado() && cuentaActiva.getIdCuenta() <= 1) {
             // Consulta directa a SQL Server mediante VistaProductosPOS
             ServicioConsultasBD.recargarProductosDesdeBD(listaproducto, idCat, idSub, estado, filtroSoloBajoStock, txt);
             this.vista.getTProductos().setItems(listaproducto.obtenerTodos());

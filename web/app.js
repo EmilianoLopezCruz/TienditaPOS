@@ -37,28 +37,60 @@ document.addEventListener("DOMContentLoaded", async () => {
   inicializarEventos();
   renderizar();
 
-  // Polling en tiempo real (precios, existencias y promociones al instante cada 1s)
+  let ultimaVersionVivo = estadoApp.datosTiendas?.version || 0;
+  let enSyncVivo = false;
+  const esServidorLocal = !window.location.hostname.endsWith(".ship.place");
+
+  const aplicarNuevosDatosEnVivo = (nuevosDatos) => {
+    const jsonAnt = JSON.stringify(estadoApp.datosTiendas);
+    const jsonNue = JSON.stringify(nuevosDatos);
+    if (jsonAnt === jsonNue) return;
+
+    const scrollPrevio = window.scrollY;
+    const focusBusqueda = document.activeElement?.id === "inputBusqueda";
+    estadoApp.datosTiendas = nuevosDatos;
+    if (nuevosDatos?.version) ultimaVersionVivo = nuevosDatos.version;
+
+    renderizar();
+    const modalNombreEl = document.getElementById("modalProdNombre");
+    if (modalNombreEl && modalNombreEl.dataset.codigo && !document.getElementById("modalOverlay").classList.contains("hidden")) {
+      abrirFichaProducto(modalNombreEl.dataset.codigo);
+    }
+    if (!document.getElementById("modalAdminGlobalOverlay")?.classList.contains("hidden")) {
+      renderizarContenidoAdminGlobal();
+    }
+    window.scrollTo(0, scrollPrevio);
+    if (focusBusqueda) document.getElementById("inputBusqueda")?.focus();
+    mostrarToast("Precios y promociones actualizados en vivo");
+  };
+
+  // Polling en tiempo real (verificación ligera /api/live cada 500ms + recarga instantánea de cambios)
   setInterval(async () => {
+    if (enSyncVivo) return;
+    enSyncVivo = true;
     try {
-      const res = await fetch("productos.json?t=" + Date.now(), { cache: "no-store" });
-      if (res.ok) {
-        const nuevosDatos = await res.json();
-        const jsonAnt = JSON.stringify(estadoApp.datosTiendas);
-        const jsonNue = JSON.stringify(nuevosDatos);
-        if (jsonAnt !== jsonNue) {
-          estadoApp.datosTiendas = nuevosDatos;
-          renderizar();
-          const modalNombreEl = document.getElementById("modalProdNombre");
-          if (modalNombreEl && modalNombreEl.dataset.codigo && !document.getElementById("modalOverlay").classList.contains("hidden")) {
-            abrirFichaProducto(modalNombreEl.dataset.codigo);
+      if (esServidorLocal) {
+        const rLive = await fetch("/api/live?t=" + Date.now(), { cache: "no-store" });
+        if (rLive.ok) {
+          const info = await rLive.json();
+          if (info && info.version && info.version === ultimaVersionVivo) {
+            return;
           }
-          if (!document.getElementById("modalAdminGlobalOverlay")?.classList.contains("hidden")) {
-            renderizarContenidoAdminGlobal();
+          if (info && info.version) {
+            ultimaVersionVivo = info.version;
           }
         }
       }
-    } catch (e) {}
-  }, 1000);
+      const res = await fetch("productos.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const nuevosDatos = await res.json();
+        aplicarNuevosDatosEnVivo(nuevosDatos);
+      }
+    } catch (e) {
+    } finally {
+      enSyncVivo = false;
+    }
+  }, esServidorLocal ? 500 : 2500);
 });
 
 function cargarListaDesdeStorage() {
