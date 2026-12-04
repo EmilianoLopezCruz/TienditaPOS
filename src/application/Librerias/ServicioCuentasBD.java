@@ -201,16 +201,9 @@ public class ServicioCuentasBD {
                         idCuenta, hoy.toString()
                 );
                 ArrayList<String[]> rows = bd.consultar(
-                        "Promociones pr LEFT JOIN Promociones_Productos pp ON pr.id_promocion = pp.id_promocion "
-                        + "LEFT JOIN Productos p ON pp.id_producto = p.id_producto",
-                        "pr.id_promocion, pr.tipo, pr.titulo, pr.descripcion, "
-                        + "ISNULL(CAST(pr.precio_combo AS VARCHAR(20)), '0.00'), "
-                        + "ISNULL(STRING_AGG(p.codigo_qr, ','), ''), "
-                        + "CONVERT(VARCHAR(10), pr.fecha_inicio, 23), "
-                        + "CONVERT(VARCHAR(10), pr.fecha_fin, 23)",
-                        "pr.id_cuenta = ? AND pr.estado = 1 AND pr.fecha_fin >= ? "
-                        + "GROUP BY pr.id_promocion, pr.tipo, pr.titulo, pr.descripcion, pr.precio_combo, pr.fecha_inicio, pr.fecha_fin "
-                        + "ORDER BY pr.id_promocion",
+                        "VistaPromocionesCuenta",
+                        "id_promocion, tipo, titulo, descripcion, precio_combo_str, productos_qr, fecha_inicio_iso, fecha_fin_iso",
+                        "id_cuenta = ? AND estado = 1 AND fecha_fin >= ? ORDER BY id_promocion",
                         idCuenta, hoy.toString()
                 );
                 for (String[] r : rows) {
@@ -291,15 +284,9 @@ public class ServicioCuentasBD {
                 rows = bd.consultar("VistaProductosPOS", "*", "1=1 ORDER BY id_producto");
             } else {
                 rows = bd.consultar(
-                        "Tienda_Catalogo tc "
-                        + "INNER JOIN Productos p ON tc.id_producto = p.id_producto "
-                        + "INNER JOIN Categorias c ON p.id_categoria = c.id_categoria "
-                        + "LEFT JOIN Subcategorias s ON p.id_subcategoria = s.id_subcategoria",
-                        "p.id_producto, p.codigo_barras, p.codigo_qr, p.nombre, p.contenido_neto, "
-                        + "c.nombre, p.precio_compra, tc.precio_venta, tc.stock_actual, p.stock_minimo, "
-                        + "tc.activo, p.descripcion, ISNULL(s.nombre, 'General'), ISNULL(p.imagen, ''), "
-                        + "p.id_categoria, ISNULL(p.id_subcategoria, 0)",
-                        "tc.id_cuenta = ? ORDER BY p.id_producto",
+                        "VistaTiendaCatalogoCuenta",
+                        "id_producto, codigo_barras, codigo_qr, nombre, contenido_neto, categoria, precio_compra, precio_venta, stock_actual, stock_minimo, estado, descripcion, subcategoria, imagen, id_categoria, id_subcategoria",
+                        "id_cuenta = ? ORDER BY id_producto",
                         idCuenta
                 );
             }

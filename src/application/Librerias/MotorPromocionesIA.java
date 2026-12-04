@@ -361,29 +361,14 @@ public class MotorPromocionesIA {
             if (con.getConexion() == null) return;
             BaseDatos bd = new BaseDatos(con.getConexion());
 
-            ArrayList<String[]> vRows = bd.consultar(
-                    "Detalle_Ventas dv INNER JOIN Ventas v ON dv.folio_venta = v.folio "
-                    + "INNER JOIN Productos p ON dv.id_producto = p.id_producto",
-                    "p.codigo_qr, SUM(dv.cantidad - dv.cantidad_devuelta) AS total_vendido",
-                    "v.estado <> 'DEVUELTA_TOTAL' AND v.fecha_hora >= DATEADD(DAY, -60, GETDATE()) "
-                    + "GROUP BY p.codigo_qr"
-            );
+            ArrayList<String[]> vRows = bd.consultar("VistaVentasProductosIA", "codigo_qr, total_vendido", "");
             for (String[] r : vRows) {
                 if (r.length >= 2 && r[0] != null) {
                     ventasPorQr.put(r[0].toUpperCase(Locale.ROOT), parseIntSeg(r[1], 0));
                 }
             }
 
-            ArrayList<String[]> pRows = bd.consultar(
-                    "Detalle_Ventas d1 "
-                    + "INNER JOIN Detalle_Ventas d2 ON d1.folio_venta = d2.folio_venta AND d1.id_producto < d2.id_producto "
-                    + "INNER JOIN Ventas v ON d1.folio_venta = v.folio "
-                    + "INNER JOIN Productos p1 ON d1.id_producto = p1.id_producto "
-                    + "INNER JOIN Productos p2 ON d2.id_producto = p2.id_producto",
-                    "TOP 10 p1.codigo_qr, p2.codigo_qr, COUNT(*) AS veces",
-                    "v.estado <> 'DEVUELTA_TOTAL' AND p1.estado = 1 AND p2.estado = 1 "
-                    + "GROUP BY p1.codigo_qr, p2.codigo_qr ORDER BY veces DESC"
-            );
+            ArrayList<String[]> pRows = bd.consultar("VistaParesFrecuentesIA", "TOP 10 qr1, qr2, veces", "");
             paresFrecuentes.addAll(pRows);
         } catch (Exception ignored) {
         }

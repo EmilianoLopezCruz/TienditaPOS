@@ -1,8 +1,8 @@
 package application.modelo;
 
 import application.Librerias.ListCrud;
-import application.Librerias.PublicadorNube;
 import application.Librerias.ServicioCuentasBD;
+import application.Librerias.TunelEnLinea;
 import application.modelo.PromocionSugerida;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpHandler;
@@ -34,31 +34,13 @@ public class ServidorQR {
     private static volatile ListCrud<Producto> catalogoMemoria;
     private static volatile List<String[]> catalogoSnapshot = Collections.emptyList();
     private static volatile long versionCatalogo = System.currentTimeMillis();
-    public static final String URL_HOST_PUBLICO = "https://dawn-haircut-wgon8.ship.place";
-    private static volatile String urlPublicaNube = cargarUrlPublicaInicial();
-    private static volatile boolean nubeDisponible = true;
+    private static volatile String urlPublicaNube = "";
+    private static volatile boolean nubeDisponible = false;
     private static volatile Consumer<String> onUrlPublicaListener = null;
     private static volatile CuentaTienda cuentaActiva = ServicioCuentasBD.cuentaPorDefecto();
     private static volatile boolean promocionesSincronizadas = false;
 
     private static volatile List<PromocionSugerida> promocionesIA = new ArrayList<>();
-
-    private static String cargarUrlPublicaInicial() {
-        File[] candidatos = new File[] {
-                new File("deployed_url.txt"),
-                new File(System.getProperty("user.dir"), "deployed_url.txt"),
-                new File("C:\\Users\\Usuario\\.gemini\\antigravity\\scratch\\TienditaPOS\\deployed_url.txt")
-        };
-        for (File f : candidatos) {
-            if (f.exists() && f.isFile()) {
-                try {
-                    String s = Files.readString(f.toPath(), StandardCharsets.UTF_8).trim().replaceAll("/+$", "");
-                    if (s.startsWith("http")) return s;
-                } catch (Exception ignored) {}
-            }
-        }
-        return URL_HOST_PUBLICO;
-    }
 
     public static synchronized void setCuentaActiva(CuentaTienda cuenta) {
         if (cuenta != null) {
@@ -152,8 +134,8 @@ public class ServidorQR {
             }));
 
             servidor.start();
-            System.out.println("🚀 Servidor Web QR Local iniciado en: " + obtenerUrlLocal());
-            System.out.println("🌐 Portal Web en Línea (Datos Móviles / Internet): " + urlPublicaNube);
+            System.out.println("Servidor Web QR Local iniciado en: " + obtenerUrlLocal());
+            TunelEnLinea.iniciarAsync(puerto, ServidorQR::actualizarUrlPublicaNube);
         } catch (Exception e) {
             System.err.println("❌ Error en servidor QR: " + e.getMessage());
         }
@@ -197,16 +179,20 @@ public class ServidorQR {
     }
 
     public static synchronized void detener() {
+        TunelEnLinea.detener();
+        nubeDisponible = false;
+        urlPublicaNube = "";
         if (servidor != null) {
             servidor.stop(0);
             servidor = null;
-            System.out.println("🛑 Servidor Web QR detenido.");
+            System.out.println("Servidor Web QR detenido.");
         }
     }
 
     public static void actualizarUrlPublicaNube(String nuevaUrl) {
         if (nuevaUrl == null || !nuevaUrl.startsWith("http")) return;
         urlPublicaNube = nuevaUrl.replaceAll("/+$", "");
+        nubeDisponible = true;
         Consumer<String> cb = onUrlPublicaListener;
         if (cb != null) {
             cb.accept(urlPublicaNube);
@@ -216,7 +202,7 @@ public class ServidorQR {
     public static void setOnUrlPublicaActualizada(Consumer<String> listener) {
         onUrlPublicaListener = listener;
         String actual = urlPublicaNube;
-        if (listener != null && actual != null) {
+        if (listener != null && actual != null && !actual.isEmpty()) {
             listener.accept(actual);
         }
     }
@@ -234,16 +220,41 @@ public class ServidorQR {
     }
 
     public static boolean isNubeDisponible() {
-        return nubeDisponible;
+        return nubeDisponible && urlPublicaNube != null && !urlPublicaNube.isEmpty();
     }
 
     /**
-     * Devuelve la URL base en vivo para los QRs de clientes (servidor local/Wi-Fi):
-     * garantiza que al cambiar un precio o promoción en la app se refleje en tiempo real
-     * sin quedar congelado en snapshots estáticos externos.
+     * Espera hasta {@code timeoutMs} milisegundos a que el túnel HTTPS en línea
+     * esté listo y devuelve su URL pública, o cadena vacía si aún no conecta.
+     */
+    public static String esperarUrlEnLinea(long timeoutMs) {
+        String actual = urlPublicaNube;
+        if (nubeDisponible && actual != null && !actual.isEmpty()) {
+            return actual;
+        }
+        String obtenida = TunelEnLinea.esperarUrl(timeoutMs);
+        if (obtenida != null && !obtenida.isEmpty()) {
+            actualizarUrlPublicaNube(obtenida);
+            return urlPublicaNube;
+        }
+        return "";
+    }
+
+    /**
+     * Devuelve la URL base en línea (túnel HTTPS Cloudflare) cuando está activo
+     * para funcionar desde cualquier red o datos móviles en tiempo real; si aún no
+     * hay conexión en línea, usa temporalmente la URL local como respaldo.
      */
     public static String obtenerUrlBase() {
+        if (nubeDisponible && urlPublicaNube != null && !urlPublicaNube.isEmpty()) {
+            return urlPublicaNube;
+        }
         return obtenerUrlLocal();
+    }
+
+    public static String esperarYobtenerUrlBase(long timeoutMs) {
+        String enLinea = esperarUrlEnLinea(timeoutMs);
+        return (enLinea != null && !enLinea.isEmpty()) ? enLinea : obtenerUrlBase();
     }
 
     public static String obtenerSlugActivo() {
@@ -255,6 +266,11 @@ public class ServidorQR {
     public static String obtenerUrlTiendaActiva() {
         String slug = URLEncoder.encode(obtenerSlugActivo(), StandardCharsets.UTF_8);
         return obtenerUrlBase() + "/?tienda=" + slug;
+    }
+
+    public static String esperarYobtenerUrlTiendaActiva(long timeoutMs) {
+        String slug = URLEncoder.encode(obtenerSlugActivo(), StandardCharsets.UTF_8);
+        return esperarYobtenerUrlBase(timeoutMs) + "/?tienda=" + slug;
     }
 
     public static String obtenerUrlLocal() {
@@ -775,6 +791,9 @@ public class ServidorQR {
                 .replace("\n", " ");
     }
 
+    private static volatile long versionJsonCache = -1L;
+    private static volatile String jsonCatalogoCache = null;
+
     public static String generarJsonCatalogoVivo() {
         ListCrud<Producto> ref = catalogoMemoria;
         if (ref == null || ref.cantidad() == 0) {
@@ -788,6 +807,12 @@ public class ServidorQR {
                 }
             }
             return "{\"tiendas\":{\"tiendita\":{\"nombre\":\"Tiendita de la Esquina\",\"productos\":[],\"promociones\":[]}}}";
+        }
+
+        long verActual = versionCatalogo;
+        String cacheActual = jsonCatalogoCache;
+        if (cacheActual != null && versionJsonCache == verActual) {
+            return cacheActual;
         }
 
         List<CuentaTienda> cuentas = ServicioCuentasBD.listarCuentasActivas();
@@ -832,7 +857,10 @@ public class ServidorQR {
             sb.append(idx < cuentas.size() - 1 ? ",\n" : "\n");
         }
         sb.append("  }\n}\n");
-        return sb.toString();
+        String res = sb.toString();
+        jsonCatalogoCache = res;
+        versionJsonCache = verActual;
+        return res;
     }
 
     private static void escribirTiendaJson(StringBuilder sb, CuentaTienda cta, List<Producto> prods, List<PromocionSugerida> promos) {
@@ -989,10 +1017,9 @@ public class ServidorQR {
                     String jsonVivo = generarJsonCatalogoVivo();
                     if (webDir != null) {
                         Files.writeString(new File(webDir, "productos.json").toPath(), jsonVivo, StandardCharsets.UTF_8);
-                        PublicadorNube.intentarPublicacionRapida(webDir, jsonVivo);
                     }
                     List<Producto> prodsNueva = ServicioCuentasBD.consultarProductosDeCuentaSnapshot(nueva.getIdCuenta());
-                    int qrsGen = application.Librerias.GeneradorQR.generarLoteQRParaCuenta(nueva, prodsNueva, obtenerUrlBase());
+                    int qrsGen = application.Librerias.GeneradorQR.generarLoteQRParaCuenta(nueva, prodsNueva, esperarYobtenerUrlBase(3500));
                     respJson = "{\"ok\":true,\"qrsGenerados\":" + qrsGen + ",\"cuenta\":" + cuentaAJson(nueva) + "}";
                 } else {
                     status = 404;

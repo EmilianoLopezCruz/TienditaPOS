@@ -1,5 +1,5 @@
 {
-  "version": 1796365370080,
+  "version": 1796394373078,
   "cuentas": [
     {
       "id": 1,
@@ -37,7 +37,7 @@
           "nombre": "Refresco Pepsi Cola 1L",
           "categoria": "REFRESCOS Y GASEOSAS",
           "contenido": "1 L",
-          "precio": 27.00,
+          "precio": 29.00,
           "stock": 19,
           "disponible": true,
           "promo": null,

@@ -43,6 +43,7 @@ public class Conexion_SQLServer extends ConexionBD {
         reintentarConexion();
         try (Conexion_SQLServer test = conectarDefault()) {
             if (test.getConexion() != null) {
+                asegurarVistasNavarroBD(test.getConexion());
                 return;
             }
         } catch (Exception ignored) {}
@@ -81,9 +82,69 @@ public class Conexion_SQLServer extends ConexionBD {
             }
 
             reintentarConexion();
+            try (Conexion_SQLServer testPost = conectarDefault()) {
+                if (testPost.getConexion() != null) {
+                    asegurarVistasNavarroBD(testPost.getConexion());
+                }
+            } catch (Exception ignored) {}
         } catch (Exception e) {
             System.err.println("⚠️ Auto-inicialización BD: " + e.getMessage());
         }
+    }
+
+    private static void asegurarVistasNavarroBD(java.sql.Connection cn) {
+        if (cn == null) return;
+        asegurarVista(cn, "VistaPromocionesCuenta",
+                "CREATE VIEW VistaPromocionesCuenta AS "
+                + "SELECT pr.id_promocion, pr.id_cuenta, pr.tipo, pr.titulo, pr.descripcion, "
+                + "ISNULL(CAST(pr.precio_combo AS VARCHAR(20)), '0.00') AS precio_combo_str, "
+                + "ISNULL(STRING_AGG(p.codigo_qr, ','), '') AS productos_qr, "
+                + "CONVERT(VARCHAR(10), pr.fecha_inicio, 23) AS fecha_inicio_iso, "
+                + "CONVERT(VARCHAR(10), pr.fecha_fin, 23) AS fecha_fin_iso, "
+                + "pr.fecha_inicio, pr.fecha_fin, pr.estado "
+                + "FROM Promociones pr "
+                + "LEFT JOIN Promociones_Productos pp ON pr.id_promocion = pp.id_promocion "
+                + "LEFT JOIN Productos p ON pp.id_producto = p.id_producto "
+                + "GROUP BY pr.id_promocion, pr.id_cuenta, pr.tipo, pr.titulo, pr.descripcion, "
+                + "pr.precio_combo, pr.fecha_inicio, pr.fecha_fin, pr.estado");
+
+        asegurarVista(cn, "VistaTiendaCatalogoCuenta",
+                "CREATE VIEW VistaTiendaCatalogoCuenta AS "
+                + "SELECT tc.id_cuenta, p.id_producto, p.codigo_barras, p.codigo_qr, p.nombre, p.contenido_neto, "
+                + "c.nombre AS categoria, p.precio_compra, tc.precio_venta, tc.stock_actual, p.stock_minimo, "
+                + "tc.activo AS estado, p.descripcion, ISNULL(s.nombre, 'General') AS subcategoria, "
+                + "ISNULL(p.imagen, '') AS imagen, p.id_categoria, ISNULL(p.id_subcategoria, 0) AS id_subcategoria "
+                + "FROM Tienda_Catalogo tc "
+                + "INNER JOIN Productos p ON tc.id_producto = p.id_producto "
+                + "INNER JOIN Categorias c ON p.id_categoria = c.id_categoria "
+                + "LEFT JOIN Subcategorias s ON p.id_subcategoria = s.id_subcategoria");
+
+        asegurarVista(cn, "VistaVentasProductosIA",
+                "CREATE VIEW VistaVentasProductosIA AS "
+                + "SELECT p.codigo_qr, SUM(dv.cantidad - dv.cantidad_devuelta) AS total_vendido "
+                + "FROM Detalle_Ventas dv "
+                + "INNER JOIN Ventas v ON dv.folio_venta = v.folio "
+                + "INNER JOIN Productos p ON dv.id_producto = p.id_producto "
+                + "WHERE v.estado <> 'DEVUELTA_TOTAL' AND v.fecha_hora >= DATEADD(DAY, -60, GETDATE()) "
+                + "GROUP BY p.codigo_qr");
+
+        asegurarVista(cn, "VistaParesFrecuentesIA",
+                "CREATE VIEW VistaParesFrecuentesIA AS "
+                + "SELECT TOP 20 p1.codigo_qr AS qr1, p2.codigo_qr AS qr2, COUNT(*) AS veces "
+                + "FROM Detalle_Ventas d1 "
+                + "INNER JOIN Detalle_Ventas d2 ON d1.folio_venta = d2.folio_venta AND d1.id_producto < d2.id_producto "
+                + "INNER JOIN Ventas v ON d1.folio_venta = v.folio "
+                + "INNER JOIN Productos p1 ON d1.id_producto = p1.id_producto "
+                + "INNER JOIN Productos p2 ON d2.id_producto = p2.id_producto "
+                + "WHERE v.estado <> 'DEVUELTA_TOTAL' AND p1.estado = 1 AND p2.estado = 1 "
+                + "GROUP BY p1.codigo_qr, p2.codigo_qr ORDER BY veces DESC");
+    }
+
+    private static void asegurarVista(java.sql.Connection cn, String nombreVista, String ddlCreateView) {
+        try (java.sql.Statement st = cn.createStatement()) {
+            String sql = "IF OBJECT_ID('dbo." + nombreVista + "', 'V') IS NULL EXEC('" + ddlCreateView.replace("'", "''") + "')";
+            st.execute(sql);
+        } catch (Exception ignored) {}
     }
 
     private static java.io.File resolverArchivo(String rel) {

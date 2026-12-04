@@ -1,5 +1,7 @@
 package application.modelo;
 
+import java.util.Objects;
+
 /**
  * Representa una cuenta de propietario y su tienda asociada en la tabla Cuentas_Tienda.
  */
@@ -124,5 +126,18 @@ public class CuentaTienda {
     @Override
     public String toString() {
         return nombreTienda + " (@" + usuario + ")";
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(idCuenta, usuario);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        CuentaTienda other = (CuentaTienda) obj;
+        return idCuenta == other.idCuenta && Objects.equals(usuario, other.usuario);
     }
 }

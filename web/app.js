@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   let ultimaVersionVivo = estadoApp.datosTiendas?.version || 0;
   let enSyncVivo = false;
-  const esServidorLocal = !window.location.hostname.endsWith(".ship.place");
+  const soportaApiEnVivo = window.location.protocol.startsWith("http");
 
   const aplicarNuevosDatosEnVivo = (nuevosDatos) => {
     const jsonAnt = JSON.stringify(estadoApp.datosTiendas);
@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (enSyncVivo) return;
     enSyncVivo = true;
     try {
-      if (esServidorLocal) {
+      if (soportaApiEnVivo) {
         const rLive = await fetch("/api/live?t=" + Date.now(), { cache: "no-store" });
         if (rLive.ok) {
           const info = await rLive.json();
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     } finally {
       enSyncVivo = false;
     }
-  }, esServidorLocal ? 500 : 2500);
+  }, soportaApiEnVivo ? 500 : 2500);
 });
 
 function cargarListaDesdeStorage() {
@@ -390,7 +390,7 @@ async function manejarLoginDueno(e) {
     }
   } catch (ignored) {}
 
-  // 2. Respaldo en portal en línea (ship.place) verificando contra cuentas sincronizadas desde BD
+  // 2. Respaldo verificando contra cuentas sincronizadas desde BD en el catálogo en vivo
   const hash = await sha256HexNavegador(password);
   const cuentas = estadoApp.datosTiendas?.cuentas || [];
   const uLow = usuario.toLowerCase();
