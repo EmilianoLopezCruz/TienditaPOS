@@ -32,7 +32,8 @@ import java.util.zip.ZipOutputStream;
  */
 public class TunelEnLinea {
 
-    private static final Pattern PATRON_TRYCLOUDFLARE = Pattern.compile("https://[a-zA-Z0-9-]+\\.trycloudflare\\.com");
+    private static final Pattern PATRON_TRYCLOUDFLARE = Pattern.compile(
+            "https://(?!api\\.)[a-zA-Z0-9]+(?:-[a-zA-Z0-9]+)+\\.trycloudflare\\.com");
 
     static {
         try {
@@ -98,6 +99,13 @@ public class TunelEnLinea {
                     String linea;
                     while ((linea = br.readLine()) != null) {
                         if (urlActiva.isEmpty()) {
+                            String low = linea.toLowerCase();
+                            if (low.contains("429") || low.contains("tunnelstore") || low.contains("failed to request quick tunnel")) {
+                                break;
+                            }
+                            if (linea.contains(" ERR ") || low.contains("error")) {
+                                continue;
+                            }
                             Matcher m = PATRON_TRYCLOUDFLARE.matcher(linea);
                             if (m.find()) {
                                 String urlDetectada = m.group().trim();
@@ -108,8 +116,6 @@ public class TunelEnLinea {
                                 if (alObtenerUrl != null) {
                                     alObtenerUrl.accept(urlActiva);
                                 }
-                            } else if (linea.contains("429") || linea.contains("Tunnelstore request failed")) {
-                                break;
                             }
                         }
                     }
